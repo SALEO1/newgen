@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT Club — Salle de sport · Casablanca</title>
+<meta name="description" content="Projet concept : salle de sport premium à Casablanca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--neon:#c6ff2e;--hot:#ff3d5a;--txt:#f2f2f2;--muted:#8a8a8a;--line:rgba(255,255,255,.1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.big{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.005em;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.concept{position:fixed;left:16px;bottom:16px;z-index:80;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#000;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--muted)}
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--neon);transform-origin:0;transform:scaleX(0);z-index:90}
+.cursor{position:fixed;left:-8px;top:-8px;width:16px;height:16px;border:2px solid var(--neon);border-radius:50%;pointer-events:none;z-index:99;transition:width .25s,height .25s,left .25s,top .25s,background .25s}
+.cursor.big{width:70px;height:70px;left:-35px;top:-35px;background:rgba(198,255,46,.15)}
+@media(hover:none){.cursor{display:none}}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:78px}
+.logo{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:22px;fill:var(--neon)}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.nav ul a:hover{color:var(--neon)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .3s var(--ease),background .3s,color .3s;border:0;cursor:pointer;font-family:inherit}
+.btn-neon{background:var(--neon);color:#000}.btn-neon:hover{background:#fff}
+.btn-dark{background:#1f1f1f;color:#fff}.btn-dark:hover{background:var(--hot)}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,rgba(198,255,46,.16),transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(255,61,90,.14),transparent 50%)}
+.stripes{position:absolute;right:-10%;top:0;bottom:0;width:60%;background:repeating-linear-gradient(-60deg,transparent 0 38px,rgba(255,255,255,.035) 38px 40px);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.pulse-ring{position:absolute;right:12%;top:22%;width:300px;height:300px;border-radius:50%;border:2px solid var(--neon);opacity:0;animation:ring 3.2s var(--ease) infinite}
+.pulse-ring:nth-child(4){animation-delay:1.06s}.pulse-ring:nth-child(5){animation-delay:2.12s}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.bolt{position:absolute;right:calc(12% + 105px);top:calc(22% + 80px);width:90px;fill:var(--neon);filter:drop-shadow(0 0 30px var(--neon));animation:zap 3.2s infinite}
+@keyframes zap{0%,100%{opacity:1}2%{opacity:.2}4%{opacity:1}6%{opacity:.4}8%{opacity:1}}
+.hero-in{position:relative;width:100%}
+.hero .tag{display:inline-flex;gap:10px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--neon);margin-bottom:22px}
+.hero .tag i{width:8px;height:8px;background:var(--neon);border-radius:50%;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-size:clamp(76px,16vw,250px)}
+.hero h1 .o{-webkit-text-stroke:2px var(--txt);color:transparent}
+.hero h1 .n{color:var(--neon)}
+.ln{display:block;overflow:hidden}.ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.ready .ln>span{transform:none}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero-foot p{max-width:420px;color:var(--muted);font-size:17px}
+.fade{opacity:0;transform:translateY(20px);transition:1s var(--ease) .5s}.ready .fade{opacity:1;transform:none}
+
+.tapes{overflow:hidden;padding:30px 0 20px;margin-top:-30px}
+.tape{background:var(--neon);color:#000;padding:16px 0;overflow:hidden;transform:rotate(-2deg);margin:-10px -20px 0;position:relative;z-index:3}
+.tape.alt{background:var(--hot);color:#fff;transform:rotate(1.5deg);margin-top:-48px;z-index:2}
+.tape .track{display:flex;gap:40px;width:max-content;animation:marq 22s linear infinite;font-family:Anton,sans-serif;font-size:32px;text-transform:uppercase}
+.tape.alt .track{animation-direction:reverse}
+.tape span::after{content:"⚡";margin-left:40px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:130px 0;position:relative}
+.sec-title{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.sec-title h2{font-size:clamp(56px,9vw,130px)}
+.sec-title h2 span{color:var(--neon)}
+.sec-title p{color:var(--muted);max-width:360px}
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stat{padding:46px 30px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(54px,6vw,88px);line-height:1;color:var(--neon)}
+.stat span{color:var(--muted);text-transform:uppercase;font-size:13px;letter-spacing:.1em}
+
+.progs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prog{position:relative;height:440px;padding:28px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .5s var(--ease);--mx:50%;--my:50%}
+.prog::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(198,255,46,.16),transparent 50%);opacity:0;transition:.4s}
+.prog:hover::before{opacity:1}
+.prog .num{position:absolute;top:20px;right:24px;font-family:Anton,sans-serif;font-size:110px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);transition:.5s var(--ease)}
+.prog:hover .num{-webkit-text-stroke-color:var(--neon);transform:translateY(-8px)}
+.prog .em{font-size:46px;margin-bottom:auto;position:relative;transition:transform .5s var(--ease)}
+.prog:hover .em{transform:scale(1.2) rotate(-10deg)}
+.prog h3{font-family:Anton,sans-serif;font-weight:400;font-size:38px;text-transform:uppercase;line-height:1;margin-bottom:10px;position:relative}
+.prog p{color:var(--muted);font-size:14.5px;position:relative;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.prog:hover p{max-height:100px;opacity:1}
+@media(hover:none){.prog p{max-height:none;opacity:1}}
+.prog .bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--neon);transform:scaleX(0);transform-origin:0;transition:transform .6s var(--ease)}
+.prog:hover .bar{transform:scaleX(1)}
+
+.plans-head{text-align:center;margin-bottom:50px}
+.toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-top:26px;position:relative}
+.toggle button{all:unset;cursor:pointer;position:relative;z-index:1;padding:10px 24px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:color .3s}
+.toggle .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--neon);border-radius:999px;transition:transform .45s var(--ease)}
+.toggle.year .pill{transform:translateX(100%)}
+.toggle button.on{color:#000}
+.toggle em{font-style:normal;font-size:11px;color:var(--hot);margin-left:6px}
+.toggle button.on em{color:#000}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{padding:40px 34px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:22px;transition:transform .5s var(--ease),border-color .3s}
+.plan:hover{transform:translateY(-10px);border-color:var(--neon)}
+.plan.hot{background:var(--neon);color:#000;border-color:var(--neon)}
+.plan.hot .muted,.plan.hot li{color:#000}
+.plan .name{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.plan .name small{font-family:"Space Grotesk";font-size:11px;padding:5px 10px;background:#000;color:var(--neon);letter-spacing:.1em}
+.price{font-family:Anton,sans-serif;font-size:72px;line-height:1}
+.price sub{font-family:"Space Grotesk";font-size:15px;font-weight:500;vertical-align:baseline;margin-left:6px}
+.price b{font-weight:400;display:inline-block;transition:transform .4s var(--ease),opacity .3s}
+.price b.flip{transform:translateY(-20px);opacity:0}
+.muted{color:var(--muted);font-size:14.5px}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.plan li::before{content:"→ ";color:var(--neon);font-weight:700}
+.plan.hot li::before{color:#000}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn-neon{background:#000;color:var(--neon)}
+
+.sched{border:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:120px 1fr 1fr 1fr;border-bottom:1px solid var(--line);transition:background .3s}
+.srow:last-child{border:0}
+.srow:not(.h):hover{background:rgba(198,255,46,.06)}
+.srow>div{padding:20px 24px;border-right:1px solid var(--line);font-size:15px}
+.srow>div:last-child{border:0}
+.srow.h{font-family:Anton,sans-serif;font-size:20px;text-transform:uppercase;color:var(--neon);letter-spacing:.04em}
+.srow .t{font-family:Anton,sans-serif;font-size:22px}
+.srow small{display:block;color:var(--muted);font-size:12.5px}
+
+.cta-big{text-align:center;padding:160px 0;position:relative;overflow:hidden}
+.cta-big h2{font-size:clamp(70px,14vw,220px)}
+.cta-big h2 span{color:var(--neon)}
+.cta-big p{color:var(--muted);margin:26px auto 40px;max-width:480px;font-size:17px}
+footer{border-top:1px solid var(--line);padding:40px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+
+@media(max-width:980px){.nav ul{display:none}.progs{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.pulse-ring,.bolt{opacity:.35}}
+@media(max-width:600px){section{padding:90px 0}.stat{padding:28px 14px;min-width:0}.stat strong{font-size:42px}.stat span{font-size:11px}.progs{grid-template-columns:1fr}.prog{height:300px}.srow{grid-template-columns:70px 1fr 1fr}.srow>div:nth-child(4){display:none}.srow>div{padding:14px 12px}.pulse-ring{right:-20%}.bolt{right:calc(-20% + 105px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.fade,.ln>span{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" data-progress></div>
+<div class="cursor" data-cursor></div>
+<div class="concept">Projet concept · marque fictive</div>
+
+<header data-header><div class="wrap nav">
+  <a href="#" class="logo"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>VOLT</a>
+  <ul><li><a href="#programmes">Programmes</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#planning">Planning</a></li></ul>
+  <a href="#tarifs" class="btn btn-neon" data-magnetic>Essai gratuit</a>
+</div></header>
+
+<section class="hero">
+  <div class="hero-bg"></div><div class="stripes"></div>
+  <div class="pulse-ring"></div><div class="pulse-ring"></div><div class="pulse-ring"></div>
+  <svg class="bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+  <div class="wrap hero-in">
+    <div class="tag fade" style="transition-delay:0s"><i></i> Ouvert 6h – 23h · Casablanca</div>
+    <h1 class="big">
+      <span class="ln"><span>Charge</span></span>
+      <span class="ln"><span style="transition-delay:.1s" class="o">ton</span></span>
+      <span class="ln"><span style="transition-delay:.2s" class="n">énergie.</span></span>
+    </h1>
+    <div class="hero-foot fade">
+      <p>Musculation, cross-training, boxe et yoga dans un club de 1 500 m². Coachs diplômés, zéro jugement.</p>
+      <a href="#tarifs" class="btn btn-neon" data-magnetic>Commencer maintenant →</a>
+    </div>
+  </div>
+</section>
+
+<div class="tapes"><div class="tape"><div class="track"><span>Force</span><span>Cardio</span><span>Boxe</span><span>Yoga</span><span>Cross</span><span>Mobilité</span><span>Force</span><span>Cardio</span><span>Boxe</span><span>Yoga</span><span>Cross</span><span>Mobilité</span></div></div>
+<div class="tape alt"><div class="track"><span>No excuses</span><span>Train hard</span><span>Stay strong</span><span>No excuses</span><span>Train hard</span><span>Stay strong</span><span>No excuses</span><span>Train hard</span></div></div></div>
+
+<section style="padding-bottom:0"><div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><strong data-count="1500" data-suffix="m²">0</strong><span>d'espace</span></div>
+    <div class="stat"><strong data-count="45" data-suffix="+">0</strong><span>cours / semaine</span></div>
+    <div class="stat"><strong data-count="12">0</strong><span>coachs diplômés</span></div>
+    <div class="stat"><strong data-count="17" data-suffix="h">0</strong><span>ouvert par jour</span></div>
+  </div>
+</div></section>
+
+<section id="programmes"><div class="wrap">
+  <div class="sec-title"><h2 class="big reveal">Nos<br><span>programmes</span></h2><p class="reveal" style="--d:.15s">Quel que soit ton niveau, un programme existe pour toi. Survole pour découvrir.</p></div>
+  <div class="progs">
+    <div class="prog reveal" data-tilt><span class="num">01</span><span class="em">🏋️</span><h3>Force</h3><p>Plateau musculation complet, barres olympiques et suivi de progression.</p><i class="bar"></i></div>
+    <div class="prog reveal" style="--d:.1s" data-tilt><span class="num">02</span><span class="em">🔥</span><h3>Cross</h3><p>Séances intenses de 45 min en petit groupe, encadrées par un coach.</p><i class="bar"></i></div>
+    <div class="prog reveal" style="--d:.2s" data-tilt><span class="num">03</span><span class="em">🥊</span><h3>Boxe</h3><p>Technique, cardio et sacs de frappe. Débutants bienvenus.</p><i class="bar"></i></div>
+    <div class="prog reveal" style="--d:.3s" data-tilt><span class="num">04</span><span class="em">🧘</span><h3>Yoga</h3><p>Mobilité, respiration et récupération pour équilibrer l'entraînement.</p><i class="bar"></i></div>
+  </div>
+</div></section>
+
+<section id="tarifs" style="background:#0f0f0f"><div class="wrap">
+  <div class="plans-head">
+    <h2 class="big reveal" style="font-size:clamp(56px,9vw,130px)">Choisis ton <span style="color:var(--neon)">plan</span></h2>
+    <div class="toggle reveal" id="toggle"><span class="pill"></span><button class="on" data-p="m">Mensuel</button><button data-p="y">Annuel <em>-20%</em></button></div>
+  </div>
+  <div class="plans">
+    <div class="plan reveal"><div class="name">Basic</div><div class="price"><b data-m="299" data-y="239">299</b><sub>DH / mois</sub></div><p class="muted">Pour s'entraîner en autonomie.</p><ul><li>Accès plateau 6h–23h</li><li>Vestiaires & casiers</li><li>Application de suivi</li></ul><a href="#" class="btn btn-neon">Choisir</a></div>
+    <div class="plan hot reveal" style="--d:.1s"><div class="name">Pro <small>Populaire</small></div><div class="price"><b data-m="449" data-y="359">449</b><sub>DH / mois</sub></div><p class="muted">Le meilleur rapport énergie / prix.</p><ul><li>Tout le plan Basic</li><li>Cours collectifs illimités</li><li>1 bilan coach par mois</li><li>Accès sauna</li></ul><a href="#" class="btn btn-neon">Choisir</a></div>
+    <div class="plan reveal" style="--d:.2s"><div class="name">Elite</div><div class="price"><b data-m="899" data-y="719">899</b><sub>DH / mois</sub></div><p class="muted">Coaching personnel et résultats rapides.</p><ul><li>Tout le plan Pro</li><li>4 séances coach privé / mois</li><li>Plan nutrition</li><li>Serviettes & boissons</li></ul><a href="#" class="btn btn-neon">Choisir</a></div>
+  </div>
+</div></section>
+
+<section id="planning"><div class="wrap">
+  <div class="sec-title"><h2 class="big reveal">Planning<br><span>de la semaine</span></h2></div>
+  <div class="sched reveal">
+    <div class="srow h"><div></div><div>Lundi</div><div>Mercredi</div><div>Vendredi</div></div>
+    <div class="srow"><div class="t">07:00</div><div>Cross<small>45 min · Coach Yassine</small></div><div>Yoga<small>60 min · Coach Salma</small></div><div>Cross<small>45 min · Coach Yassine</small></div></div>
+    <div class="srow"><div class="t">12:30</div><div>Boxe<small>50 min · Coach Karim</small></div><div>Cross<small>45 min · Coach Yassine</small></div><div>Mobilité<small>40 min · Coach Salma</small></div></div>
+    <div class="srow"><div class="t">18:30</div><div>Force<small>60 min · Coach Mehdi</small></div><div>Boxe<small>50 min · Coach Karim</small></div><div>Force<small>60 min · Coach Mehdi</small></div></div>
+    <div class="srow"><div class="t">20:00</div><div>Yoga<small>60 min · Coach Salma</small></div><div>Cross<small>45 min · Coach Mehdi</small></div><div>Boxe<small>50 min · Coach Karim</small></div></div>
+  </div>
+</div></section>
+
+<section class="cta-big"><div class="wrap">
+  <h2 class="big reveal">Ta première<br>séance est <span>offerte</span></h2>
+  <p class="reveal" style="--d:.1s">Viens tester le club, rencontre les coachs, et décide ensuite.</p>
+  <a href="#tarifs" class="btn btn-neon reveal" style="--d:.2s" data-magnetic>Réserver mon essai →</a>
+</div></section>
+
+<div class="wrap"><footer><span>© 2026 VOLT Club · Projet concept, marque fictive</span><span>Casablanca</span></footer></div>
+
+<!--fx--><script>
+/* Effets partagés : reveal au scroll, compteurs, boutons magnétiques, cartes 3D, barre de progression, header. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover)').matches;
+
+  const ready = () => document.body.classList.add('ready');
+  addEventListener('load', () => setTimeout(ready, reduce ? 0 : 150));
+  setTimeout(ready, 2000);
+
+  const bar = document.querySelector('[data-progress]');
+  const hdr = document.querySelector('[data-header]');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (hdr) hdr.classList.toggle('scrolled', scrollY > 60);
+    document.querySelectorAll('[data-parallax]').forEach(el => {
+      el.style.translate = `0 ${scrollY * parseFloat(el.dataset.parallax)}px`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const count = el => {
+    const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+    const fmt = v => v.toFixed(dec).replace('.', ',') + suf;
+    if (reduce) return (el.textContent = fmt(target));
+    const t0 = performance.now(), dur = 1700;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    if (en.target.dataset.count) count(en.target);
+    en.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal, [data-count]').forEach(el => io.observe(el));
+
+  if (!reduce && hover) {
+    document.querySelectorAll('[data-tilt]').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        c.style.transform = `perspective(900px) rotateX(${(y / r.height - .5) * -8}deg) rotateY(${(x / r.width - .5) * 8}deg)`;
+      });
+      c.addEventListener('mouseleave', () => (c.style.transform = ''));
+    });
+    document.querySelectorAll('[data-magnetic]').forEach(b => {
+      b.addEventListener('mousemove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      b.addEventListener('mouseleave', () => (b.style.transform = ''));
+    });
+    const cur = document.querySelector('[data-cursor]');
+    if (cur) {
+      let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+      addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+      document.querySelectorAll('a, button, [data-tilt]').forEach(el => {
+        el.addEventListener('mouseenter', () => cur.classList.add('big'));
+        el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+      });
+      const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+      loop();
+    }
+  }
+
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const btns = group.querySelectorAll('[data-tab]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      const key = b.dataset.tab;
+      document.querySelectorAll(group.dataset.tabs).forEach(item => {
+        const show = key === 'all' || item.dataset.cat === key;
+        item.classList.toggle('hidden', !show);
+      });
+    }));
+  });
+
+  document.querySelectorAll('[data-accordion] > div > button').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.parentElement.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }));
+})();
+</script><!--/fx-->
+<script>
+const tg = document.getElementById('toggle');
+tg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const y = b.dataset.p === 'y';
+  tg.classList.toggle('year', y);
+  tg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.price b').forEach(p => {
+    p.classList.add('flip');
+    setTimeout(() => { p.textContent = y ? p.dataset.y : p.dataset.m; p.classList.remove('flip'); }, 200);
+  });
+}));
+</script>
+</body>
+</html>

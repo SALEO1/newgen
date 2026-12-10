@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Habitat — Agence immobilière · Casablanca</title>
+<meta name="description" content="Projet concept : agence immobilière à Casablanca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--ink:#14171c;--muted:#6b6f76;--blue:#2347ff;--sky:#dfe6ff;--card:#fff;--line:rgba(20,23,28,.1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.02em}
+h1 em,h2 em{color:var(--blue)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+.concept{position:fixed;left:16px;bottom:16px;z-index:80;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--muted)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--blue);transform-origin:0;transform:scaleX(0);z-index:90}
+
+header{position:fixed;top:14px;left:0;right:0;z-index:50;transition:.4s}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 24px;border-radius:18px;transition:.4s}
+header.scrolled .nav{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
+.logo{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{color:var(--muted)}.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .3s var(--ease),background .3s;border:0;cursor:pointer;font-family:inherit}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+
+.hero{padding:150px 0 60px}
+.hero-top{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end;margin-bottom:46px}
+.hero h1{font-size:clamp(58px,9vw,140px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.ready .w>span{transform:none}
+.hero-top p{color:var(--muted);font-size:17px}
+.fade{opacity:0;transform:translateY(20px);transition:1s var(--ease)}.ready .fade{opacity:1;transform:none}
+.visual{position:relative;height:clamp(340px,48vw,560px);border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#9fb5ff 0%,#dfe6ff 55%,#f4d9c4 100%)}
+.sun{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#ffc98a 60%,transparent 70%);right:16%;top:12%;animation:sun 8s ease-in-out infinite}
+@keyframes sun{50%{transform:translateY(16px) scale(1.05)}}
+.cloud{position:absolute;height:26px;border-radius:999px;background:rgba(255,255,255,.75);animation:cloud linear infinite}
+.cloud::before{content:"";position:absolute;width:50%;height:200%;left:20%;bottom:30%;border-radius:50%;background:inherit}
+@keyframes cloud{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
+.city{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:10px;padding:0 4%}
+.bld{flex:1;background:linear-gradient(180deg,#2b3247,#151a28);border-radius:6px 6px 0 0;position:relative;transform-origin:bottom;transform:scaleY(0);transition:transform 1.2s var(--ease)}
+.ready .bld{transform:scaleY(1)}
+.bld::after{content:"";position:absolute;inset:14px 10px;background-image:linear-gradient(90deg,transparent 40%,transparent 40%),repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,214,120,.0) 14px 22px),repeating-linear-gradient(90deg,rgba(255,214,120,.55) 0 8px,transparent 8px 18px);mask:repeating-linear-gradient(0deg,#000 0 8px,transparent 8px 18px);opacity:.6;animation:lights 5s steps(3) infinite}
+@keyframes lights{50%{opacity:.25}}
+.bld.b{background:linear-gradient(180deg,#2347ff,#1530b8)}
+.search{position:relative;margin:-46px auto 0;width:min(980px,calc(100% - 40px));background:#fff;border-radius:22px;padding:12px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;box-shadow:0 30px 60px -30px rgba(20,23,28,.4);z-index:2}
+.search label{display:grid;padding:10px 16px;border-radius:14px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;transition:background .3s}
+.search label:hover{background:var(--bg)}
+.search select,.search input{border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500;outline:none;padding-top:2px}
+.search .btn{padding:0 28px}
+
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.head h2{font-size:clamp(46px,6vw,88px)}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:500;font-size:14px;transition:.3s}
+.chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.home{background:var(--card);border-radius:24px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.home.hidden{display:none}
+.home:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(20,23,28,.35)}
+.pic{position:relative;height:240px;overflow:hidden}
+.pic .scene{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.home:hover .scene{transform:scale(1.08)}
+.s1{background:linear-gradient(160deg,#ffd7b0,#f6a77a 50%,#6b5a8e)}
+.s2{background:linear-gradient(160deg,#c6f1ff,#7fc8e8 50%,#2c6e8f)}
+.s3{background:linear-gradient(160deg,#e7f5d6,#a6d48a 50%,#3f7a4a)}
+.s4{background:linear-gradient(160deg,#f2e3ff,#c3a3f0 50%,#4b3d8f)}
+.s5{background:linear-gradient(160deg,#fff1c6,#f5c860 50%,#9a6b20)}
+.s6{background:linear-gradient(160deg,#dfe6ff,#8fa3ff 50%,#2347ff)}
+.house{position:absolute;left:50%;bottom:0;translate:-50% 0;width:58%;height:62%}
+.house .body{position:absolute;inset:30% 0 0;background:#fff;border-radius:6px 6px 0 0;box-shadow:inset 0 -10px 0 rgba(0,0,0,.05)}
+.house .roof{position:absolute;left:-6%;right:-6%;top:0;height:36%;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house .win{position:absolute;width:18%;height:22%;background:#ffd986;border-radius:3px;top:48%;animation:lights 6s steps(2) infinite}
+.house .win.a{left:14%}.house .win.b{right:14%;animation-delay:1.5s}
+.house .door{position:absolute;left:41%;width:18%;height:34%;bottom:0;background:var(--blue);border-radius:4px 4px 0 0}
+.tower{position:absolute;bottom:0;width:22%;background:#fff;border-radius:4px 4px 0 0;background-image:repeating-linear-gradient(0deg,transparent 0 10px,#ffd986 10px 14px);background-size:60% 100%;background-repeat:no-repeat;background-position:center}
+.badge{position:absolute;top:14px;left:14px;background:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.fav{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);border:0;cursor:pointer;font-size:17px;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.fav:active{transform:scale(.8)}
+.fav.on{animation:pop .4s var(--ease)}
+@keyframes pop{50%{transform:scale(1.35)}}
+.home .body2{padding:20px 22px 24px}
+.home .pr{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.home .pr small{font-size:14px;color:var(--muted);font-weight:500}
+.home h3{font-size:17px;font-weight:600;margin:4px 0 2px}
+.home .loc{color:var(--muted);font-size:14px}
+.home .feat{display:flex;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.calc{background:var(--ink);color:#fff;border-radius:32px;padding:48px}
+.calc h2{font-size:clamp(40px,4.5vw,64px);margin-bottom:30px}
+.calc h2 em{color:#8fa3ff}
+.slider{margin-bottom:26px}
+.slider .top{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.6);margin-bottom:10px}
+.slider .top b{color:#fff;font-size:16px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:6px;background:rgba(255,255,255,.15);outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#8fa3ff;border:4px solid #fff;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#8fa3ff;border:4px solid #fff;cursor:pointer}
+.result{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.result span{color:rgba(255,255,255,.6);font-size:14px}
+.result strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:60px;line-height:1}
+.why{background:var(--sky);border-radius:32px;padding:48px;display:grid;gap:20px;align-content:start}
+.why h2{font-size:clamp(40px,4.5vw,64px)}
+.why .item{display:flex;gap:16px;padding:20px;background:#fff;border-radius:18px;transition:transform .4s var(--ease)}
+.why .item:hover{transform:translateX(8px)}
+.why .item i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px}
+.why .item b{display:block;margin-bottom:2px}
+.why .item span{color:var(--muted);font-size:14.5px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.nums strong{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(54px,6vw,90px);line-height:1}
+.nums span{color:var(--muted);font-size:14px}
+footer{padding:50px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+
+@media(max-width:980px){.nav ul{display:none}.hero-top{grid-template-columns:1fr}.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1;padding:14px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media(max-width:600px){section{padding:84px 0}.grid{grid-template-columns:1fr}.search{grid-template-columns:1fr}.calc,.why{padding:30px}.result strong{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.fade,.w>span,.bld{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" data-progress></div>
+<div class="concept">Projet concept · marque fictive</div>
+
+<header data-header><div class="wrap"><div class="nav">
+  <a href="#" class="logo"><i>N</i>Nova Habitat</a>
+  <ul><li><a href="#biens">Biens</a></li><li><a href="#simulateur">Simulateur</a></li><li><a href="#agence">L'agence</a></li></ul>
+  <a href="#biens" class="btn btn-ink" data-magnetic>Estimer mon bien</a>
+</div></div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <div class="hero-top">
+    <h1><span class="w"><span>Trouvez le</span></span> <span class="w"><span style="transition-delay:.1s">lieu où</span></span><br><span class="w"><span style="transition-delay:.2s"><em>tout commence</em>.</span></span></h1>
+    <p class="fade" style="transition-delay:.5s">Appartements, villas et bureaux à Casablanca, sélectionnés et visités par notre équipe avant d'être publiés.</p>
+  </div>
+  <div class="visual fade" style="transition-delay:.2s">
+    <div class="sun"></div>
+    <div class="cloud" style="width:120px;top:18%;animation-duration:38s"></div>
+    <div class="cloud" style="width:80px;top:30%;animation-duration:52s;animation-delay:-20s"></div>
+    <div class="city">
+      <div class="bld" style="height:38%;transition-delay:.3s"></div><div class="bld" style="height:58%;transition-delay:.4s"></div>
+      <div class="bld b" style="height:78%;transition-delay:.5s"></div><div class="bld" style="height:48%;transition-delay:.6s"></div>
+      <div class="bld" style="height:66%;transition-delay:.7s"></div><div class="bld" style="height:34%;transition-delay:.8s"></div>
+      <div class="bld" style="height:54%;transition-delay:.9s"></div>
+    </div>
+  </div>
+  <form class="search fade" style="transition-delay:.6s" onsubmit="event.preventDefault();document.getElementById('biens').scrollIntoView()">
+    <label>Quartier<select><option>Tous les quartiers</option><option>Anfa</option><option>Maarif</option><option>Gauthier</option><option>Bouskoura</option></select></label>
+    <label>Type<select><option>Appartement</option><option>Villa</option><option>Bureau</option></select></label>
+    <label>Budget max<select><option>2 000 000 DH</option><option>4 000 000 DH</option><option>8 000 000 DH</option></select></label>
+    <button class="btn btn-blue">Rechercher</button>
+  </form>
+</div></section>
+
+<section id="biens"><div class="wrap">
+  <div class="head">
+    <h2 class="reveal">Biens <em>à la une</em></h2>
+    <div class="chips reveal" data-tabs=".home"><button data-tab="all" class="active">Tous</button><button data-tab="appart">Appartements</button><button data-tab="villa">Villas</button><button data-tab="bureau">Bureaux</button></div>
+  </div>
+  <div class="grid">
+    <article class="home reveal" data-cat="appart"><div class="pic"><div class="scene s1"><div class="tower" style="left:20%;height:70%"></div><div class="tower" style="left:52%;height:88%"></div></div><span class="badge">Nouveau</span><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">1 950 000 <small>DH</small></div><h3>Appartement lumineux, vue dégagée</h3><div class="loc">Maarif, Casablanca</div><div class="feat"><span>🛏 3 ch.</span><span>🛁 2 sdb</span><span>📐 118 m²</span></div></div></article>
+    <article class="home reveal" style="--d:.1s" data-cat="villa"><div class="pic"><div class="scene s3"><div class="house"><div class="roof"></div><div class="body"></div><div class="win a"></div><div class="win b"></div><div class="door"></div></div></div><span class="badge">Exclusivité</span><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">6 400 000 <small>DH</small></div><h3>Villa avec jardin et piscine</h3><div class="loc">Bouskoura</div><div class="feat"><span>🛏 5 ch.</span><span>🛁 4 sdb</span><span>📐 420 m²</span></div></div></article>
+    <article class="home reveal" style="--d:.2s" data-cat="bureau"><div class="pic"><div class="scene s6"><div class="tower" style="left:39%;height:92%;width:24%"></div></div><span class="badge">Location</span><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">22 000 <small>DH / mois</small></div><h3>Plateau de bureaux aménagé</h3><div class="loc">Casa Finance City</div><div class="feat"><span>🪑 12 postes</span><span>🅿️ 3 places</span><span>📐 160 m²</span></div></div></article>
+    <article class="home reveal" data-cat="appart"><div class="pic"><div class="scene s2"><div class="tower" style="left:28%;height:80%;width:26%"></div><div class="tower" style="left:60%;height:56%"></div></div><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">3 300 000 <small>DH</small></div><h3>Duplex avec terrasse</h3><div class="loc">Gauthier, Casablanca</div><div class="feat"><span>🛏 4 ch.</span><span>🛁 3 sdb</span><span>📐 185 m²</span></div></div></article>
+    <article class="home reveal" style="--d:.1s" data-cat="villa"><div class="pic"><div class="scene s5"><div class="house"><div class="roof"></div><div class="body"></div><div class="win a"></div><div class="win b"></div><div class="door"></div></div></div><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">9 800 000 <small>DH</small></div><h3>Villa contemporaine</h3><div class="loc">Anfa, Casablanca</div><div class="feat"><span>🛏 6 ch.</span><span>🛁 5 sdb</span><span>📐 610 m²</span></div></div></article>
+    <article class="home reveal" style="--d:.2s" data-cat="appart"><div class="pic"><div class="scene s4"><div class="tower" style="left:18%;height:60%"></div><div class="tower" style="left:44%;height:84%"></div><div class="tower" style="left:70%;height:46%"></div></div><span class="badge">Coup de cœur</span><button class="fav" aria-label="Favori">♡</button></div><div class="body2"><div class="pr">1 250 000 <small>DH</small></div><h3>Studio meublé, proche tramway</h3><div class="loc">Centre-ville, Casablanca</div><div class="feat"><span>🛏 1 ch.</span><span>🛁 1 sdb</span><span>📐 52 m²</span></div></div></article>
+  </div>
+</div></section>
+
+<section id="simulateur" style="padding-top:0"><div class="wrap split">
+  <div class="calc reveal">
+    <h2>Simulez votre <em>crédit</em></h2>
+    <div class="slider"><div class="top"><span>Prix du bien</span><b id="vPrice"></b></div><input type="range" id="price" min="500000" max="10000000" step="50000" value="2000000"></div>
+    <div class="slider"><div class="top"><span>Apport</span><b id="vDown"></b></div><input type="range" id="down" min="0" max="50" step="5" value="20"></div>
+    <div class="slider"><div class="top"><span>Durée</span><b id="vYears"></b></div><input type="range" id="years" min="5" max="25" step="1" value="20"></div>
+    <div class="result"><span>Mensualité estimée<br><small>Taux indicatif 4,5 % · à titre d'exemple</small></span><strong id="monthly"></strong></div>
+  </div>
+  <div class="why reveal" style="--d:.15s" id="agence">
+    <h2>Pourquoi <em>Nova</em> ?</h2>
+    <div class="item"><i>✓</i><div><b>Biens vérifiés</b><span>Chaque bien est visité avant publication.</span></div></div>
+    <div class="item"><i>⚡</i><div><b>Réponse en 1 heure</b><span>Un conseiller dédié, joignable sur WhatsApp.</span></div></div>
+    <div class="item"><i>🤝</i><div><b>Accompagnement complet</b><span>Visite, négociation, notaire et financement.</span></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap nums reveal">
+  <div><strong data-count="340" data-suffix="+">0</strong><span>biens vendus</span></div>
+  <div><strong data-count="28">0</strong><span>jours en moyenne</span></div>
+  <div><strong data-count="4.9" data-dec="1">0</strong><span>satisfaction client</span></div>
+  <div><strong data-count="9">0</strong><span>quartiers couverts</span></div>
+</div></section>
+
+<div class="wrap"><footer><span>© 2026 Nova Habitat · Projet concept, marque fictive</span><span>Casablanca</span></footer></div>
+
+<!--fx--><script>
+/* Effets partagés : reveal au scroll, compteurs, boutons magnétiques, cartes 3D, barre de progression, header. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover)').matches;
+
+  const ready = () => document.body.classList.add('ready');
+  addEventListener('load', () => setTimeout(ready, reduce ? 0 : 150));
+  setTimeout(ready, 2000);
+
+  const bar = document.querySelector('[data-progress]');
+  const hdr = document.querySelector('[data-header]');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (hdr) hdr.classList.toggle('scrolled', scrollY > 60);
+    document.querySelectorAll('[data-parallax]').forEach(el => {
+      el.style.translate = `0 ${scrollY * parseFloat(el.dataset.parallax)}px`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const count = el => {
+    const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+    const fmt = v => v.toFixed(dec).replace('.', ',') + suf;
+    if (reduce) return (el.textContent = fmt(target));
+    const t0 = performance.now(), dur = 1700;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    if (en.target.dataset.count) count(en.target);
+    en.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal, [data-count]').forEach(el => io.observe(el));
+
+  if (!reduce && hover) {
+    document.querySelectorAll('[data-tilt]').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        c.style.transform = `perspective(900px) rotateX(${(y / r.height - .5) * -8}deg) rotateY(${(x / r.width - .5) * 8}deg)`;
+      });
+      c.addEventListener('mouseleave', () => (c.style.transform = ''));
+    });
+    document.querySelectorAll('[data-magnetic]').forEach(b => {
+      b.addEventListener('mousemove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      b.addEventListener('mouseleave', () => (b.style.transform = ''));
+    });
+    const cur = document.querySelector('[data-cursor]');
+    if (cur) {
+      let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+      addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+      document.querySelectorAll('a, button, [data-tilt]').forEach(el => {
+        el.addEventListener('mouseenter', () => cur.classList.add('big'));
+        el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+      });
+      const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+      loop();
+    }
+  }
+
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const btns = group.querySelectorAll('[data-tab]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      const key = b.dataset.tab;
+      document.querySelectorAll(group.dataset.tabs).forEach(item => {
+        const show = key === 'all' || item.dataset.cat === key;
+        item.classList.toggle('hidden', !show);
+      });
+    }));
+  });
+
+  document.querySelectorAll('[data-accordion] > div > button').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.parentElement.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }));
+})();
+</script><!--/fx-->
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
+const calc = () => {
+  const P = +$('price').value, d = +$('down').value, y = +$('years').value;
+  const loan = P * (1 - d / 100), r = 0.045 / 12, n = y * 12;
+  const m = loan * r / (1 - Math.pow(1 + r, -n));
+  $('vPrice').textContent = fmt(P) + ' DH'; $('vDown').textContent = d + ' %'; $('vYears').textContent = y + ' ans';
+  $('monthly').textContent = fmt(m) + ' DH';
+};
+['price', 'down', 'years'].forEach(id => $(id).addEventListener('input', calc)); calc();
+document.querySelectorAll('.fav').forEach(f => f.addEventListener('click', () => {
+  const on = f.classList.toggle('on'); f.textContent = on ? '♥' : '♡'; f.style.color = on ? '#ff3d5a' : '';
+}));
+</script>
+</body>
+</html>
