@@ -3,72 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calibra — Maintenance biomédicale</title>
-<meta name="description" content="Installation, réparation et maintenance des équipements médicaux et dentaires à Casablanca et dans la région.">
-<meta name="theme-color" content="#16212b">
+<title>Calibra — Équipement et maintenance biomédicale</title>
+<meta name="description" content="Vente d'équipements médicaux et dentaires certifiés, installation, formation et maintenance à Casablanca et dans la région.">
+<meta name="theme-color" content="#0d4a55">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --enamel:#edf0ee; --white:#fbfcfb; --ink:#16212b; --steel:#5a6870; --line:#c9d1cf;
-  --tag:#1f8a5b; --sticker:#f2c230;
+  --page:#eaf4f1; --white:#fbfdfc; --ink:#11292f; --steel:#557079; --line:#c5dad5;
+  --petrol:#0d4a55; --deep:#0a3a44; --teal:#13a08f; --mint:#cdeee5; --sun:#f5c441;
   --wide:"wdth" 118; --narrow:"wdth" 75;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--enamel);-webkit-font-smoothing:antialiased}
+body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.concept{background:var(--ink);color:#c8d0d4;font-size:13px;text-align:center;padding:7px 16px}
+.concept{background:var(--deep);color:#a9c9cc;font-size:13px;text-align:center;padding:7px 16px}
 .concept b{color:#fff;font-weight:600}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(237,240,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(13,74,85,.94);backdrop-filter:blur(10px);color:#fff}
 header .wrap{display:flex;align-items:center;gap:32px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;font-variation-settings:var(--wide);letter-spacing:-.01em}
 .logo svg{flex:none}
 nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
-nav a{text-decoration:none;color:var(--steel)}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:650;font-size:15px;text-decoration:none;border:0;cursor:pointer;border-radius:6px;padding:12px 18px;background:var(--ink);color:#fff;transition:background .15s}
-.btn:hover{background:#26343f}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.btn.go{background:var(--tag)}
-.btn.go:hover{background:#18744b}
+nav a{text-decoration:none;color:#b9d8d9}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:650;font-size:15px;text-decoration:none;border:0;cursor:pointer;border-radius:8px;padding:12px 18px;background:var(--ink);color:#fff;transition:background .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#ffd35c}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.teal:hover{background:#0f8a7b}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.1)}
 
 /* hero */
-.hero{padding:52px 0 0}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:end}
-h1{font-size:clamp(38px,4.5vw,62px);line-height:1;font-weight:820;font-variation-settings:var(--wide);letter-spacing:-.025em;max-width:15ch}
-.lead{font-size:19px;color:#2d3a44;max-width:46ch;margin:26px 0 32px}
+.hero{background:linear-gradient(160deg,var(--petrol) 0%,#0f5a62 55%,#127068 100%);color:#fff;padding:60px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.hero .text{padding-bottom:56px}
+h1{font-size:clamp(38px,4.4vw,60px);line-height:1.02;font-weight:820;font-variation-settings:var(--wide);letter-spacing:-.025em;max-width:16ch}
+.lead{font-size:19px;color:#d3ebe8;max-width:47ch;margin:24px 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1.5px solid var(--ink)}
-.facts div{padding:16px 18px 0 0;font-size:15px;color:var(--steel)}
-.facts strong{display:block;color:var(--ink);font-size:17px;font-weight:700}
-.photo{position:relative;align-self:stretch;min-height:500px}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:4px 4px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1.5px solid rgba(255,255,255,.35)}
+.facts div{padding:15px 18px 0 0;font-size:15px;color:#a9cfcd}
+.facts strong{display:block;color:#fff;font-size:17px;font-weight:700}
+.photo{position:relative;align-self:stretch;min-height:540px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:10px 10px 0 0}
 
-/* the sticker */
-.sticker{position:absolute;left:-46px;bottom:110px;width:250px;background:var(--sticker);color:var(--ink);border-radius:10px;padding:14px 16px 12px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -12px rgba(22,33,43,.45);transform:rotate(-4deg);animation:stamp .7s cubic-bezier(.2,1.4,.4,1) .35s both}
+/* sticker */
+.sticker{position:absolute;left:-46px;bottom:96px;width:250px;background:var(--sun);color:var(--ink);border-radius:10px;padding:14px 16px 12px;box-shadow:0 18px 34px -14px rgba(0,0,0,.55);transform:rotate(-4deg);animation:stamp .7s cubic-bezier(.2,1.4,.4,1) .35s both}
 .sticker .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:8px}
 .sticker .ok{font-weight:850;font-size:19px;font-variation-settings:var(--wide)}
 .sticker .seal{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
 .sticker dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
-.sticker dt{font-weight:400}
 .sticker dd{font-weight:700;text-align:right}
 .sticker .by{margin-top:8px;font-size:11.5px;font-variation-settings:var(--narrow);letter-spacing:.02em}
 @keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.sticker{animation:none}html{scroll-behavior:auto}}
+
+/* commitments + ECG */
+.pledge{background:var(--mint);padding:0;position:relative}
+.pledge::before{content:"";position:absolute;left:0;right:0;top:93px;height:2px;background:#9fd6c9}
+.pledge .ecg{position:absolute;left:28px;right:28px;top:34px;height:120px;width:calc(100% - 56px);pointer-events:none}
+.ecg .base{stroke:#9fd6c9}
+.ecg .run{stroke:var(--teal);stroke-dasharray:70 930;animation:run 4.5s linear infinite;filter:drop-shadow(0 0 4px rgba(19,160,143,.55))}
+@keyframes run{from{stroke-dashoffset:70}to{stroke-dashoffset:-930}}
+.pledge .wrap{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.pl{text-align:center;padding:62px 30px 54px}
+.pl .dot{width:58px;height:58px;margin:0 auto 22px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--petrol);box-shadow:0 0 0 6px var(--mint),0 0 0 7.5px #9fd6c9;animation:beat 4.5s ease-out infinite;position:relative;z-index:1}
+.pl:nth-child(2) .dot{animation-delay:.96s}
+.pl:nth-child(3) .dot{animation-delay:2.46s}
+.pl:nth-child(4) .dot{animation-delay:3.96s}
+@keyframes beat{0%,14%,100%{transform:scale(1);box-shadow:0 0 0 6px var(--mint),0 0 0 7.5px #9fd6c9}4%{transform:scale(1.14);box-shadow:0 0 0 6px var(--mint),0 0 0 10px var(--teal)}}
+.pl h3{font-size:22px;font-weight:800;font-variation-settings:var(--wide);margin-bottom:8px;color:var(--petrol)}
+.pl p{font-size:15.5px;color:#2f4c53;max-width:32ch;margin:0 auto}
 
 /* sections */
 section{padding:96px 0;scroll-margin-top:68px}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-weight:800;font-variation-settings:var(--wide);letter-spacing:-.02em;max-width:20ch}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
-.intro p{color:#33414b;max-width:52ch}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-weight:800;font-variation-settings:var(--wide);letter-spacing:-.02em;max-width:20ch;color:var(--petrol)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
+.intro p{color:#33505a;max-width:52ch}
+
+/* products */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.filters button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:var(--white);color:var(--petrol);padding:9px 16px;border-radius:40px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button span{font-weight:400;opacity:.65;margin-left:4px}
+.filters button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.filters button:hover:not([aria-pressed="true"]){border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{background:var(--white);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #d6e7e2;transition:border-color .2s}
+.prod:hover{border-color:var(--teal)}
+.prod.show{animation:pop .45s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.prod .pic{aspect-ratio:4/3;overflow:hidden;background:var(--mint)}
+.prod .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod:hover .pic img{transform:scale(1.05)}
+.prod .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .cat{font-size:13px;color:var(--teal);font-weight:600}
+.prod h3{font-size:17.5px;line-height:1.25;font-weight:700}
+.prod p{font-size:14.5px;color:var(--steel)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.badges span{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--mint);color:var(--petrol)}
+.badges span.ce{background:var(--petrol);color:#fff}
+.prod .ask{margin-top:auto;padding-top:8px}
+.prod .ask a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:650;font-size:14.5px;padding:10px;border-radius:8px;background:#e3f3ef;color:var(--petrol);transition:background .2s,color .2s}
+.prod .ask a:hover{background:var(--teal);color:#fff}
+.prod .ask .sm{display:none}
+@media (max-width:640px){.prod .ask .sm{display:inline}}
+.docs{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--white);border-left:4px solid var(--sun);border-radius:8px;padding:16px 20px;font-size:15.5px;color:#33505a;max-width:820px}
 
 /* equipment matrix */
 .white{background:var(--white)}
@@ -79,81 +125,95 @@ h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-weight:800;font-variat
 .matrix td:first-child{text-align:left;padding-left:0}
 .matrix td:first-child b{display:block;font-weight:700;font-size:18px}
 .matrix td:first-child span{color:var(--steel);font-size:14.5px}
-.matrix tbody tr:hover{background:#f1f4f2}
-.yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tag);color:#fff}
-.no{color:#a5afb3}
+.matrix tbody tr:hover{background:#f0f8f6}
+.yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff}
+.no{color:#a5b8b8}
 .note{margin-top:22px;font-size:15px;color:var(--steel);max-width:70ch}
 
 /* photo strip */
-.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
-.strip figure{position:relative;overflow:hidden;border-radius:4px;background:#d5dbd9}
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:250px 250px;gap:14px}
+.strip figure{position:relative;overflow:hidden;border-radius:12px;background:var(--mint)}
 .strip figure:first-child{grid-row:span 2}
 .strip img{width:100%;height:100%;object-fit:cover}
-.strip figcaption{position:absolute;left:0;bottom:0;right:0;padding:30px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(16,24,31,.78))}
+.strip figcaption{position:absolute;left:0;bottom:0;right:0;padding:30px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(10,58,68,.82))}
 
 /* steps */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:1.5px solid var(--ink)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);counter-reset:s;border-top:2px solid var(--petrol)}
 .steps li{counter-increment:s;padding:20px 22px 0 0}
-.steps li::before{content:counter(s);display:block;font-weight:850;font-size:44px;line-height:1;font-variation-settings:var(--wide);color:var(--tag);margin-bottom:14px}
+.steps li::before{content:counter(s);display:block;font-weight:850;font-size:44px;line-height:1;font-variation-settings:var(--wide);color:var(--teal);margin-bottom:14px}
 .steps h3{font-size:18px;font-weight:700;margin-bottom:6px}
-.steps p{font-size:15.5px;color:#3b4851}
+.steps p{font-size:15.5px;color:#3b565e}
 
 /* contracts */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--white)}
+.plans{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;background:var(--white);border:1.5px solid var(--petrol)}
 .plan{padding:34px 36px 38px}
-.plan + .plan{border-left:1.5px solid var(--ink);background:var(--ink);color:#e6ebed}
+.plan + .plan{background:var(--petrol);color:#e2f1ef}
 .plan h3{font-size:24px;font-weight:800;font-variation-settings:var(--wide);margin-bottom:6px}
 .plan .for{color:var(--steel);margin-bottom:22px}
-.plan + .plan .for{color:#9fb0b8}
+.plan + .plan .for{color:#9fc7c5}
 .plan ul{list-style:none;display:grid;gap:11px;margin-bottom:28px}
 .plan li{padding-left:28px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--tag);border-bottom:2.5px solid var(--tag);transform:rotate(-45deg)}
-.plan + .plan li::before{border-color:var(--sticker)}
-.plan + .plan .btn{background:var(--sticker);color:var(--ink)}
+.plan li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.plan + .plan li::before{border-color:var(--sun)}
+.plan:first-child .btn{background:transparent;color:var(--petrol);box-shadow:inset 0 0 0 1.5px var(--petrol)}
+.plan:first-child .btn:hover{background:var(--petrol);color:#fff}
 
 /* who + where */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.two h3{font-size:20px;font-weight:750;margin-bottom:14px}
+.two h3{font-size:20px;font-weight:750;margin-bottom:14px;color:var(--petrol)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1.5px solid var(--line);background:var(--white);border-radius:40px;padding:7px 15px;font-size:15.5px}
-.two p{color:#3b4851;margin-top:14px;font-size:15.5px}
+.chips span{border:1.5px solid var(--line);background:var(--page);border-radius:40px;padding:7px 15px;font-size:15.5px}
+.two p{color:#3b565e;margin-top:14px;font-size:15.5px}
 
-/* ticket form */
-.ticket-sec{background:var(--ink);color:#fff}
-.ticket-sec .intro p{color:#b9c6cc}
-.ticket{background:var(--white);color:var(--ink);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;padding:34px;position:relative}
-.ticket::before{content:"";position:absolute;left:0;right:0;top:-1px;height:10px;background:radial-gradient(circle at 10px -2px,var(--ink) 7px,transparent 7.5px) 0 0/20px 10px repeat-x}
+/* ticket */
+.ticket-sec{background:linear-gradient(160deg,var(--petrol),#0f5a62);color:#fff}
+.ticket-sec h2{color:#fff}
+.ticket-sec .intro p{color:#c3e0de}
+.ticket{background:var(--white);color:var(--ink);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;padding:34px;position:relative}
 .ticket .full{grid-column:1/-1}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:5px;padding:11px 12px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:7px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(19,160,143,.18)}
 textarea{min-height:96px;resize:vertical}
 .urg{display:flex;gap:10px;flex-wrap:wrap}
-.urg label{display:flex;align-items:center;gap:8px;font-weight:450;font-size:15.5px;border:1.5px solid var(--line);border-radius:5px;padding:10px 14px;cursor:pointer;margin:0}
-.urg input{width:auto;accent-color:var(--tag)}
-.urg label:has(input:checked){border-color:var(--ink);background:#f3f5f4}
+.urg label{display:flex;align-items:center;gap:8px;font-weight:450;font-size:15.5px;border:1.5px solid var(--line);border-radius:7px;padding:10px 14px;cursor:pointer;margin:0}
+.urg input{width:auto;accent-color:var(--teal)}
+.urg label:has(input:checked){border-color:var(--teal);background:#e8f6f2}
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .send small{color:var(--steel);font-size:14px}
 .err{color:#b3261e;font-size:14px;min-height:1em}
 
-footer{background:#0f171e;color:#94a3ab;font-size:14.5px;padding:44px 0}
+footer{background:var(--deep);color:#93b9bb;font-size:14.5px;padding:44px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer strong{color:#fff}
 
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sticker,.pl .dot,.prod.show{animation:none}
+  .ecg .run{animation:none;stroke-dasharray:none;opacity:.5}
+}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:960px){
   nav{display:none}
   .hero .wrap,.intro,.two{grid-template-columns:1fr}
-  .photo{min-height:320px;order:-1}
-  .sticker{left:16px;bottom:-30px;width:228px}
   .hero{padding-top:28px}
-  .hero .text{padding-top:24px}
+  .hero .text{padding:34px 0 48px}
+  .photo{min-height:320px;order:-1}
+  .photo img{border-radius:10px}
+  .sticker{left:16px;bottom:-30px;width:228px}
+  .grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr 1fr}
   .steps li{padding-bottom:26px}
   .plans{grid-template-columns:1fr}
-  .plan + .plan{border-left:0;border-top:1.5px solid var(--ink)}
   .strip{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
   .strip figure:first-child{grid-column:1/-1;grid-row:auto}
   section{padding:72px 0}
+  .pledge .wrap{grid-template-columns:1fr}
+  .pledge .ecg,.pledge::before{display:none}
+  .pl{padding:34px 10px 0;display:grid;grid-template-columns:58px 1fr;gap:0 18px;text-align:left;align-items:start}
+  .pl:last-child{padding-bottom:40px}
+  .pl .dot{grid-row:span 2;margin:0}
+  .pl p{margin:0}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
@@ -161,14 +221,22 @@ footer strong{color:#fff}
   .logo{font-size:19px}
   header .btn{padding:10px 13px;font-size:14px}
   header .btn .long{display:none}
-  .facts{grid-template-columns:1fr;gap:0}
-  .facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+  .facts{grid-template-columns:1fr}
+  .facts div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 24px;padding:0 18px 4px;scrollbar-width:none}
+  .filters button{flex:none}
+  .grid{gap:12px}
+  .prod .body{padding:12px 12px 14px}
+  .prod h3{font-size:15.5px}
+  .prod p{display:none}
+  .prod .ask .lg{display:none}
+  .badges span:not(.ce){display:none}
   .matrix thead{display:none}
   .matrix,.matrix tbody,.matrix tr,.matrix td{display:block}
   .matrix tr{border-top:1px solid var(--line);padding:14px 0}
   .matrix td{border:0;padding:0;text-align:left;display:none}
   .matrix td:first-child{display:block}
-  .matrix td.svc{display:block;margin-top:8px;font-size:14px;color:#33414b}
+  .matrix td.svc{display:block;margin-top:8px;font-size:14px;color:#33505a}
   .steps{grid-template-columns:1fr}
   .ticket{grid-template-columns:1fr;padding:26px 20px}
   .plan{padding:28px 22px}
@@ -183,16 +251,17 @@ footer strong{color:#fff}
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Calibra, accueil">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#16212b"/><path d="M5 16h5l2.5-6 4 12 3-8 1.5 2H25" fill="none" stroke="#f2c230" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#f5c441"/><path d="M5 16h5l2.5-6 4 12 3-8 1.5 2H25" fill="none" stroke="#0d4a55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Calibra
     </a>
     <nav aria-label="Navigation principale">
-      <a href="#appareils">Appareils</a>
+      <a href="#produits">Produits</a>
+      <a href="#appareils">Maintenance</a>
       <a href="#intervention">Intervention</a>
       <a href="#contrats">Contrats</a>
       <a href="#demande">Contact</a>
     </nav>
-    <a class="btn" href="tel:+212600000000"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Appeler<span class="long"> pour une panne</span></span></a>
+    <a class="btn sun" href="tel:+212600000000"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Appeler<span class="long"> pour une panne</span></span></a>
   </div>
 </header>
 
@@ -200,16 +269,16 @@ footer strong{color:#fff}
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">
     <div class="text">
-      <h1>Vos appareils médicaux remis en service, sans attendre le fournisseur.</h1>
-      <p class="lead">Installation, réparation et maintenance des équipements médicaux et dentaires, à Casablanca et dans la région. On se déplace dans votre cabinet, on répare sur place quand c'est possible, et vous recevez un rapport écrit après chaque visite.</p>
+      <h1>Équipement médical certifié, installé et entretenu par le même ingénieur.</h1>
+      <p class="lead">Calibra vend du matériel médical et dentaire certifié, l'installe dans votre cabinet, forme votre équipe et assure la maintenance ensuite. Un seul interlocuteur, de l'achat à la réparation, à Casablanca et dans la région.</p>
       <div class="cta">
-        <a class="btn go" href="#demande">Demander une intervention</a>
-        <a class="btn ghost" href="https://wa.me/212600000000">Écrire sur WhatsApp</a>
+        <a class="btn sun" href="#produits">Voir les produits</a>
+        <a class="btn line" href="#demande">Signaler une panne</a>
       </div>
       <div class="facts">
-        <div><strong>Sous 24 h</strong>à Casablanca, 48 h en région</div>
-        <div><strong>Toutes marques</strong>neuf ou d'occasion</div>
-        <div><strong>Rapport signé</strong>et étiquette de contrôle</div>
+        <div><strong>Certifiés CE</strong>avec notice et documents</div>
+        <div><strong>Installation incluse</strong>et formation de l'équipe</div>
+        <div><strong>Panne : sous 24 h</strong>à Casablanca</div>
       </div>
     </div>
     <div class="photo">
@@ -217,7 +286,7 @@ footer strong{color:#fff}
       <div class="sticker" aria-label="Exemple d'étiquette de contrôle posée après une visite">
         <div class="top">
           <span class="ok">Contrôlé</span>
-          <span class="seal"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16212b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="seal"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#11292f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <dl>
           <dt>Appareil</dt><dd>Échographe</dd>
@@ -230,11 +299,50 @@ footer strong{color:#fff}
   </div>
 </section>
 
-<section id="appareils" class="white" style="margin-top:0">
+<div class="pledge" aria-label="Nos engagements">
+  <div class="wrap">
+  <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="base" pathLength="1000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 60 H50 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H450 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H850 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H1200"/>
+    <path class="run" pathLength="1000" fill="none" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M0 60 H50 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H450 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H850 l12 -10 l10 10 h10 l6 12 l9 -58 l10 70 l8 -24 h12 l14 -12 l14 12 H1200"/>
+  </svg>
+
+    <div class="pl">
+      <div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v6c0 4.6-3 8.7-7 10-4-1.3-7-5.4-7-10V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Produits certifiés</h3>
+      <p>Marquage CE, notice en français et certificat de conformité remis avec chaque appareil.</p>
+    </div>
+    <div class="pl">
+      <div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <h3>Expertise technique</h3>
+      <p>Un ingénieur biomédical installe, règle et vous montre comment bien utiliser l'appareil.</p>
+    </div>
+    <div class="pl">
+      <div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9M20 12a8 8 0 0 1-14.3 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Service après-vente</h3>
+      <p>Pièces, maintenance préventive et dépannage par la même équipe qui a installé.</p>
+    </div>
+  </div>
+</div>
+
+<section id="produits">
   <div class="wrap">
     <div class="intro">
-      <h2>Les appareils qu'on installe et qu'on répare</h2>
-      <p>Du fauteuil dentaire au moniteur de surveillance, on travaille sur le matériel que vous utilisez tous les jours. Si votre appareil n'est pas dans la liste, appelez quand même : on vous dit franchement si on peut le prendre en charge.</p>
+      <h2>Équipements et consommables</h2>
+      <p>Du matériel choisi pour durer dans un cabinet marocain, avec des pièces disponibles. Les prix dépendent du modèle et de la configuration : demandez un devis, la réponse arrive le jour même.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="docs"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="#0d4a55" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="#0d4a55" stroke-width="2" stroke-linecap="round"/></svg>
+      <div>Chaque appareil est livré avec sa déclaration de conformité, sa notice et une fiche d'installation signée. Utile pour vos inspections et vos dossiers d'autorisation.</div>
+    </div>
+  </div>
+</section>
+
+<section id="appareils" class="white">
+  <div class="wrap">
+    <div class="intro">
+      <h2>On entretient aussi le matériel que vous avez déjà</h2>
+      <p>Acheté chez nous ou ailleurs, neuf ou d'occasion : on installe, répare et contrôle toutes les marques. Si votre appareil n'est pas dans la liste, appelez quand même, on vous dit franchement si on peut le prendre en charge.</p>
     </div>
     <table class="matrix">
       <thead><tr><th>Appareil</th><th>Installation</th><th>Réparation</th><th>Maintenance préventive</th><th>Contrôle de sécurité</th></tr></thead>
@@ -288,7 +396,7 @@ footer strong{color:#fff}
           <li>Garantie de 3 mois sur la réparation</li>
           <li>Rapport d'intervention écrit</li>
         </ul>
-        <a class="btn ghost" href="#demande">Signaler une panne</a>
+        <a class="btn" href="#demande">Signaler une panne</a>
       </div>
       <div class="plan">
         <h3>Contrat de maintenance annuel</h3>
@@ -299,7 +407,7 @@ footer strong{color:#fff}
           <li>Main-d'œuvre incluse, remise sur les pièces</li>
           <li>Registre de maintenance à jour pour les inspections</li>
         </ul>
-        <a class="btn" href="#demande">Demander un devis de contrat</a>
+        <a class="btn sun" href="#demande">Demander un devis de contrat</a>
       </div>
     </div>
   </div>
@@ -310,12 +418,12 @@ footer strong{color:#fff}
     <div>
       <h3>Pour qui on travaille</h3>
       <div class="chips"><span>Cabinets dentaires</span><span>Cliniques privées</span><span>Cabinets médicaux</span><span>Laboratoires d'analyses</span><span>Centres de radiologie</span><span>Centres d'hémodialyse</span><span>Kinésithérapeutes</span></div>
-      <p>Vous achetez du matériel d'occasion ? On peut le vérifier avant l'achat et l'installer ensuite.</p>
+      <p>Vous ouvrez un cabinet ? On peut vous conseiller sur la liste du matériel, puis tout livrer et installer avant l'ouverture.</p>
     </div>
     <div>
       <h3>Où on se déplace</h3>
       <div class="chips"><span>Casablanca</span><span>Mohammedia</span><span>Berrechid</span><span>Settat</span><span>El Jadida</span><span>Bouskoura</span><span>Rabat</span></div>
-      <p>Ailleurs au Maroc, sur rendez-vous pour les installations et les contrats.</p>
+      <p>Ailleurs au Maroc, sur rendez-vous pour les livraisons, les installations et les contrats.</p>
     </div>
   </div>
 </section>
@@ -323,7 +431,7 @@ footer strong{color:#fff}
 <section id="demande" class="ticket-sec">
   <div class="wrap">
     <div class="intro">
-      <h2>Demander une intervention</h2>
+      <h2>Demander une intervention ou un devis</h2>
       <p>Remplissez ce bon : il s'ouvre dans WhatsApp, déjà rédigé. Vous n'avez plus qu'à l'envoyer, avec une photo de l'appareil si vous pouvez.</p>
     </div>
     <form class="ticket" id="ticket" novalidate>
@@ -331,17 +439,18 @@ footer strong{color:#fff}
       <div><label for="f-city">Ville</label><input id="f-city" autocomplete="address-level2" placeholder="Ex. Casablanca, Maârif"></div>
       <div><label for="f-dev">Appareil</label><select id="f-dev"></select></div>
       <div><label for="f-brand">Marque et modèle <span style="font-weight:400;color:var(--steel)">(si vous le savez)</span></label><input id="f-brand" placeholder="Ex. Mindray DC-30"></div>
-      <div class="full"><label for="f-pb">Qu'est-ce qui ne marche pas ?</label><textarea id="f-pb" placeholder="Ex. L'appareil s'allume mais l'écran reste noir, message E04."></textarea></div>
+      <div class="full"><label for="f-pb">Votre demande</label><textarea id="f-pb" placeholder="Ex. L'appareil s'allume mais l'écran reste noir, message E04."></textarea></div>
       <div class="full">
-        <label id="urg-l">Urgence</label>
+        <label id="urg-l">Type de demande</label>
         <div class="urg" role="radiogroup" aria-labelledby="urg-l">
-          <label><input type="radio" name="u" value="L'appareil est arrêté, je ne peux plus travailler" checked> Appareil arrêté</label>
-          <label><input type="radio" name="u" value="L'appareil marche mal"> Il marche mal</label>
+          <label><input type="radio" name="u" value="Panne : l'appareil est arrêté" checked> Appareil arrêté</label>
+          <label><input type="radio" name="u" value="Panne : l'appareil marche mal"> Il marche mal</label>
+          <label><input type="radio" name="u" value="Achat d'un appareil"> Achat d'un appareil</label>
           <label><input type="radio" name="u" value="Installation ou contrat de maintenance"> Installation ou contrat</label>
         </div>
       </div>
       <div class="full send">
-        <button class="btn go" type="submit">Envoyer le bon sur WhatsApp</button>
+        <button class="btn teal" type="submit">Envoyer le bon sur WhatsApp</button>
         <small>Ou appelez le 06 00 00 00 00, de 8 h à 20 h, samedi compris.</small>
       </div>
       <p class="err full" id="err" role="alert"></p>
@@ -352,13 +461,56 @@ footer strong{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><strong>Calibra</strong>, maintenance biomédicale. Casablanca.</div>
-    <div>Projet concept réalisé par <a href="../../index.html">NewGen</a>. Marque, numéro et adresse fictifs.</div>
+    <div><strong>Calibra</strong>, équipement et maintenance biomédicale. Casablanca.</div>
+    <div>Projet concept réalisé par <a href="../../index.html">NewGen</a>. Marque, produits, numéro et adresse fictifs.</div>
   </div>
 </footer>
 
 <script>
 const WA = "212600000000";
+const wa = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+
+/* produits */
+const CATS = [["all","Tous"],["app","Appareillage"],["mob","Mobilier médical"],["acc","Accessoires et consommables"]];
+const P = [
+  ["app","moniteur","Moniteur multiparamètre","ECG, SpO2, PNI, température. Écran 12 pouces.",["Installation incluse"]],
+  ["app","echographe","Échographe sur chariot","Sondes convexe et linéaire, impression et export USB.",["Formation incluse"]],
+  ["app","papier-ecg","Électrocardiographe 12 pistes","Interprétation automatique, impression A4.",["Garantie 2 ans"]],
+  ["app","dae","Défibrillateur automatique","Guidage vocal en français et en arabe, boîtier mural.",["Installation incluse"]],
+  ["app","pousse-seringue","Pousse-seringue","Débit réglable, alarmes d'occlusion, batterie 8 h.",["Garantie 2 ans"]],
+  ["app","lampe","Lampe opératoire LED","Lumière froide, intensité réglable, bras articulé.",["Pose au plafond"]],
+  ["mob","unit","Unit dentaire complet","Fauteuil, crachoir, scialytique LED et tablette praticien.",["Installation incluse"]],
+  ["mob","fauteuil","Fauteuil de soins","Réglage électrique, revêtement facile à désinfecter.",["Garantie 2 ans"]],
+  ["mob","lit","Lit médicalisé électrique","3 moteurs, barrières latérales, roues à freins.",["Livraison incluse"]],
+  ["mob","perfusion","Pied à perfusion inox","4 crochets, base à 5 roulettes.",["En stock"]],
+  ["acc","oxymetre","Oxymètre de pouls","Affichage SpO2 et pouls, piles fournies.",["En stock"]],
+  ["acc","tensiometre","Tensiomètre électronique","Brassard adulte, mémoire 120 mesures.",["En stock"]],
+  ["acc","instruments","Instruments chirurgicaux inox","Ciseaux, pinces, porte-aiguilles, autoclavables.",["Au détail ou en kit"]],
+  ["acc","gants","Gants d'examen nitrile","Sans poudre, boîtes de 100, tailles S à XL.",["Commande en carton"]]
+];
+const LABEL = {app:"Appareillage",mob:"Mobilier médical",acc:"Accessoires et consommables"};
+const chat = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>';
+const grid = document.getElementById("grid"), filt = document.getElementById("filters");
+filt.innerHTML = CATS.map(([k,n]) => `<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${n}<span>${k==="all"?P.length:P.filter(p=>p[0]===k).length}</span></button>`).join("");
+function show(k){
+  const list = P.filter(p => k==="all" || p[0]===k);
+  grid.innerHTML = list.map(([c,img,n,d,b],i) => `
+    <article class="prod show" style="--i:${i}">
+      <div class="pic"><img src="images/p/${img}.jpg" alt="${n}" loading="lazy" width="640" height="520"></div>
+      <div class="body">
+        <span class="cat">${LABEL[c]}</span>
+        <h3>${n}</h3>
+        <p>${d}</p>
+        <div class="badges"><span class="ce">CE</span>${b.map(x=>`<span>${x}</span>`).join("")}</div>
+        <div class="ask"><a href="${wa("Bonjour Calibra, je voudrais un devis pour : " + n + ".")}" target="_blank" rel="noopener">${chat}<span class="lg">Demander un devis</span><span class="sm">Devis</span></a></div>
+      </div>
+    </article>`).join("");
+  filt.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k===k));
+}
+filt.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.k); });
+show("all");
+
+/* matrice maintenance */
 const ALL = ["i","r","p","c"];
 const DEV = [
   ["Fauteuils et units dentaires","Moteurs, pédale, éclairage, aspiration",ALL],
@@ -379,32 +531,33 @@ document.getElementById("rows").innerHTML = DEV.map(([n,d,s]) =>
   `<tr><td><b>${n}</b><span>${d}</span></td>${ALL.map(k => `<td>${s.includes(k)?tick:'<span class="no" aria-label="non">–</span>'}</td>`).join("")}<td class="svc">${s.map(k=>LBL[k]).join(", ").replace(/^./,c=>c.toUpperCase())}</td></tr>`
 ).join("");
 const sel = document.getElementById("f-dev");
-sel.innerHTML = '<option value="">Choisir…</option>' + DEV.map(d=>`<option>${d[0]}</option>`).join("") + "<option>Autre appareil</option>";
+sel.innerHTML = '<option value="">Choisir…</option><optgroup label="Maintenance">' + DEV.map(d=>`<option>${d[0]}</option>`).join("") + '</optgroup><optgroup label="Achat">' + P.map(p=>`<option>${p[2]}</option>`).join("") + "</optgroup><option>Autre appareil</option>";
 
-// étiquette : visite il y a 3 jours, prochaine dans 6 mois
+/* étiquette : visite il y a 3 jours, prochaine dans 6 mois */
 const fmt = d => d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"});
 const v = new Date(); v.setDate(v.getDate()-3);
 const n = new Date(v); n.setMonth(n.getMonth()+6);
 document.getElementById("d1").textContent = fmt(v);
 document.getElementById("d2").textContent = n.toLocaleDateString("fr-FR",{month:"2-digit",year:"numeric"});
 
+/* bon d'intervention */
 document.getElementById("ticket").addEventListener("submit", e => {
   e.preventDefault();
   const g = id => document.getElementById(id).value.trim();
   const err = document.getElementById("err");
-  if (!g("f-dev") || !g("f-pb")) { err.textContent = "Choisissez l'appareil et décrivez la panne, puis envoyez."; (g("f-dev")?document.getElementById("f-pb"):sel).focus(); return; }
+  if (!g("f-dev") || !g("f-pb")) { err.textContent = "Choisissez l'appareil et décrivez votre demande, puis envoyez."; (g("f-dev")?document.getElementById("f-pb"):sel).focus(); return; }
   err.textContent = "";
   const u = document.querySelector('input[name="u"]:checked').value;
   const lines = [
-    "Bonjour Calibra, je demande une intervention.",
+    "Bonjour Calibra,",
     "",
+    "Demande : " + u,
     "Appareil : " + g("f-dev") + (g("f-brand") ? " (" + g("f-brand") + ")" : ""),
-    "Panne : " + g("f-pb"),
-    "Urgence : " + u,
+    "Détails : " + g("f-pb"),
     g("f-who") ? "Établissement : " + g("f-who") : "",
     g("f-city") ? "Ville : " + g("f-city") : ""
   ].filter((l,i)=>l||i===1);
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  window.open(wa(lines.join("\n")), "_blank", "noopener");
 });
 </script>
 </body>
