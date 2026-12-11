@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibra — Maintenance biomédicale</title>
+<meta name="description" content="Installation, réparation et maintenance des équipements médicaux et dentaires à Casablanca et dans la région.">
+<meta name="theme-color" content="#16212b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --enamel:#edf0ee; --white:#fbfcfb; --ink:#16212b; --steel:#5a6870; --line:#c9d1cf;
+  --tag:#1f8a5b; --sticker:#f2c230;
+  --wide:"wdth" 118; --narrow:"wdth" 75;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--enamel);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.concept{background:var(--ink);color:#c8d0d4;font-size:13px;text-align:center;padding:7px 16px}
+.concept b{color:#fff;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(237,240,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;font-variation-settings:var(--wide);letter-spacing:-.01em}
+.logo svg{flex:none}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--steel)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:650;font-size:15px;text-decoration:none;border:0;cursor:pointer;border-radius:6px;padding:12px 18px;background:var(--ink);color:#fff;transition:background .15s}
+.btn:hover{background:#26343f}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.go{background:var(--tag)}
+.btn.go:hover{background:#18744b}
+
+/* hero */
+.hero{padding:52px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:end}
+h1{font-size:clamp(38px,4.5vw,62px);line-height:1;font-weight:820;font-variation-settings:var(--wide);letter-spacing:-.025em;max-width:15ch}
+.lead{font-size:19px;color:#2d3a44;max-width:46ch;margin:26px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1.5px solid var(--ink)}
+.facts div{padding:16px 18px 0 0;font-size:15px;color:var(--steel)}
+.facts strong{display:block;color:var(--ink);font-size:17px;font-weight:700}
+.photo{position:relative;align-self:stretch;min-height:500px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:4px 4px 0 0}
+
+/* the sticker */
+.sticker{position:absolute;left:-46px;bottom:110px;width:250px;background:var(--sticker);color:var(--ink);border-radius:10px;padding:14px 16px 12px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -12px rgba(22,33,43,.45);transform:rotate(-4deg);animation:stamp .7s cubic-bezier(.2,1.4,.4,1) .35s both}
+.sticker .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:8px}
+.sticker .ok{font-weight:850;font-size:19px;font-variation-settings:var(--wide)}
+.sticker .seal{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
+.sticker dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.sticker dt{font-weight:400}
+.sticker dd{font-weight:700;text-align:right}
+.sticker .by{margin-top:8px;font-size:11.5px;font-variation-settings:var(--narrow);letter-spacing:.02em}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sticker{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:96px 0;scroll-margin-top:68px}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-weight:800;font-variation-settings:var(--wide);letter-spacing:-.02em;max-width:20ch}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
+.intro p{color:#33414b;max-width:52ch}
+
+/* equipment matrix */
+.white{background:var(--white)}
+.matrix{width:100%;border-collapse:collapse;font-size:16px}
+.matrix th{font-weight:600;font-size:14px;color:var(--steel);text-align:center;padding:0 8px 14px;vertical-align:bottom;font-variation-settings:var(--narrow)}
+.matrix th:first-child{text-align:left}
+.matrix td{border-top:1px solid var(--line);padding:15px 8px;text-align:center}
+.matrix td:first-child{text-align:left;padding-left:0}
+.matrix td:first-child b{display:block;font-weight:700;font-size:18px}
+.matrix td:first-child span{color:var(--steel);font-size:14.5px}
+.matrix tbody tr:hover{background:#f1f4f2}
+.yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tag);color:#fff}
+.no{color:#a5afb3}
+.note{margin-top:22px;font-size:15px;color:var(--steel);max-width:70ch}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.strip figure{position:relative;overflow:hidden;border-radius:4px;background:#d5dbd9}
+.strip figure:first-child{grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:0;bottom:0;right:0;padding:30px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(16,24,31,.78))}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:1.5px solid var(--ink)}
+.steps li{counter-increment:s;padding:20px 22px 0 0}
+.steps li::before{content:counter(s);display:block;font-weight:850;font-size:44px;line-height:1;font-variation-settings:var(--wide);color:var(--tag);margin-bottom:14px}
+.steps h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.steps p{font-size:15.5px;color:#3b4851}
+
+/* contracts */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--white)}
+.plan{padding:34px 36px 38px}
+.plan + .plan{border-left:1.5px solid var(--ink);background:var(--ink);color:#e6ebed}
+.plan h3{font-size:24px;font-weight:800;font-variation-settings:var(--wide);margin-bottom:6px}
+.plan .for{color:var(--steel);margin-bottom:22px}
+.plan + .plan .for{color:#9fb0b8}
+.plan ul{list-style:none;display:grid;gap:11px;margin-bottom:28px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--tag);border-bottom:2.5px solid var(--tag);transform:rotate(-45deg)}
+.plan + .plan li::before{border-color:var(--sticker)}
+.plan + .plan .btn{background:var(--sticker);color:var(--ink)}
+
+/* who + where */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3{font-size:20px;font-weight:750;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--line);background:var(--white);border-radius:40px;padding:7px 15px;font-size:15.5px}
+.two p{color:#3b4851;margin-top:14px;font-size:15.5px}
+
+/* ticket form */
+.ticket-sec{background:var(--ink);color:#fff}
+.ticket-sec .intro p{color:#b9c6cc}
+.ticket{background:var(--white);color:var(--ink);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;padding:34px;position:relative}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-1px;height:10px;background:radial-gradient(circle at 10px -2px,var(--ink) 7px,transparent 7.5px) 0 0/20px 10px repeat-x}
+.ticket .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:5px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.urg{display:flex;gap:10px;flex-wrap:wrap}
+.urg label{display:flex;align-items:center;gap:8px;font-weight:450;font-size:15.5px;border:1.5px solid var(--line);border-radius:5px;padding:10px 14px;cursor:pointer;margin:0}
+.urg input{width:auto;accent-color:var(--tag)}
+.urg label:has(input:checked){border-color:var(--ink);background:#f3f5f4}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.send small{color:var(--steel);font-size:14px}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+
+footer{background:#0f171e;color:#94a3ab;font-size:14.5px;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer strong{color:#fff}
+
+@media (max-width:960px){
+  nav{display:none}
+  .hero .wrap,.intro,.two{grid-template-columns:1fr}
+  .photo{min-height:320px;order:-1}
+  .sticker{left:16px;bottom:-30px;width:228px}
+  .hero{padding-top:28px}
+  .hero .text{padding-top:24px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li{padding-bottom:26px}
+  .plans{grid-template-columns:1fr}
+  .plan + .plan{border-left:0;border-top:1.5px solid var(--ink)}
+  .strip{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
+  .strip figure:first-child{grid-column:1/-1;grid-row:auto}
+  section{padding:72px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  header .wrap{gap:12px}
+  .logo{font-size:19px}
+  header .btn{padding:10px 13px;font-size:14px}
+  header .btn .long{display:none}
+  .facts{grid-template-columns:1fr;gap:0}
+  .facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+  .matrix thead{display:none}
+  .matrix,.matrix tbody,.matrix tr,.matrix td{display:block}
+  .matrix tr{border-top:1px solid var(--line);padding:14px 0}
+  .matrix td{border:0;padding:0;text-align:left;display:none}
+  .matrix td:first-child{display:block}
+  .matrix td.svc{display:block;margin-top:8px;font-size:14px;color:#33414b}
+  .steps{grid-template-columns:1fr}
+  .ticket{grid-template-columns:1fr;padding:26px 20px}
+  .plan{padding:28px 22px}
+}
+@media (min-width:641px){.matrix td.svc{display:none}}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>Projet concept</b> réalisé par NewGen. Marque fictive, photos d'illustration (Unsplash).</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Calibra, accueil">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#16212b"/><path d="M5 16h5l2.5-6 4 12 3-8 1.5 2H25" fill="none" stroke="#f2c230" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Calibra
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#appareils">Appareils</a>
+      <a href="#intervention">Intervention</a>
+      <a href="#contrats">Contrats</a>
+      <a href="#demande">Contact</a>
+    </nav>
+    <a class="btn" href="tel:+212600000000"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Appeler<span class="long"> pour une panne</span></span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="text">
+      <h1>Vos appareils médicaux remis en service, sans attendre le fournisseur.</h1>
+      <p class="lead">Installation, réparation et maintenance des équipements médicaux et dentaires, à Casablanca et dans la région. On se déplace dans votre cabinet, on répare sur place quand c'est possible, et vous recevez un rapport écrit après chaque visite.</p>
+      <div class="cta">
+        <a class="btn go" href="#demande">Demander une intervention</a>
+        <a class="btn ghost" href="https://wa.me/212600000000">Écrire sur WhatsApp</a>
+      </div>
+      <div class="facts">
+        <div><strong>Sous 24 h</strong>à Casablanca, 48 h en région</div>
+        <div><strong>Toutes marques</strong>neuf ou d'occasion</div>
+        <div><strong>Rapport signé</strong>et étiquette de contrôle</div>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/hero.jpg" alt="Technicien en gants bleus réglant un échographe" width="1200" height="1400">
+      <div class="sticker" aria-label="Exemple d'étiquette de contrôle posée après une visite">
+        <div class="top">
+          <span class="ok">Contrôlé</span>
+          <span class="seal"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#16212b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <dl>
+          <dt>Appareil</dt><dd>Échographe</dd>
+          <dt>Visite</dt><dd id="d1">—</dd>
+          <dt>Prochaine</dt><dd id="d2">—</dd>
+        </dl>
+        <div class="by">Calibra · maintenance biomédicale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="appareils" class="white" style="margin-top:0">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Les appareils qu'on installe et qu'on répare</h2>
+      <p>Du fauteuil dentaire au moniteur de surveillance, on travaille sur le matériel que vous utilisez tous les jours. Si votre appareil n'est pas dans la liste, appelez quand même : on vous dit franchement si on peut le prendre en charge.</p>
+    </div>
+    <table class="matrix">
+      <thead><tr><th>Appareil</th><th>Installation</th><th>Réparation</th><th>Maintenance préventive</th><th>Contrôle de sécurité</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Pour la radiologie, on s'occupe de l'installation mécanique, de l'électronique et de l'étalonnage. Les contrôles réglementaires de radioprotection restent faits par un organisme agréé, qu'on peut vous aider à contacter.</p>
+  </div>
+</section>
+
+<section style="padding-top:0" class="white">
+  <div class="wrap">
+    <div class="strip">
+      <figure><img src="images/atelier.jpg" alt="Cartes électroniques et multimètre sur un établi" loading="lazy"><figcaption>Diagnostic des cartes électroniques à l'atelier</figcaption></figure>
+      <figure><img src="images/moniteur.jpg" alt="Moniteur de surveillance affichant des courbes" loading="lazy"><figcaption>Moniteurs et ECG</figcaption></figure>
+      <figure><img src="images/fauteuil.jpg" alt="Fauteuil dentaire dans un cabinet" loading="lazy"><figcaption>Fauteuils et units dentaires</figcaption></figure>
+      <figure><img src="images/echo.jpg" alt="Échographe sur chariot" loading="lazy"><figcaption>Échographes</figcaption></figure>
+      <figure><img src="images/chambre.jpg" alt="Pousse-seringue et matériel de perfusion au mur d'une chambre" loading="lazy"><figcaption>Pousse-seringues et pompes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="intervention">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Comment se passe une intervention</h2>
+      <p>Vous savez à chaque étape ce qui se passe et combien ça coûte. Rien n'est réparé sans votre accord sur le devis.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Vous nous appelez</h3><p>Vous décrivez la panne par téléphone ou WhatsApp, avec une photo de l'écran ou du message d'erreur si possible.</p></li>
+      <li><h3>Diagnostic sur place</h3><p>Un ingénieur se déplace, teste l'appareil et trouve la cause de la panne.</p></li>
+      <li><h3>Devis clair</h3><p>Main-d'œuvre et pièces séparées, délai annoncé. Vous validez avant qu'on commence.</p></li>
+      <li><h3>Réparation</h3><p>Sur place pour la plupart des pannes, ou à l'atelier avec un appareil de prêt quand on en a un.</p></li>
+      <li><h3>Contrôle et rapport</h3><p>Essais de fonctionnement, étiquette de contrôle sur l'appareil et rapport écrit pour votre dossier.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contrats" style="padding-top:0">
+  <div class="wrap">
+    <div class="intro">
+      <h2>À l'appel ou sous contrat</h2>
+      <p>Un appareil entretenu régulièrement tombe moins en panne et dure plus longtemps. Le contrat annuel sert surtout à ça : passer avant que ça casse.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Intervention à l'appel</h3>
+        <p class="for">Pour une panne ou une installation ponctuelle.</p>
+        <ul>
+          <li>Déplacement et diagnostic facturés une fois</li>
+          <li>Devis avant toute réparation</li>
+          <li>Garantie de 3 mois sur la réparation</li>
+          <li>Rapport d'intervention écrit</li>
+        </ul>
+        <a class="btn ghost" href="#demande">Signaler une panne</a>
+      </div>
+      <div class="plan">
+        <h3>Contrat de maintenance annuel</h3>
+        <p class="for">Pour les cabinets et cliniques qui ne peuvent pas s'arrêter.</p>
+        <ul>
+          <li>2 à 4 visites préventives par an selon vos appareils</li>
+          <li>Intervention prioritaire en cas de panne</li>
+          <li>Main-d'œuvre incluse, remise sur les pièces</li>
+          <li>Registre de maintenance à jour pour les inspections</li>
+        </ul>
+        <a class="btn" href="#demande">Demander un devis de contrat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap two">
+    <div>
+      <h3>Pour qui on travaille</h3>
+      <div class="chips"><span>Cabinets dentaires</span><span>Cliniques privées</span><span>Cabinets médicaux</span><span>Laboratoires d'analyses</span><span>Centres de radiologie</span><span>Centres d'hémodialyse</span><span>Kinésithérapeutes</span></div>
+      <p>Vous achetez du matériel d'occasion ? On peut le vérifier avant l'achat et l'installer ensuite.</p>
+    </div>
+    <div>
+      <h3>Où on se déplace</h3>
+      <div class="chips"><span>Casablanca</span><span>Mohammedia</span><span>Berrechid</span><span>Settat</span><span>El Jadida</span><span>Bouskoura</span><span>Rabat</span></div>
+      <p>Ailleurs au Maroc, sur rendez-vous pour les installations et les contrats.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demande" class="ticket-sec">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Demander une intervention</h2>
+      <p>Remplissez ce bon : il s'ouvre dans WhatsApp, déjà rédigé. Vous n'avez plus qu'à l'envoyer, avec une photo de l'appareil si vous pouvez.</p>
+    </div>
+    <form class="ticket" id="ticket" novalidate>
+      <div><label for="f-who">Cabinet ou établissement</label><input id="f-who" autocomplete="organization" placeholder="Ex. Cabinet dentaire Dr Alami"></div>
+      <div><label for="f-city">Ville</label><input id="f-city" autocomplete="address-level2" placeholder="Ex. Casablanca, Maârif"></div>
+      <div><label for="f-dev">Appareil</label><select id="f-dev"></select></div>
+      <div><label for="f-brand">Marque et modèle <span style="font-weight:400;color:var(--steel)">(si vous le savez)</span></label><input id="f-brand" placeholder="Ex. Mindray DC-30"></div>
+      <div class="full"><label for="f-pb">Qu'est-ce qui ne marche pas ?</label><textarea id="f-pb" placeholder="Ex. L'appareil s'allume mais l'écran reste noir, message E04."></textarea></div>
+      <div class="full">
+        <label id="urg-l">Urgence</label>
+        <div class="urg" role="radiogroup" aria-labelledby="urg-l">
+          <label><input type="radio" name="u" value="L'appareil est arrêté, je ne peux plus travailler" checked> Appareil arrêté</label>
+          <label><input type="radio" name="u" value="L'appareil marche mal"> Il marche mal</label>
+          <label><input type="radio" name="u" value="Installation ou contrat de maintenance"> Installation ou contrat</label>
+        </div>
+      </div>
+      <div class="full send">
+        <button class="btn go" type="submit">Envoyer le bon sur WhatsApp</button>
+        <small>Ou appelez le 06 00 00 00 00, de 8 h à 20 h, samedi compris.</small>
+      </div>
+      <p class="err full" id="err" role="alert"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Calibra</strong>, maintenance biomédicale. Casablanca.</div>
+    <div>Projet concept réalisé par <a href="../../index.html">NewGen</a>. Marque, numéro et adresse fictifs.</div>
+  </div>
+</footer>
+
+<script>
+const WA = "212600000000";
+const ALL = ["i","r","p","c"];
+const DEV = [
+  ["Fauteuils et units dentaires","Moteurs, pédale, éclairage, aspiration",ALL],
+  ["Autoclaves et stérilisateurs","Joints, sondes, cycles, test de vide",ALL],
+  ["Moniteurs de surveillance","Écran, capteurs SpO2, PNI, batteries",ALL],
+  ["Électrocardiographes (ECG)","Câbles patient, impression, étalonnage",ALL],
+  ["Échographes","Sondes, alimentation, cartes électroniques",["i","r","p"]],
+  ["Pousse-seringues et pompes","Débit, alarmes, batteries",["r","p","c"]],
+  ["Défibrillateurs","Test de charge, batteries, électrodes",["r","p","c"]],
+  ["Aspirateurs chirurgicaux","Pompe, filtres, dépression",ALL],
+  ["Compresseurs dentaires","Sécheur, purge, bruit, pression",ALL],
+  ["Radiologie dentaire","Générateur, capteur, bras articulé",["i","r","p"]],
+  ["Tables et lits médicalisés","Vérins, commandes, freins",["i","r","p"]]
+];
+const LBL = {i:"installation",r:"réparation",p:"maintenance",c:"contrôle"};
+const tick = '<span class="yes" aria-label="oui"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+document.getElementById("rows").innerHTML = DEV.map(([n,d,s]) =>
+  `<tr><td><b>${n}</b><span>${d}</span></td>${ALL.map(k => `<td>${s.includes(k)?tick:'<span class="no" aria-label="non">–</span>'}</td>`).join("")}<td class="svc">${s.map(k=>LBL[k]).join(", ").replace(/^./,c=>c.toUpperCase())}</td></tr>`
+).join("");
+const sel = document.getElementById("f-dev");
+sel.innerHTML = '<option value="">Choisir…</option>' + DEV.map(d=>`<option>${d[0]}</option>`).join("") + "<option>Autre appareil</option>";
+
+// étiquette : visite il y a 3 jours, prochaine dans 6 mois
+const fmt = d => d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"});
+const v = new Date(); v.setDate(v.getDate()-3);
+const n = new Date(v); n.setMonth(n.getMonth()+6);
+document.getElementById("d1").textContent = fmt(v);
+document.getElementById("d2").textContent = n.toLocaleDateString("fr-FR",{month:"2-digit",year:"numeric"});
+
+document.getElementById("ticket").addEventListener("submit", e => {
+  e.preventDefault();
+  const g = id => document.getElementById(id).value.trim();
+  const err = document.getElementById("err");
+  if (!g("f-dev") || !g("f-pb")) { err.textContent = "Choisissez l'appareil et décrivez la panne, puis envoyez."; (g("f-dev")?document.getElementById("f-pb"):sel).focus(); return; }
+  err.textContent = "";
+  const u = document.querySelector('input[name="u"]:checked').value;
+  const lines = [
+    "Bonjour Calibra, je demande une intervention.",
+    "",
+    "Appareil : " + g("f-dev") + (g("f-brand") ? " (" + g("f-brand") + ")" : ""),
+    "Panne : " + g("f-pb"),
+    "Urgence : " + u,
+    g("f-who") ? "Établissement : " + g("f-who") : "",
+    g("f-city") ? "Ville : " + g("f-city") : ""
+  ].filter((l,i)=>l||i===1);
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
