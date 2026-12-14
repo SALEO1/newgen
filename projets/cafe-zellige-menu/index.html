@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Zellige — Menu</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Menu digital du Café Zellige : petit-déjeuner, tajines, grillades, boissons. En français et en arabe.">
+<meta name="theme-color" content="#1f4d43">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ede2;--card:#fffaf3;--ink:#1d2a26;--muted:#6b726c;--green:#1f4d43;--terra:#c4583a;--gold:#d9a441;--line:rgba(29,42,38,.1);--ease:cubic-bezier(.2,.8,.2,1);--app:440px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:Cairo,Inter,sans-serif}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif}
+html[lang=ar] .serif{font-family:Cairo,sans-serif;font-weight:700}
+
+.demo{background:var(--ink);color:rgba(255,255,255,.75);font-size:12px;text-align:center;padding:7px 12px;position:relative;z-index:30}
+.demo b{color:#fff;font-weight:600}
+
+/* layout : panneau explicatif (desktop) + menu */
+.layout{display:grid;grid-template-columns:1fr var(--app) 1fr;min-height:100vh}
+.side{grid-column:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(24px,4vw,64px);gap:22px}
+.app{grid-column:2;background:var(--card);box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(29,42,38,.35);position:relative;min-height:100vh}
+.side.right{grid-column:3;align-items:flex-start}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.side h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.02em}
+.side h1 em{color:var(--green)}
+.side p{color:var(--muted);max-width:420px}
+.feats{list-style:none;display:grid;gap:10px}
+.feats li{display:flex;gap:12px;align-items:center;font-size:15px}
+.feats i{font-style:normal;width:36px;height:36px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -10px rgba(0,0,0,.3);flex:none}
+.tent{background:#fff;border-radius:26px;padding:24px 24px 20px;width:250px;text-align:center;box-shadow:0 30px 60px -30px rgba(29,42,38,.45);position:relative;transform:rotate(-3deg);transition:transform .6s var(--ease)}
+.tent:hover{transform:rotate(0) translateY(-4px)}
+.tent::before{content:"";position:absolute;inset:0 0 auto;height:14px;border-radius:26px 26px 0 0;background:conic-gradient(from 45deg,var(--green) 25%,var(--gold) 0 50%,var(--green) 0 75%,var(--terra) 0) 0 0/14px 14px}
+.tent .nm{font-family:Fraunces,serif;font-size:22px;margin-top:8px}
+.tent .sc{font-size:12px;color:var(--muted);margin-bottom:12px}
+.tent svg{width:170px;height:170px;margin:0 auto}
+.tent .tb{margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.by{font-size:13px;color:var(--muted)}
+.by a{color:var(--green);font-weight:600}
+
+/* en-tête du menu */
+.cover{position:relative;height:230px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+.ready .cover img{transform:none}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(20,30,27,.75))}
+.lang{position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:4px;display:flex;gap:2px;font-size:13px;font-weight:600}
+.lang button{padding:6px 12px;border-radius:999px;transition:background .3s,color .3s}
+.lang button.on{background:var(--green);color:#fff}
+.brand{position:absolute;bottom:16px;inset-inline-start:18px;inset-inline-end:18px;z-index:2;color:#fff;display:flex;align-items:flex-end;gap:14px}
+.logo{width:62px;height:62px;border-radius:18px;background:var(--green);display:grid;place-items:center;flex:none;border:3px solid #fff;font-family:Fraunces,serif;font-size:28px;position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:conic-gradient(from 45deg,var(--gold) 25%,var(--terra) 0 50%,var(--gold) 0 75%,#fff 0) 0 0/10px 10px}
+.brand h1{font-size:26px;line-height:1.1}
+.brand small{opacity:.85;font-size:13px}
+.info{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 4px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--bg)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 0 rgba(47,163,107,.6);animation:pulse 2s infinite}
+.closed .dot{background:var(--terra);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.search{display:block;margin:12px 18px 0;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px 12px 40px;font:inherit;font-size:15px;outline:none;transition:border-color .3s,box-shadow .3s}
+html[dir=rtl] .search input{padding:12px 40px 12px 14px}
+.search input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,77,67,.12)}
+.search svg{position:absolute;top:50%;inset-inline-start:14px;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+
+/* catégories */
+.chips{position:sticky;top:0;z-index:10;background:rgba(255,250,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:8px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.chips.stuck{border-color:var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line);background:#fff;transition:background .3s,color .3s,border-color .3s}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* plat du jour */
+.daily{margin:8px 18px 6px;border-radius:22px;overflow:hidden;position:relative;color:#fff;display:block;width:calc(100% - 36px);text-align:start}
+.daily img{width:100%;height:170px;object-fit:cover;transition:transform .8s var(--ease)}
+.daily:hover img{transform:scale(1.05)}
+.daily::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,30,27,.85),rgba(20,30,27,.1))}
+html[dir=rtl] .daily::after{background:linear-gradient(270deg,rgba(20,30,27,.85),rgba(20,30,27,.1))}
+.daily .in{position:absolute;inset:0;z-index:2;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.daily .lb{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.daily h3{font-size:22px;line-height:1.15}
+.daily .pr{font-weight:600}
+
+/* liste des plats */
+.cat{padding:22px 18px 4px;scroll-margin-top:64px}
+.cat h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cat h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.dish{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:14px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.dish.in{opacity:1;transform:none}
+.dish:last-child{border-bottom:0}
+.dish .tx{flex:1;min-width:0}
+.dish h3{font-size:16px;font-weight:600;line-height:1.3}
+.dish p{font-size:13.5px;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dish .row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.price{font-weight:700;color:var(--green);font-size:15px}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--ink);font-weight:500}
+.tag.pop{background:#fbeccc}.tag.new{background:#f6dcd3;color:var(--terra)}.tag.veg{background:#dfeee6}
+.dish .ph{width:92px;height:92px;border-radius:18px;overflow:hidden;flex:none;background:var(--bg);position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.dish:hover .ph img{transform:scale(1.08)}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 18px}
+.empty.show{display:block}
+.hidden{display:none!important}
+
+.foot{padding:26px 18px 30px;margin-top:18px;background:var(--bg);font-size:13.5px;color:var(--muted);display:grid;gap:6px}
+.foot b{color:var(--ink)}
+
+/* barre d'actions */
+.bar{position:sticky;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);transition:transform .2s}
+.bar a:active{transform:scale(.96)}
+.bar a.wa{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* fiche plat */
+.sheet{position:fixed;inset:0;z-index:50;pointer-events:none}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,30,27,.5);opacity:0;transition:opacity .35s}
+.sheet .pn{position:absolute;bottom:0;left:50%;width:min(100%,var(--app));transform:translate(-50%,105%);background:var(--card);border-radius:26px 26px 0 0;overflow:hidden;transition:transform .5s var(--ease);max-height:92vh;overflow-y:auto}
+.sheet.open{pointer-events:auto}
+.sheet.open .bg{opacity:1}
+.sheet.open .pn{transform:translate(-50%,0)}
+.sheet .pn img{width:100%;height:260px;object-fit:cover}
+.sheet .x{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);font-size:20px;line-height:1}
+.sheet .bd{padding:20px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:24px;line-height:1.15}
+.sheet p{color:var(--muted);margin:8px 0 14px}
+.sheet .ask{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;padding:14px;border-radius:16px;background:var(--bg);color:var(--green);font-weight:600;text-align:center}
+.sheet .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:15px;border-radius:16px;background:var(--green);color:#fff;font-weight:600;text-decoration:none}
+
+.fade{animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:1100px){.layout{grid-template-columns:1fr var(--app)}.side.right{display:none}}
+@media (max-width:760px){.layout{display:block}.side{display:none}.app{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dish{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Projet concept</b> — marque fictive · Photos d'illustration (Unsplash)</div>
+
+<div class="layout">
+  <aside class="side">
+    <div class="eyebrow">Exemple · Menu à consulter</div>
+    <h1>Votre carte, sur le <em>téléphone</em> de vos clients.</h1>
+    <p>Le client scanne le QR code posé sur la table et voit tous vos plats en photo, en français ou en arabe, puis commande au serveur. Vous changez un prix ou un plat en une minute, sans rien réimprimer.</p>
+    <ul class="feats">
+      <li><i>📷</i>Une photo pour chaque plat</li>
+      <li><i>🇲🇦</i>Français / العربية en un clic</li>
+      <li><i>✏️</i>Prix modifiables à tout moment</li>
+      <li><i>🧾</i>Le serveur prend la commande, comme d'habitude</li>
+    </ul>
+    <p class="by">Concept réalisé par <a href="../../index.html">NewGen</a>, studio web à Casablanca.</p>
+  </aside>
+
+  <main class="app" id="app">
+    <div class="cover">
+      <img src="../cafe-zellige/images/hero.jpg" alt="Table de petit-déjeuner marocain">
+      <div class="lang" role="group" aria-label="Langue"><button data-l="fr">FR</button><button data-l="ar">ع</button></div>
+      <div class="brand"><div class="logo">Z</div><div><h1 class="serif">Café Zellige</h1><small data-t="sub"></small></div></div>
+    </div>
+    <div class="info">
+      <span class="pill" id="status"><span class="dot"></span><span></span></span>
+      <span class="pill" data-t="where"></span>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
+    <nav class="chips" id="chips"></nav>
+    <button class="daily" id="daily"></button>
+    <div id="menu"></div>
+    <p class="empty" id="empty" data-t="empty"></p>
+    <div class="foot">
+      <div><b data-t="hoursL"></b> <span data-t="hours"></span></div>
+      <div><b data-t="addrL"></b> <span data-t="addr"></span></div>
+      <div data-t="prices"></div>
+    </div>
+    <div class="bar">
+      <a href="tel:+212600000000"><span>📞</span><span data-t="call"></span></a>
+      <a href="https://maps.google.com/?q=Casablanca" target="_blank" rel="noopener"><span>📍</span><span data-t="route"></span></a>
+    </div>
+  </main>
+
+  <aside class="side right">
+    <div class="tent">
+      <div class="nm">Café Zellige</div>
+      <div class="sc">Scannez pour voir le menu</div>
+      <svg role="img" aria-label="QR code du menu" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#1f4d43" d="M0 0.5h7m2 0h2m3 0h2m1 0h5m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h2m1 0h2m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h4m2 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h6m3 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m-25 1h1m2 0h1m1 0h2m1 0h2m2 0h5m4 0h5m1 0h1m-28 1h4m3 0h4m1 0h1m3 0h1m3 0h1m3 0h4m4 0h1m-32 1h1m1 0h5m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m3 0h4m1 0h1m1 0h1m-32 1h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h2m1 0h2m-33 1h2m1 0h1m2 0h1m1 0h2m6 0h2m2 0h2m2 0h1m1 0h2m1 0h1m2 0h1m-33 1h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-33 1h2m4 0h1m1 0h6m2 0h3m1 0h2m1 0h4m1 0h2m1 0h1m-32 1h1m1 0h3m3 0h1m1 0h2m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m4 0h1m-32 1h1m2 0h2m1 0h3m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h2m2 0h2m2 0h1m1 0h1m1 0h2m2 0h1m4 0h1m1 0h2m2 0h1m1 0h1m-30 1h4m1 0h2m1 0h1m11 0h1m3 0h2m4 0h3m-33 1h1m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h5m3 0h2m-33 1h1m1 0h1m1 0h4m1 0h5m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m3 0h2m-32 1h5m1 0h3m3 0h1m1 0h1m4 0h2m2 0h3m3 0h3m-33 1h3m3 0h4m1 0h1m4 0h2m1 0h1m1 0h2m2 0h3m1 0h1m2 0h1m-32 1h2m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h5m6 0h1m1 0h1m-32 1h1m1 0h1m1 0h4m1 0h3m3 0h7m2 0h5m-21 1h2m1 0h3m5 0h2m1 0h3m3 0h2m2 0h1m-33 1h7m2 0h1m4 0h1m1 0h1m7 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h2m2 0h3m1 0h2m1 0h3m2 0h1m3 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h1m1 0h4m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h2m4 0h1m2 0h1m1 0h1m1 0h1m-31 1h1m1 0h3m1 0h1m2 0h2m1 0h2m3 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m-33 1h1m5 0h1m2 0h5m1 0h1m1 0h2m1 0h2m1 0h2m-25 1h7m1 0h1m3 0h1m3 0h1m2 0h3m2 0h3m1 0h2m1 0h1"/></svg>
+      <div class="tb">Table 4</div>
+    </div>
+    <p class="by" style="max-width:250px">Ce QR code ouvre ce menu. Le client regarde, choisit, et commande au serveur. Il s'imprime sur un chevalet, un sticker ou la vitrine.</p>
+  </aside>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="pn" role="dialog" aria-modal="true">
+    <button class="x" data-close aria-label="Fermer">×</button>
+    <img id="sImg" alt="">
+    <div class="bd"><h3 class="serif" id="sName"></h3><p id="sDesc"></p><div class="row" id="sRow"></div><p class="ask" data-t="ask"></p></div>
+  </div>
+</div>
+
+<script>
+const T = {
+  fr:{sub:"Café · Cuisine marocaine",where:"📍 Casablanca",search:"Rechercher un plat…",empty:"Aucun plat trouvé.",open:"Ouvert · ferme à 23h",closed:"Fermé · ouvre à 8h",
+      daily:"Plat du jour",hoursL:"Horaires :",hours:"tous les jours, 8h – 23h",addrL:"Adresse :",addr:"Casablanca",prices:"Prix en dirhams (DH), service compris. Mis à jour aujourd'hui.",
+      call:"Appeler",route:"Itinéraire",ask:"🧾 Pour commander, appelez le serveur",
+      waMsg:d=>`Bonjour, je voudrais commander : ${d}`,pop:"★ Populaire",veg:"🌿 Végétarien",hot:"🌶 Épicé",new:"Nouveau",fri:"Le vendredi"},
+  ar:{sub:"مقهى · مطبخ مغربي",where:"📍 الدار البيضاء",search:"قلّب على شي طبق…",empty:"ما كاين حتى طبق.",open:"مفتوح · كيسد مع 23:00",closed:"مسدود · كيحل مع 8:00",
+      daily:"طبق اليوم",hoursL:"الأوقات:",hours:"كل يوم، من 8:00 حتى 23:00",addrL:"العنوان:",addr:"الدار البيضاء",prices:"الأثمنة بالدرهم، الخدمة محسوبة. محدّثة اليوم.",
+      call:"عيّط",route:"الطريق",ask:"🧾 باش تطلب، عيّط على السربي",
+      waMsg:d=>`السلام، بغيت نطلب: ${d}`,pop:"★ الأكثر طلبا",veg:"🌿 نباتي",hot:"🌶 حار",new:"جديد",fri:"نهار الجمعة"}
+};
+const CATS = [
+  {id:"ftour",fr:"Petit-déjeuner",ar:"الفطور"},
+  {id:"entrees",fr:"Entrées",ar:"المقبلات"},
+  {id:"plats",fr:"Tajines & couscous",ar:"الطواجن والكسكس"},
+  {id:"grill",fr:"Grillades & poisson",ar:"المشوي والحوت"},
+  {id:"boissons",fr:"Boissons",ar:"المشروبات"},
+  {id:"douceurs",fr:"Douceurs",ar:"الحلويات"}
+];
+const D = [
+  {c:"ftour",img:"ftour-beldi",p:45,t:["pop"],fr:["Ftour beldi","Msemen, œuf, olives, tomates, dattes, amlou et thé à la menthe."],ar:["فطور بلدي","مسمن، بيضة، زيتون، طماطم، تمر، أملو وأتاي بالنعناع."]},
+  {c:"ftour",img:"tajine-oeufs",p:35,t:["veg"],fr:["Tajine d'œufs à la tomate","Œufs, tomates fraîches, oignons, cumin et persil. Servi avec du pain."],ar:["طاجين البيض بالطماطم","بيض، طماطم طرية، بصلة، كمون ومعدنوس. معاه الخبز."]},
+  {c:"entrees",img:"entrees",p:30,t:["veg"],fr:["Salades marocaines","Zaalouk, taktouka, carottes au cumin et betteraves."],ar:["شلاضة مغربية","زعلوك، تكتوكة، خيزو بالكمون وباربا."]},
+  {c:"plats",img:"tajine-agneau",p:85,t:["pop"],fr:["Tajine d'agneau aux pruneaux","Agneau fondant, pruneaux caramélisés, amandes grillées et sésame."],ar:["طاجين اللحم بالبرقوق","لحم الغنمي طايب مزيان، برقوق، لوز محمّر وجنجلان."]},
+  {c:"plats",img:"couscous",p:70,t:["fri"],fr:["Couscous aux sept légumes","La recette du vendredi : semoule fine, légumes de saison et bouillon parfumé."],ar:["كسكس بسبع خضاري","ديال نهار الجمعة: سميدة رقيقة، خضرة ديال الوقت ومرقة معطّرة."]},
+  {c:"plats",img:"tanjia",p:90,t:[],fr:["Tanjia marrakchia","Bœuf cuit lentement au cumin, citron confit et smen."],ar:["طنجية مراكشية","لحم البقري طايب على خاطرو بالكمون، الحامض المرقد والسمن."]},
+  {c:"plats",img:"poulet",p:75,t:[],fr:["Poulet aux citrons et olives","Poulet mariné au gingembre et safran, citrons confits et olives violettes."],ar:["دجاج بالحامض والزيتون","دجاج مشرمل بسكينجبير والزعفران، الحامض المرقد والزيتون."]},
+  {c:"grill",img:"grillade",p:80,t:["pop"],fr:["Brochettes mixtes","Bœuf, poulet et kefta grillés au charbon, frites maison et salade."],ar:["قطبان مشكلين","لحم، دجاج وكفتة على الفاخر، مع البطاطا والشلاضة."]},
+  {c:"grill",img:"kefta",p:60,t:["hot"],fr:["Kefta grillée","Viande hachée aux épices, oignons et herbes, sauce piquante."],ar:["كفتة مشوية","كفتة بالعطرية، البصلة والمعدنوس، مع صوص حار."]},
+  {c:"grill",img:"poisson",p:95,t:["new"],fr:["Tajine de poisson","Poisson du jour à la chermoula, pommes de terre, poivrons et citron."],ar:["طاجين الحوت","حوت النهار بالشرمولة، البطاطا، الفلفلة والحامض."]},
+  {c:"boissons",img:"the",p:15,t:["pop"],fr:["Thé à la menthe","Thé vert, menthe fraîche, servi à la marocaine."],ar:["أتاي بالنعناع","أتاي أخضر ونعناع طري، على الطريقة المغربية."]},
+  {c:"boissons",img:"cafe-noir",p:14,t:[],fr:["Café noir","Expresso serré ou allongé."],ar:["قهوة كحلة","إكسبريسو مركّز ولا طويل."]},
+  {c:"boissons",img:"latte-glace",p:25,t:["new"],fr:["Latte glacé","Expresso, lait frais et glaçons."],ar:["لاتي بارد","إكسبريسو، حليب طري وتلج."]},
+  {c:"boissons",img:"jus-orange",p:18,t:[],fr:["Jus d'orange pressé","Oranges pressées minute."],ar:["عصير الليمون","ليمون معصور فالبلاصة."]},
+  {c:"boissons",img:"jus-avocat",p:25,t:["pop"],fr:["Jus d'avocat","Avocat, lait, dattes et une touche de miel."],ar:["عصير الأفوكا","أفوكا، حليب، تمر وشوية ديال العسل."]},
+  {c:"douceurs",img:"the-gateaux",p:35,t:[],fr:["Thé & gâteaux marocains","Une théière et une assiette de gâteaux maison."],ar:["أتاي مع الحلوة","براد ديال أتاي وطبسيل ديال الحلوة ديال الدار."]},
+  {c:"douceurs",img:"patisseries",p:45,t:[],fr:["Plateau de pâtisseries","Cornes de gazelle, ghriba, fekkas et briouates au miel."],ar:["صينية الحلويات","كعب غزال، غريبة، فقاص وبريوات بالعسل."]}
+];
+const WA = "212600000000";
+let lang = (()=>{try{return localStorage.getItem("cz-lang")}catch(e){}})() || "fr";
+const $ = s => document.querySelector(s);
+const tags = d => d.t.map(k=>`<span class="tag ${k}">${T[lang][k]}</span>`).join("");
+const price = p => lang==="ar" ? `${p} درهم` : `${p} DH`;
+
+function dailyDish(){ const day=new Date().getDay(); return day===5 ? D[4] : [D[3],D[5],D[6],D[9],D[7],D[3]][day%6]; }
+
+function render(){
+  const L=T[lang];
+  document.documentElement.lang=lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
+  $("#q").placeholder=L.search;
+  $("#chips").innerHTML = CATS.map(c=>`<button class="chip" data-c="${c.id}">${c[lang]}</button>`).join("");
+  $("#menu").innerHTML = CATS.map(c=>`<section class="cat" id="c-${c.id}"><h2 class="serif">${c[lang]}</h2>${
+    D.filter(d=>d.c===c.id).map(d=>`<button class="dish" data-i="${D.indexOf(d)}"><div class="tx"><h3>${d[lang][0]}</h3><p>${d[lang][1]}</p><div class="row"><span class="price">${price(d.p)}</span>${tags(d)}</div></div><div class="ph"><img src="../cafe-zellige/images/${d.img}.jpg" alt="${d[lang][0]}" loading="lazy"></div></button>`).join("")
+  }</section>`).join("");
+  const dd=dailyDish();
+  $("#daily").dataset.i=D.indexOf(dd);
+  $("#daily").innerHTML=`<img src="../cafe-zellige/images/${dd.img}.jpg" alt=""><div class="in"><span class="lb">${L.daily}</span><h3 class="serif">${dd[lang][0]}</h3><span class="pr">${price(dd.p)}</span></div>`;
+    setStatus(); filter(); observe();
+  $("#app").classList.remove("fade"); void $("#app").offsetWidth; $("#app").classList.add("fade");
+}
+
+function setStatus(){
+  const h=new Date().getHours(), open=h>=8&&h<23, s=$("#status");
+  s.classList.toggle("closed",!open); s.lastElementChild.textContent=T[lang][open?"open":"closed"];
+}
+
+function filter(){
+  const q=$("#q").value.trim().toLowerCase(); let n=0;
+  document.querySelectorAll(".dish").forEach(el=>{const d=D[el.dataset.i]; const hit=!q||(d.fr.join(" ")+" "+d.ar.join(" ")).toLowerCase().includes(q); el.classList.toggle("hidden",!hit); if(hit)n++;});
+  document.querySelectorAll(".cat").forEach(s=>s.classList.toggle("hidden",!s.querySelector(".dish:not(.hidden)")));
+  $("#daily").classList.toggle("hidden",!!q);
+  $("#empty").classList.toggle("show",n===0);
+}
+
+let io, spy;
+function observe(){
+  io && io.disconnect(); spy && spy.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".dish").forEach(d=>io.observe(d));
+  spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) activate(e.target.id.slice(2));}),{rootMargin:"-90px 0px -65% 0px"});
+  document.querySelectorAll(".cat").forEach(s=>spy.observe(s));
+}
+function activate(id){
+  document.querySelectorAll(".chip").forEach(c=>{const on=c.dataset.c===id; c.classList.toggle("on",on);
+    if(on){const bar=$("#chips"); bar.scrollTo({left:c.offsetLeft-bar.clientWidth/2+c.clientWidth/2,behavior:"smooth"});}});
+}
+
+function openSheet(i){
+  const d=D[i], L=T[lang];
+  $("#sImg").src=`../cafe-zellige/images/${d.img}.jpg`; $("#sImg").alt=d[lang][0];
+  $("#sName").textContent=d[lang][0]; $("#sDesc").textContent=d[lang][1];
+  $("#sRow").innerHTML=`<span class="price">${price(d.p)}</span>${tags(d)}`;
+  $("#sheet").classList.add("open"); $("#sheet").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+}
+function closeSheet(){ $("#sheet").classList.remove("open"); $("#sheet").setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+
+document.addEventListener("click",e=>{
+  const l=e.target.closest(".lang button"); if(l){lang=l.dataset.l; try{localStorage.setItem("cz-lang",lang)}catch(_){} render(); return;}
+  const c=e.target.closest(".chip"); if(c){document.getElementById("c-"+c.dataset.c).scrollIntoView({behavior:"smooth"}); activate(c.dataset.c); return;}
+  const d=e.target.closest(".dish,.daily"); if(d){openSheet(+d.dataset.i); return;}
+  if(e.target.closest("[data-close]")) closeSheet();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+$("#q").addEventListener("input",filter);
+const chips=$("#chips"); new IntersectionObserver(([e])=>chips.classList.toggle("stuck",e.intersectionRatio<1),{threshold:1,rootMargin:"-1px 0px 0px 0px"}).observe(chips);
+
+render();
+requestAnimationFrame(()=>document.body.classList.add("ready"));
+</script>
+</body>
+</html>
