@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- catégories */
 nav{position:sticky;top:0;z-index:20;background:#18120Fee;backdrop-filter:blur(10px);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--ligne)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats{display:flex;gap:8px;overflow-x:auto;position:relative;padding:0 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cats a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--creme);background:var(--carte);border-radius:30px;padding:5px 14px 5px 5px;font-weight:500;font-size:14px;transition:background .25s,color .25s}
 [dir=rtl] .cats a{padding:5px 5px 5px 14px}
 .cats img{width:30px;height:30px;border-radius:50%;object-fit:cover}
@@ -225,16 +225,16 @@ function ligne(it,i){const n=S.panier[it.nom]||0;
  return `<div class="item" style="--i:${i}"><div class="t"><b>${it.nom}</b><p>${it.d}</p></div><span class="prix">${it.prix} DH</span>${n?`<div class="qte"><button data-moins="${it.nom}" aria-label="${T('Retirer','نقص')}">−</button><span>${n}</span><button class="p" data-plus="${it.nom}" aria-label="${T('Ajouter','زيد')}">+</button></div>`:`<button class="plus" data-plus="${it.nom}" aria-label="${T('Ajouter','زيد')} ${it.nom}">+</button>`}</div>`}
 const vus=new Set();
 const obsItem=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');vus.add(e.target.dataset.k);obsItem.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const obsCat=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=document.querySelector(`.cats a[data-c="${e.target.id}"]`);if(!a)return;document.querySelectorAll('.cats a').forEach(x=>x.classList.toggle('on',x===a));a.scrollIntoView({inline:'center',block:'nearest',behavior:REDUIT?'auto':'smooth'})}),{rootMargin:'-80px 0px -65% 0px'});
+let catOn='';function actif(force){const secs=[...document.querySelectorAll('.cat')];if(!secs.length)return;let id=secs[0].id;for(const x of secs){if(x.getBoundingClientRect().top<=130)id=x.id}if(id===catOn&&!force)return;catOn=id;const a=document.querySelector(`.cats a[data-c="${id}"]`);if(!a)return;document.querySelectorAll('.cats a').forEach(x=>x.classList.toggle('on',x===a));const c=$('cats');c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:REDUIT||force?'auto':'smooth'})}
 function menu(){
  $('cats').innerHTML=CATS.map(c=>`<a href="#${c[0]}" data-c="${c[0]}"><img src="${photo(c[0])}" alt="">${T(c[1],c[2])}</a>`).join('');
- obsCat.disconnect();
+
  $('menu').innerHTML=CATS.map(c=>`<section class="cat" id="${c[0]}"><figure class="banniere"><img src="${photo(c[0])}" alt="" loading="lazy"><h2>${T(c[1],c[2])}</h2><small>${c[3].length} ${T('plats','أطباق')}</small></figure>${c[3].map((i,k)=>ligne(P[i[0]],k)).join('')}</section>`).join('');
  document.querySelectorAll('.item').forEach((el,k)=>{el.dataset.k=k;if(vus.has(String(k))||REDUIT)el.classList.add('vu');else obsItem.observe(el)});
- document.querySelectorAll('.cat').forEach(s=>obsCat.observe(s));parallaxe()}
+ actif(true);parallaxe()}
 /* parallaxe des bannières */
 function parallaxe(){const h=innerHeight;document.querySelectorAll('.banniere img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;im.style.transform=`translateY(${((r.top+r.height/2)-h/2)*-0.09}px)`})}
-let tick=false;addEventListener('scroll',()=>{if(REDUIT||tick)return;tick=true;requestAnimationFrame(()=>{parallaxe();tick=false})},{passive:true});
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{actif();if(!REDUIT)parallaxe();tick=false})},{passive:true});
 
 /* ---------- panier, envol vers la barre */
 function barre(rebond){const n=compte();$('barre').classList.toggle('vis',n>0);$('som').textContent=total()+' DH';
