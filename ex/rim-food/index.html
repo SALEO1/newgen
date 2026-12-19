@@ -16,7 +16,7 @@
 html{scroll-padding-top:70px}
 body{margin:0;background:#0E0A08;color:var(--creme);font:400 15px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-.app{max-width:480px;margin:0 auto;background:var(--nuit);min-height:100vh;padding-bottom:30px;position:relative;overflow:hidden}
+.app{max-width:480px;margin:0 auto;background:var(--nuit);min-height:100vh;padding-bottom:80px;position:relative;overflow:hidden}
 [dir=rtl] h2{font-family:var(--ar);font-weight:400;letter-spacing:0}
 .prix{direction:ltr;unicode-bidi:isolate}
 
@@ -83,10 +83,21 @@ nav{position:sticky;top:0;z-index:20;background:#18120Fee;backdrop-filter:blur(1
 .plusmenu{margin:18px 14px 0;font-size:13px;color:var(--fume);text-align:center}
 
 /* avis */
-.avis{display:flex;gap:14px;align-items:center;margin:24px 14px 0;padding:16px;border-radius:18px;background:var(--carte);color:var(--creme);text-decoration:none}
-.etoiles{display:flex;gap:2px}.etoiles svg{width:22px;height:22px;fill:var(--ligne);transition:fill .3s calc(var(--i)*120ms),transform .3s calc(var(--i)*120ms)}
-.avis.vu .etoiles svg{fill:var(--moutarde);transform:scale(1.12)}
-.avis b{display:block}.avis small{color:var(--fume)}
+.avis{display:block;margin:26px 14px 0;padding:22px 18px 18px;border-radius:22px;background:var(--moutarde);color:var(--nuit);text-decoration:none;text-align:center;box-shadow:0 10px 30px #F4B63A33}
+.etoiles{display:flex;gap:6px;justify-content:center}.etoiles svg{width:38px;height:38px;fill:#18120F2e;transition:fill .3s calc(var(--i)*130ms),transform .35s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*130ms)}
+.avis.vu .etoiles svg{fill:var(--nuit);transform:scale(1.15)}
+.avis b{display:block;font:800 22px/1.1 var(--titre);margin-top:12px;text-wrap:balance}[dir=rtl] .avis b{font:400 24px/1.2 var(--ar)}
+.avis small{display:block;font-size:14px;margin-top:4px;opacity:.75}
+.avis .btn{display:inline-block;margin-top:14px;background:var(--nuit);color:var(--moutarde);font:700 16px Rubik;border-radius:14px;padding:13px 22px}
+/* petit rappel en haut, à côté de la langue */
+.chip-avis{display:flex;align-items:center;gap:5px;border-radius:20px;padding:6px 11px;background:var(--moutarde);color:var(--nuit);font:700 13px Rubik;text-decoration:none;margin-inline-start:auto}
+.chip-avis+.langue{margin-inline-start:6px}
+/* bouton flottant pendant qu'on lit le menu */
+.flotte{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;background:var(--moutarde);color:var(--nuit);font:700 15px Rubik;text-decoration:none;border-radius:30px;padding:12px 20px 12px 14px;box-shadow:0 10px 26px #000b;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,1.2,.3,1);white-space:nowrap}
+[dir=rtl] .flotte{padding:12px 14px 12px 20px}
+.flotte.vis{transform:translate(-50%,0)}
+.flotte svg{width:22px;height:22px;fill:var(--nuit);animation:brille 2.8s ease-in-out infinite}
+@keyframes brille{0%,70%,100%{transform:none}80%{transform:rotate(-18deg) scale(1.25)}90%{transform:rotate(12deg) scale(1.1)}}
 footer{text-align:center;font-size:12px;color:#7d6f62;padding:22px 20px 10px}
 button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.txt>*{opacity:1;transform:none}.item{opacity:1;transform:none}}
@@ -100,7 +111,7 @@ button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline
 <section class="story" id="story" aria-roledescription="carrousel">
  <div class="haut">
   <div class="bars" id="bars"></div>
-  <div class="entete"><span class="pastille">Rim</span><span><b>Rim Food Berrechid</b><small data-fr="Les stars de la maison" data-ar="النجوم ديال الدار"></small></span><button class="langue" id="langue" aria-label="Changer de langue">ع</button></div>
+  <div class="entete"><span class="pastille">Rim</span><span><b>Rim Food Berrechid</b><small data-fr="Les stars de la maison" data-ar="النجوم ديال الدار"></small></span><a class="chip-avis" href="https://maps.google.com/?cid=14560440561834772843" target="_blank" rel="noopener"><span aria-hidden="true">★</span><span data-fr="Avis" data-ar="رأيك"></span></a><button class="langue" id="langue" aria-label="Changer de langue">ع</button></div>
  </div>
  <div id="slides"></div>
  <button class="zone g" id="prec" aria-label="Plat précédent"></button><button class="zone d" id="suiv" aria-label="Plat suivant"></button>
@@ -115,8 +126,11 @@ button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline
 <p class="plusmenu" data-fr="Exemple avec quelques plats. Le vrai menu contiendra toute votre carte." data-ar="مثال بشي أطباق. المنيو الحقيقي غادي يكون فيه كلشي."></p>
 <a class="avis" id="avis" href="https://maps.google.com/?cid=14560440561834772843" target="_blank" rel="noopener">
  <span class="etoiles" id="etoiles"></span>
- <span><b data-fr="Vous avez aimé ? Laissez-nous un avis" data-ar="عجباتك الماكلة؟ عطينا رأيك"></b><small data-fr="Sur Google, en 30 secondes" data-ar="فـ Google، فـ 30 ثانية"></small></span>
+ <b data-fr="Vous avez aimé ? Dites-le sur Google" data-ar="عجباتك الماكلة؟ قولها فـ Google"></b>
+ <small data-fr="Votre avis aide Rim Food. 30 secondes suffisent." data-ar="الرأي ديالك كيعاون Rim Food. غير 30 ثانية."></small>
+ <span class="btn" data-fr="Laisser mon avis" data-ar="عطي رأيك"></span>
 </a>
+<a class="flotte" id="flotte" href="https://maps.google.com/?cid=14560440561834772843" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z"/></svg><span data-fr="Laisser un avis Google" data-ar="عطينا رأيك فـ Google"></span></a>
 <footer data-fr="Rim Food · 68 bd Hassan Ibnou Tabit, Berrechid · ouvert jusqu'à minuit" data-ar="Rim Food · 68 شارع حسان بن ثابت، برشيد · محلول حتى 12 ديال الليل"></footer>
 </div>
 
@@ -173,11 +187,13 @@ let catOn='';function actif(force){const secs=[...document.querySelectorAll('.ca
  const a=document.querySelector(`.cats a[data-c="${id}"]`);if(!a)return;document.querySelectorAll('.cats a').forEach(x=>x.classList.toggle('on',x===a));
  const c=$('cats');c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:REDUIT||force?'auto':'smooth'})}
 function parallaxe(){if(REDUIT)return;const h=innerHeight;document.querySelectorAll('.banniere img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;im.style.transform=`translateY(${((r.top+r.height/2)-h/2)*-0.09}px)`})}
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{actif();parallaxe();tick=false})},{passive:true});
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{actif();parallaxe();flotte();tick=false})},{passive:true});
 
 /* avis */
 $('etoiles').innerHTML=[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" style="--i:${i}" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z"/></svg>`).join('');
-new IntersectionObserver(e=>{if(e[0].isIntersecting)$('avis').classList.add('vu')},{threshold:.6}).observe($('avis'));
+let avisVu=false;new IntersectionObserver(e=>{avisVu=e[0].isIntersecting;if(avisVu)$('avis').classList.add('vu');flotte()},{threshold:.3}).observe($('avis'));
+/* le bouton flottant apparaît quand on lit le menu, et se cache quand la grande carte avis est à l'écran */
+function flotte(){$('flotte').classList.toggle('vis',scrollY>$('story').offsetHeight+150&&!avisVu)}
 
 $('langue').onclick=()=>{S.lang=S.lang==='fr'?'ar':'fr';tout()};
 function tout(){textes();story();menu()}
