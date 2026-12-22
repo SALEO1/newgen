@@ -103,6 +103,9 @@ nav{position:sticky;top:0;z-index:20;background:#18120Fee;backdrop-filter:blur(1
 footer{text-align:center;font-size:12px;color:#7d6f62;padding:22px 20px 10px}
 button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.txt>*{opacity:1;transform:none}.item{opacity:1;transform:none}}
+.veux{display:none}.pub .veux{display:flex}.pub .flotte{display:none}
+.veux{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;transform:translateX(-50%);width:min(400px,calc(100% - 28px));align-items:center;justify-content:center;gap:10px;background:#25D366;color:#06270F;font:700 18px/1.2 Rubik,sans-serif;text-decoration:none;border-radius:16px;padding:17px 18px;box-shadow:0 10px 28px #000c}
+.veux svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.veux:active{transform:translateX(-50%) scale(.97)}.pub .app{padding-bottom:104px}.pub .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100% - 32px));background:var(--creme);color:var(--nuit);font-weight:500;font-size:15px;text-align:center;padding:14px 16px;border-radius:14px;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}.toast.vis{opacity:1;visibility:visible;transform:translate(-50%,0)}
 </style>
 </head>
@@ -137,6 +140,7 @@ button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline
 <footer data-fr="Braise Snack · projet concept, marque fictive" data-ar="Braise Snack · مشروع كونسبت، البراند خيالي"></footer>
 </div>
 
+<a class="veux" id="veux" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/></svg><span data-fr="Je veux un menu comme ça" data-ar="بغيت منيو بحال هادا"></span></a>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -153,7 +157,11 @@ const CATS=[
  ['sandwich','Sandwichs','صندويتشات',[['Sandwich mixte','Poulet, viande hachée, tomates',40,'دجاج، كفتة، مطيشة'],['Sandwich de la mer','Crevettes, calamars, tomates',45,'قمرون، كلمار، مطيشة'],['Sandwich poulet','Poulet, sauce, tomates',35,'دجاج، صوص، مطيشة']]],
  ['pizza','Pizzas','بيتزا',[['Pizza Braise','Poulet, crème, mozzarella, champignons',70,'دجاج، كريم، موزاريلا، شامبينيون'],['Pizza fruits de mer','Mozzarella, calamars, crevettes',65,'موزاريلا، كلمار، قمرون'],['Pizza margherita','Sauce tomate, mozzarella, basilic',40,'صوص طماطم، موزاريلا، حبق']]],
  ['frites','Frites & starters','فريت وستارترز',[['Frites crispy','Chicken crispy, frites, sauce cheddar',35,'دجاج كريسبي، فريت، صوص شيدر'],['Frites fromage','Frites, fromage, sauce',25,'فريت، فروماج، صوص'],['Poutine','Frites, fromage, sauce brune',25,'فريت، فروماج، صوص']]]];
-const S={lang:'fr',slide:0};
+/* lien de la pub : ajouter ?pub a l'adresse. Sans numero, rien ne s'affiche. */
+const NUM='212710626025';
+const PUB=!!NUM&&new URLSearchParams(location.search).has('pub');
+if(PUB){document.documentElement.classList.add('pub');document.getElementById('veux').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('السلام عليكم، بغيت منيو بحال Braise للمحل ديالي.\nسمية المحل: \nالمدينة: ')}
+const S={lang:PUB?'ar':'fr',slide:0};
 const $=id=>document.getElementById(id),T=(fr,ar)=>S.lang==='ar'?ar:fr,photo=n=>`photos/${n}.webp`,mini=n=>`photos/${n}-mini.webp`;
 
 function textes(){const ar=S.lang==='ar';document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';$('langue').textContent=ar?'FR':'ع';
