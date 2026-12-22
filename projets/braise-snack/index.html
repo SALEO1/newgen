@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#18120F">
+<title>Braise Snack · Menu</title>
+<meta name="description" content="Exemple de menu QR préparé par NewGen. Marque fictive.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saleo1.github.io/newgen/projets/braise-snack/"><meta property="og:title" content="منيو QR بالتصاور والأثمنة"><meta property="og:description" content="نموذج من NewGen، البراند خيالي. جربوه فالتيليفون."><meta property="og:image" content="https://saleo1.github.io/newgen/projets/braise-snack/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Rubik:wght@400;500;700&amp;family=Lalezar&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Rubik:wght@400;500;700&amp;family=Lalezar&amp;display=swap"></noscript>
+<link rel="preload" as="image" href="photos/tacos.webp">
+<style>
+:root{--nuit:#18120F;--carte:#221A16;--ligne:#3A2E27;--braise:#C2392E;--creme:#F7EBD7;--moutarde:#F4B63A;--fume:#A99A8B;
+ --titre:'Bricolage Grotesque',Rubik,system-ui,sans-serif;--ar:Lalezar,Rubik,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#0E0A08;color:var(--creme);font:400 15px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;background:var(--nuit);min-height:100vh;padding-bottom:80px;position:relative;overflow:hidden}
+[dir=rtl] h2{font-family:var(--ar);font-weight:400;letter-spacing:0}
+.prix{direction:ltr;unicode-bidi:isolate}
+
+/* intro, une seule fois par visite */
+.intro{position:fixed;inset:0;z-index:100;background:var(--braise);display:grid;place-items:center;text-align:center;color:var(--creme)}
+.intro b{display:block;font:italic 800 92px/1 var(--titre);letter-spacing:-3px}
+.intro span{display:block;font:500 13px Rubik,sans-serif;letter-spacing:6px;margin-top:6px}
+.demo{background:#000;color:#D9CBB8;font-size:11.5px;text-align:center;padding:6px 12px;line-height:1.35}
+
+/* story */
+.story{position:relative;height:min(64vh,560px);min-height:430px;overflow:hidden;background:#000;user-select:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.slide.on{opacity:1;z-index:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.slide.on img{animation:kb 6.5s ease-out forwards}
+@keyframes kb{from{transform:scale(1.18) translate(2%,1%)}to{transform:scale(1.04) translate(0,0)}}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000a 0,#0000 22%,#0000 45%,#18120Fee 88%,var(--nuit))}
+.vapeur{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vapeur i{position:absolute;bottom:42%;width:70px;height:140px;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%);filter:blur(14px);opacity:0;animation:vap 4.2s ease-in infinite}
+.vapeur i:nth-child(1){left:30%}.vapeur i:nth-child(2){left:48%;animation-delay:1.4s}.vapeur i:nth-child(3){left:62%;animation-delay:2.6s}
+@keyframes vap{0%{transform:translateY(40px) scaleX(.7);opacity:0}30%{opacity:.55}100%{transform:translateY(-170px) scaleX(1.4);opacity:0}}
+.txt{position:absolute;inset-inline:18px;bottom:22px;z-index:2}
+.txt>*{opacity:0;transform:translateY(18px)}
+.slide.on .txt>*{animation:monte .6s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.on .txt>*:nth-child(2){animation-delay:.08s}.slide.on .txt>*:nth-child(3){animation-delay:.16s}.slide.on .txt>*:nth-child(4){animation-delay:.24s}
+@keyframes monte{to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--moutarde);color:var(--nuit);font:700 12px Rubik;border-radius:6px;padding:3px 8px}
+.txt h2{margin:10px 0 4px;font:800 38px/1.02 var(--titre);letter-spacing:-1px;text-wrap:balance}
+.txt p{margin:0;color:#E8DCCB;font-size:14px}
+[dir=rtl] .txt .prix{text-align:right}.txt .prix{display:block;margin-top:12px;font:800 32px var(--titre);color:var(--moutarde)}.txt .prix small{font-size:15px;margin-inline-start:4px}
+.haut{position:absolute;top:0;inset-inline:0;z-index:3;padding:10px 12px 0}
+.bars{display:flex;gap:4px}.bars span{flex:1;height:3px;border-radius:3px;background:#ffffff4d;overflow:hidden}.bars i{display:block;height:100%;width:0;background:#fff}
+.entete{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pastille{width:38px;height:38px;border-radius:50%;background:var(--braise);display:grid;place-items:center;font:italic 800 13px var(--titre);border:2px solid var(--creme)}
+.entete b{font:700 14px Rubik;display:block}.entete small{font-size:12px;color:#E8DCCB}
+.langue{margin-inline-start:auto;border:0;background:#0006;backdrop-filter:blur(6px);border-radius:20px;padding:7px 13px;font-weight:500}
+.zone{position:absolute;top:70px;bottom:120px;width:35%;z-index:2;border:0;background:transparent}.zone.g{inset-inline-start:0}.zone.d{inset-inline-end:0}
+
+/* comment commander : au serveur */
+.serveur{display:flex;gap:12px;align-items:center;margin:8px 14px 0;padding:13px 14px;border-radius:16px;background:var(--carte)}
+.serveur svg{flex:none;width:30px;height:30px}
+.serveur b{display:block;font-weight:500}.serveur small{color:var(--fume);font-size:12.5px}
+
+/* catégories */
+nav{position:sticky;top:0;z-index:20;background:#18120Fee;backdrop-filter:blur(10px);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--ligne)}
+.cats{display:flex;gap:8px;overflow-x:auto;position:relative;padding:0 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--creme);background:var(--carte);border-radius:30px;padding:5px 14px 5px 5px;font-weight:500;font-size:14px;transition:background .25s,color .25s}
+[dir=rtl] .cats a{padding:5px 5px 5px 14px}
+.cats img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.cats a.on{background:var(--braise);color:#fff}
+.cat{padding:22px 14px 0}
+.banniere{position:relative;height:190px;border-radius:20px;overflow:hidden;margin:0 0 4px;background:var(--carte)}
+.banniere img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.banniere:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 60%)}
+.banniere h2{position:absolute;inset-inline-start:16px;bottom:12px;margin:0;z-index:1;font:800 34px/1 var(--titre);letter-spacing:-.5px}
+.item{padding:13px 4px;border-bottom:1px solid var(--ligne);opacity:0;transform:translateY(16px);transition:opacity .5s calc(var(--i)*70ms),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms)}
+.item.vu{opacity:1;transform:none}
+.item .l{display:flex;align-items:baseline;gap:8px}
+.item b{font:500 16px Rubik}
+.item .l i{flex:1;border-bottom:2px dotted var(--ligne);transform:translateY(-4px);min-width:12px}
+.item .prix{font:700 16px Rubik;color:var(--moutarde);white-space:nowrap}
+.item p{margin:3px 0 0;font-size:13px;color:var(--fume)}
+.star{display:inline-block;margin-inline-start:6px;font:700 11px Rubik;color:var(--nuit);background:var(--moutarde);border-radius:5px;padding:1px 6px;vertical-align:2px}
+.plusmenu{margin:18px 14px 0;font-size:13px;color:var(--fume);text-align:center}
+
+/* avis */
+.avis{display:block;margin:26px 14px 0;padding:22px 18px 18px;border-radius:22px;background:var(--moutarde);color:var(--nuit);text-decoration:none;text-align:center;box-shadow:0 10px 30px #F4B63A33}
+.etoiles{display:flex;gap:6px;justify-content:center}.etoiles svg{width:38px;height:38px;fill:#18120F2e;transition:fill .3s calc(var(--i)*130ms),transform .35s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*130ms)}
+.avis.vu .etoiles svg{fill:var(--nuit);transform:scale(1.15)}
+.avis b{display:block;font:800 22px/1.1 var(--titre);margin-top:12px;text-wrap:balance}[dir=rtl] .avis b{font:400 24px/1.2 var(--ar)}
+.avis small{display:block;font-size:14px;margin-top:4px;opacity:.75}
+.avis .btn{display:inline-block;margin-top:14px;background:var(--nuit);color:var(--moutarde);font:700 16px Rubik;border-radius:14px;padding:13px 22px}
+/* petit rappel en haut, à côté de la langue */
+.chip-avis{display:flex;align-items:center;gap:5px;border-radius:20px;padding:6px 11px;background:var(--moutarde);color:var(--nuit);font:700 13px Rubik;text-decoration:none;margin-inline-start:auto}
+.chip-avis+.langue{margin-inline-start:6px}
+/* bouton flottant pendant qu'on lit le menu */
+.flotte{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;background:var(--moutarde);color:var(--nuit);font:700 15px Rubik;text-decoration:none;border-radius:30px;padding:12px 20px 12px 14px;box-shadow:0 10px 26px #000b;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,1.2,.3,1);white-space:nowrap}
+[dir=rtl] .flotte{padding:12px 14px 12px 20px}
+.flotte.vis{transform:translate(-50%,0)}
+.flotte svg{width:22px;height:22px;fill:var(--nuit);animation:brille 2.8s ease-in-out infinite}
+@keyframes brille{0%,70%,100%{transform:none}80%{transform:rotate(-18deg) scale(1.25)}90%{transform:rotate(12deg) scale(1.1)}}
+footer{text-align:center;font-size:12px;color:#7d6f62;padding:22px 20px 10px}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--moutarde);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.txt>*{opacity:1;transform:none}.item{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100% - 32px));background:var(--creme);color:var(--nuit);font-weight:500;font-size:15px;text-align:center;padding:14px 16px;border-radius:14px;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}.toast.vis{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div><b>Braise</b><span>SNACK · CONCEPT</span></div></div>
+<div class="app">
+<div class="demo" data-fr="Projet concept NewGen · marque fictive · photos d'illustration" data-ar="مشروع كونسبت ديال NewGen · البراند خيالي"></div>
+
+<section class="story" id="story" aria-roledescription="carrousel">
+ <div class="haut">
+  <div class="bars" id="bars"></div>
+  <div class="entete"><span class="pastille">Br</span><span><b>Braise Snack</b><small data-fr="Les stars de la maison" data-ar="النجوم ديال الدار"></small></span><a class="chip-avis" href="#avis" data-avis><span aria-hidden="true">★</span><span data-fr="Avis" data-ar="رأيك"></span></a><button class="langue" id="langue" aria-label="Changer de langue">ع</button></div>
+ </div>
+ <div id="slides"></div>
+ <button class="zone g" id="prec" aria-label="Plat précédent"></button><button class="zone d" id="suiv" aria-label="Plat suivant"></button>
+</section>
+
+<div class="serveur">
+ <svg viewBox="0 0 32 32" fill="none" stroke="#F4B63A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23h24M6 23a10 10 0 0 1 20 0M16 13v-2M13 9h6M3 27h26"/></svg>
+ <span><b data-fr="Vous avez choisi ? Appelez le serveur." data-ar="ختاريتي؟ عيط للسيرفور."></b><small data-fr="Il prend votre commande à table." data-ar="هو كياخد الطلب ديالك فالطبلة."></small></span>
+</div>
+<nav><div class="cats" id="cats"></div></nav>
+<main id="menu"></main>
+<p class="plusmenu" data-fr="Exemple avec quelques plats. Le vrai menu contiendra toute votre carte." data-ar="مثال بشي أطباق. المنيو الحقيقي غادي يكون فيه كلشي."></p>
+<a class="avis" id="avis" href="#avis" data-avis>
+ <span class="etoiles" id="etoiles"></span>
+ <b data-fr="Vous avez aimé ? Dites-le sur Google" data-ar="عجباتك الماكلة؟ قولها فـ Google"></b>
+ <small data-fr="Votre avis aide Braise. 30 secondes suffisent." data-ar="الرأي ديالك كيعاون Braise. غير 30 ثانية."></small>
+ <span class="btn" data-fr="Laisser mon avis" data-ar="عطي رأيك"></span>
+</a>
+<a class="flotte" id="flotte" href="#avis" data-avis><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z"/></svg><span data-fr="Laisser un avis Google" data-ar="عطينا رأيك فـ Google"></span></a>
+<footer data-fr="Braise Snack · projet concept, marque fictive" data-ar="Braise Snack · مشروع كونسبت، البراند خيالي"></footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STARS=[
+ {img:'tacos',nom:'Tacos royale',fr:'Viande hachée, poulet, sauce fromagère, frites',ar:'كفتة، دجاج، صوص فروماج، فريت',prix:55},
+ {img:'burger',nom:'Double crispy',fr:'Viande hachée, chicken crispy, cheddar',ar:'كفتة، دجاج كريسبي، شيدر',prix:55},
+ {img:'pilpil',nom:'Crevettes pil pil',fr:'Crevettes, ail, piment, sauce tomate',ar:'قمرون، ثومة، سودانية، صوص طماطم',prix:50,vapeur:1}];
+const TOP=new Set(STARS.map(s=>s.nom));
+// [nom, description fr, prix, description darija]
+const CATS=[
+ ['tacos','Tacos','تاكوس',[['Tacos royale','Viande hachée, poulet, sauce fromagère',55,'كفتة، دجاج، صوص فروماج'],['Tacos mixte','Viande hachée, poulet, frites',50,'كفتة، دجاج، فريت'],['Tacos poulet','Poulet, frites, sauce',45,'دجاج، فريت، صوص']]],
+ ['burger','Burgers','برغر',[['Double crispy','Viande hachée, chicken crispy, cheddar',55,'كفتة، دجاج كريسبي، شيدر'],['Chicken burger','Chicken crispy, tomates, salade, cheddar',40,'دجاج كريسبي، مطيشة، شلادة، شيدر'],['Cheese burger','Viande hachée, tomates, salade, cheddar',40,'كفتة، مطيشة، شلادة، شيدر']]],
+ ['pilpil','Fruits de mer','فواكه البحر',[['Crevettes pil pil','Crevettes, ail, piment, sauce tomate',50,'قمرون، ثومة، سودانية، صوص طماطم'],['Tajine de la mer','Calamars, crevettes, moules, sauce',55,'كلمار، قمرون، بوزروك، صوص'],['Pâtes fruits de mer','Pâtes, fruits de mer, sauce tomate',60,'باسطا، فواكه البحر، صوص طماطم']]],
+ ['sandwich','Sandwichs','صندويتشات',[['Sandwich mixte','Poulet, viande hachée, tomates',40,'دجاج، كفتة، مطيشة'],['Sandwich de la mer','Crevettes, calamars, tomates',45,'قمرون، كلمار، مطيشة'],['Sandwich poulet','Poulet, sauce, tomates',35,'دجاج، صوص، مطيشة']]],
+ ['pizza','Pizzas','بيتزا',[['Pizza Braise','Poulet, crème, mozzarella, champignons',70,'دجاج، كريم، موزاريلا، شامبينيون'],['Pizza fruits de mer','Mozzarella, calamars, crevettes',65,'موزاريلا، كلمار، قمرون'],['Pizza margherita','Sauce tomate, mozzarella, basilic',40,'صوص طماطم، موزاريلا، حبق']]],
+ ['frites','Frites & starters','فريت وستارترز',[['Frites crispy','Chicken crispy, frites, sauce cheddar',35,'دجاج كريسبي، فريت، صوص شيدر'],['Frites fromage','Frites, fromage, sauce',25,'فريت، فروماج، صوص'],['Poutine','Frites, fromage, sauce brune',25,'فريت، فروماج، صوص']]]];
+const S={lang:'fr',slide:0};
+const $=id=>document.getElementById(id),T=(fr,ar)=>S.lang==='ar'?ar:fr,photo=n=>`photos/${n}.webp`,mini=n=>`photos/${n}-mini.webp`;
+
+function textes(){const ar=S.lang==='ar';document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';$('langue').textContent=ar?'FR':'ع';
+ document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.fr)}
+
+/* story */
+let anim=null;
+function story(){
+ $('bars').innerHTML=STARS.map(()=>'<span><i></i></span>').join('');
+ $('slides').innerHTML=STARS.map((s,i)=>`<div class="slide"><img src="${photo(s.img)}" alt="${s.nom}" ${i?'loading="lazy"':''}>${s.vapeur?'<div class="vapeur"><i></i><i></i><i></i></div>':''}
+  <div class="txt"><span class="tag">${T('★ Les plus demandés','★ اللي كيتطلب بزاف')}</span><h2>${s.nom}</h2><p>${T(s.fr,s.ar)}</p><span class="prix">${s.prix}<small>DH</small></span></div></div>`).join('');
+ montrer(S.slide)}
+function montrer(i){if(anim){anim.onfinish=null;anim.cancel();anim=null}S.slide=(i+STARS.length)%STARS.length;
+ document.querySelectorAll('.slide').forEach((s,k)=>{s.classList.remove('on');if(k===S.slide){void s.offsetWidth;s.classList.add('on')}});
+ document.querySelectorAll('#bars i').forEach((b,k)=>b.style.width=k<S.slide?'100%':'0');
+ const b=document.querySelectorAll('#bars i')[S.slide];
+ if(REDUIT){b.style.width='100%';return}
+ anim=b.animate([{width:'0%'},{width:'100%'}],{duration:4800,easing:'linear',fill:'forwards'});
+ anim.onfinish=()=>montrer(S.slide+1)}
+$('suiv').onclick=()=>montrer(S.slide+(S.lang==='ar'?-1:1));$('prec').onclick=()=>montrer(S.slide-(S.lang==='ar'?-1:1));
+document.addEventListener('visibilitychange',()=>{if(!anim)return;document.hidden?anim.pause():anim.play()});
+new IntersectionObserver(e=>{if(!anim)return;e[0].isIntersecting?anim.play():anim.pause()},{threshold:.3}).observe($('story'));
+
+/* menu */
+const vus=new Set();
+const obsItem=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');vus.add(e.target.dataset.k);obsItem.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function menu(){
+ $('cats').innerHTML=CATS.map(c=>`<a href="#${c[0]}" data-c="${c[0]}"><img src="${mini(c[0])}" alt="">${T(c[1],c[2])}</a>`).join('');
+ let k=0;
+ $('menu').innerHTML=CATS.map(c=>`<section class="cat" id="${c[0]}"><figure class="banniere"><img src="${photo(c[0])}" alt="" loading="lazy"><h2>${T(c[1],c[2])}</h2></figure>${c[3].map((i,j)=>`<div class="item" style="--i:${j}" data-k="${k++}"><div class="l"><b>${i[0]}${TOP.has(i[0])?`<span class="star">★ ${T('Star','نجم')}</span>`:''}</b><i></i><span class="prix">${i[2]} DH</span></div><p>${T(i[1],i[3])}</p></div>`).join('')}</section>`).join('');
+ document.querySelectorAll('.item').forEach(el=>{if(vus.has(el.dataset.k)||REDUIT)el.classList.add('vu');else obsItem.observe(el)});
+ actif(true);parallaxe()}
+/* catégorie active : la dernière dont le haut a passé la barre ; seule la bande défile, jamais la page */
+let catOn='';function actif(force){const secs=[...document.querySelectorAll('.cat')];if(!secs.length)return;let id=secs[0].id;
+ for(const x of secs){if(x.getBoundingClientRect().top<=130)id=x.id}if(id===catOn&&!force)return;catOn=id;
+ const a=document.querySelector(`.cats a[data-c="${id}"]`);if(!a)return;document.querySelectorAll('.cats a').forEach(x=>x.classList.toggle('on',x===a));
+ const c=$('cats');c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:REDUIT||force?'auto':'smooth'})}
+function parallaxe(){if(REDUIT)return;const h=innerHeight;document.querySelectorAll('.banniere img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;im.style.transform=`translateY(${((r.top+r.height/2)-h/2)*-0.09}px)`})}
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{actif();parallaxe();flotte();tick=false})},{passive:true});
+
+/* avis */
+$('etoiles').innerHTML=[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" style="--i:${i}" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z"/></svg>`).join('');
+let avisVu=false;new IntersectionObserver(e=>{avisVu=e[0].isIntersecting;if(avisVu)$('avis').classList.add('vu');flotte()},{threshold:.3}).observe($('avis'));
+/* le bouton flottant apparaît quand on lit le menu, et se cache quand la grande carte avis est à l'écran */
+function flotte(){$('flotte').classList.toggle('vis',scrollY>$('story').offsetHeight+150&&!avisVu)}
+
+/* exemple : le bouton explique ce qu'il fera, sans ouvrir de fausse page Google */
+let tt;document.querySelectorAll('[data-avis]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$('toast');t.textContent=T('Dans votre menu, ce bouton ouvre votre page Google.','فالمنيو ديالك، هاد الزر كيحل الصفحة ديالك فـ Google.');t.classList.add('vis');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('vis'),3200)});
+$('langue').onclick=()=>{S.lang=S.lang==='fr'?'ar':'fr';tout()};
+function tout(){textes();story();menu()}
+tout();
+
+/* intro : le logo, puis le rideau monte */
+(function(){const el=$('intro');let vu=false;try{vu=sessionStorage.getItem('braise-intro')}catch(e){}
+ if(REDUIT||vu){el.remove();return}
+ try{sessionStorage.setItem('braise-intro','1')}catch(e){}
+ el.querySelector('b').animate([{transform:'scale(.55)',filter:'blur(8px)',opacity:0},{transform:'scale(1.06)',filter:'blur(0)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.9,.3,1)',fill:'both'});
+ el.querySelector('span').animate([{opacity:0,letterSpacing:'14px'},{opacity:1,letterSpacing:'6px'}],{duration:600,delay:250,fill:'both'});
+ el.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:620,delay:1050,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).onfinish=()=>el.remove()})();
+
+</script>
+</body>
+</html>
