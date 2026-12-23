@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1A130A">
+<title>Lhajla · Menu</title>
+<meta name="description" content="Omelettes, pizzas, tacos, burgers et jus. Exemple de menu préparé par NewGen."><meta property="og:title" content="LHAJLA · Le menu"><meta property="og:description" content="Omelettes, pizzas, tacos, burgers et jus"><meta property="og:url" content="https://saleo1.github.io/newgen/ex/lhajla/"><meta property="og:image" content="https://saleo1.github.io/newgen/ex/lhajla/photos/partage.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@800&amp;family=Kaushan+Script&amp;family=Rubik:wght@400;500;700&amp;family=Rakkas&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@800&amp;family=Kaushan+Script&amp;family=Rubik:wght@400;500;700&amp;family=Rakkas&amp;display=swap"></noscript>
+<link rel="preload" as="image" href="photos/omelette.webp"><link rel="preload" as="image" href="photos/hajla.webp">
+<style>
+/* couleurs prises sur le menu papier : bandes jaunes, panneaux dorés, prix sur rouge, rubans noirs */
+:root{--nuit:#1A130A;--braise:#2A1E10;--or:#E9B026;--jaune:#FFDA1F;--rouge:#C2252F;--papier:#FFF8E6;--gris:#C9B68F;
+ --script:'Kaushan Script','Rubik',cursive;--mot:'Barlow Semi Condensed','Rubik',sans-serif;--ressort:cubic-bezier(.2,1.5,.35,1);--doux:cubic-bezier(.2,.8,.2,1)}
+[dir=rtl]{--script:Rakkas,Rubik,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:104px}
+body{margin:0;background:#0F0B05;color:var(--papier);font:400 15px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+img{display:block}
+.app{max-width:480px;margin:0 auto;background:var(--nuit);min-height:100vh;position:relative;overflow:clip}
+.chiffre{direction:ltr;unicode-bidi:isolate}
+.demo{background:#000;color:#DCCDA8;font-size:11.5px;text-align:center;padding:6px 12px;line-height:1.35}
+
+/* logo : couronne et cadre en SVG, perdrix du vrai logo posée dessus */
+.logo{position:relative;aspect-ratio:1113/1040;direction:ltr}
+.logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.logo .oiseau{position:absolute;left:36.1%;top:10%;width:25.4%;transform-origin:50% 100%}
+.logo .trait{fill:none;stroke:#D9A21B;stroke-width:17;stroke-linejoin:round}
+.logo .tige{stroke-width:7}
+.logo .f{fill:#DDA720}
+.logo text{font:800 158px var(--mot);fill:var(--rouge)}
+
+/* intro : le papier du menu, le logo se dessine, la perdrix arrive en sautant */
+.intro{position:fixed;inset:0;z-index:100;background:var(--papier);display:grid;place-items:center;overflow:hidden}
+.intro:before,.intro:after{content:"";position:absolute;left:-10%;width:120%;height:15vh;background:var(--jaune)}
+.intro:before{top:-3vh;transform:rotate(-4deg)}.intro:after{bottom:-3vh;transform:rotate(-4deg)}
+.intro .logo{width:min(70vw,320px);z-index:1}
+
+/* story */
+.story{position:relative;height:min(66vh,580px);min-height:440px;overflow:hidden;background:#000;user-select:none}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--nuit)}
+.slide.avant{visibility:visible;z-index:1}
+.slide.on{visibility:visible;z-index:2}
+.slide.volet{animation:volet .75s cubic-bezier(.7,0,.2,1) both}
+@keyframes volet{from{clip-path:polygon(132% 0,132% 0,132% 100%,104% 100%)}to{clip-path:polygon(0% 0,132% 0,132% 100%,-28% 100%)}}
+.slide .plein{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.slide.on .plein{animation:zoom 7s ease-out both}
+@keyframes zoom{from{transform:scale(1.22) translate(2.5%,1.5%)}to{transform:scale(1.04)}}
+.slide .plaque{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 34%,#7a1a20 0,#38110f 48%,var(--nuit) 80%)}
+.slide .roue{position:absolute;width:112%;left:-6%;top:-4%;border-radius:50%;box-shadow:0 22px 40px #000b}
+.slide .roue img{width:100%}
+.slide.on .roue{animation:arrive 1s var(--doux) both}
+.slide.on .roue img{animation:tourne 60s linear infinite}
+@keyframes arrive{from{transform:translateX(70%) rotate(150deg) scale(.7)}to{transform:none}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000b 0,#0000 24%,#0000 42%,#1A130Ae8 82%,var(--nuit))}
+.vapeur{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vapeur i{position:absolute;bottom:40%;width:70px;height:140px;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%);filter:blur(14px);opacity:0;animation:vap 4.2s ease-in infinite}
+.vapeur i:nth-child(1){left:26%}.vapeur i:nth-child(2){left:47%;animation-delay:1.4s}.vapeur i:nth-child(3){left:64%;animation-delay:2.6s}
+@keyframes vap{0%{transform:translateY(40px) scaleX(.7);opacity:0}30%{opacity:.5}100%{transform:translateY(-170px) scaleX(1.4);opacity:0}}
+.txt{position:absolute;inset-inline:18px;bottom:20px;z-index:3;display:flex;align-items:flex-end;gap:12px}
+.txt h2{margin:0;font:400 42px/1.05 var(--script);color:#fff;text-wrap:balance;text-shadow:0 3px 14px #000a}
+[dir=rtl] .txt h2{font-size:46px;line-height:1}
+.txt p{margin:4px 0 0;color:#F0E3C2;font-size:14.5px}
+.slide.on .txt>div{animation:monte .6s .25s var(--doux) both}
+@keyframes monte{from{opacity:0;transform:translateY(24px)}}
+.tampon{flex:none;margin-inline-start:auto;background:var(--rouge);color:#fff;font:800 32px/1 var(--mot);padding:9px 13px 10px;border-radius:9px;transform:rotate(-5deg);text-align:center;white-space:nowrap}
+.tampon small{display:block;font:500 11.5px/1.2 Rubik;margin-bottom:3px}
+.tampon em{font:700 15px var(--mot);font-style:normal;margin-inline-start:3px}
+.slide.on .tampon{animation:tampon .5s .55s var(--ressort) both}
+@keyframes tampon{from{opacity:0;transform:rotate(14deg) scale(2.1)}to{opacity:1;transform:rotate(-5deg)}}
+.haut{position:absolute;top:0;inset-inline:0;z-index:5;padding:10px 12px 0}
+.bars{display:flex;gap:4px}.bars span{flex:1;height:3px;border-radius:3px;background:#ffffff4d;overflow:hidden}.bars i{display:block;height:100%;width:0;background:var(--jaune)}
+.entete{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pastille{width:46px;height:46px;border-radius:50%;background:var(--papier);border:2.5px solid var(--or);overflow:hidden;display:grid;place-items:center}
+.pastille img{height:37px;width:auto}
+.entete b{font:800 21px/1 var(--mot);display:block;letter-spacing:.3px}.entete small{font-size:13px;color:#F0E3C2}
+.langue{margin-inline-start:auto;background:#000a;border-radius:20px;padding:9px 15px;font-weight:500;min-width:44px;min-height:40px}
+.zone{position:absolute;top:76px;bottom:120px;width:35%;z-index:4}.zone.g{inset-inline-start:0}.zone.d{inset-inline-end:0}
+
+.serveur{display:flex;gap:12px;align-items:center;margin:10px 14px 0;padding:13px 14px;border-radius:14px;background:var(--braise)}
+.serveur svg{flex:none;width:30px;height:30px}
+.serveur b{display:block;font-weight:500}.serveur small{color:var(--gris);font-size:13px}
+
+/* catégories, et la perdrix qui marche sur la ligne pendant qu'on lit */
+nav{position:sticky;top:0;z-index:20;background:var(--nuit);padding:10px 0 0;margin-top:12px}
+.cats{display:flex;gap:8px;overflow-x:auto;position:relative;padding:0 14px 6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--papier);background:var(--braise);border-radius:30px;padding:5px 15px 5px 5px;font-weight:500;font-size:14.5px;transition:background .25s,color .25s}
+[dir=rtl] .cats a{padding:5px 5px 5px 15px}
+.cats img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--or);transition:transform .4s var(--ressort)}
+.cats a.on{background:var(--jaune);color:var(--nuit)}.cats a.on img{transform:scale(1.12) rotate(-10deg)}
+.piste{position:relative;height:34px;direction:ltr;border-bottom:3px solid #4a3819;pointer-events:none}
+.piste i{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
+.piste img{position:absolute;left:0;bottom:-1px;height:35px;width:auto;transform-origin:50% 100%;will-change:transform}
+
+/* rubans penchés, comme sur le menu papier */
+.cat{padding:30px 14px 0}
+.scene{position:relative;height:210px;border-radius:18px 18px 0 0;overflow:hidden;background:#0c0804}
+.scene .fond{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;will-change:transform}
+.ruban{position:relative;z-index:3;margin:-34px 0 0 -14px;width:max-content;max-width:88%;padding:13px 46px 15px 24px;background:var(--jaune);color:var(--rouge);clip-path:polygon(0 14%,100% 0,94% 100%,0 88%);font:400 32px/1.1 var(--script)}
+[dir=rtl] .ruban{margin:-34px -14px 0 0;padding:11px 24px 13px 46px;clip-path:polygon(0 0,100% 14%,100% 88%,6% 100%);font-size:36px}
+.js .ruban{transform:translateX(-105%);transition:transform .7s var(--doux)}.js[dir=rtl] .ruban{transform:translateX(105%)}
+.js .cat.vu .ruban{transform:none}
+.panneau{position:relative;background:var(--or);color:var(--nuit);border-radius:0 0 18px 18px;padding:46px 16px 12px;margin-top:-32px}
+.ligne{display:flex;align-items:center;gap:9px;padding:9px 0;width:100%;text-align:start}
+.ligne+.ligne{border-top:1.5px solid #1A130A1f}
+.ligne b{display:block;font:500 16.5px/1.25 Rubik}.ligne small{display:block;font-size:13.5px;color:#5b430c}
+.ligne u{flex:1;min-width:14px;height:0;border-bottom:2.5px dotted #1A130A59;text-decoration:none;transform-origin:0 50%}[dir=rtl] .ligne u{transform-origin:100% 50%}
+.px{flex:none;overflow:hidden;background:var(--rouge);color:#fff;font:800 21px/1 var(--mot);border-radius:7px;padding:6px 9px 7px;min-width:66px;text-align:center}
+.px span{display:inline-block}.px em{font:700 13px var(--mot);margin-inline-start:3px}
+.js .ligne:not(.vu) u{transform:scaleX(0)}.js .ligne:not(.vu) .px{transform:scale(0) rotate(-25deg)}.js .ligne:not(.vu)>span:first-child{opacity:0;transform:translateY(10px)}
+.ligne u{transition:transform .5s .12s ease-out}.ligne .px{transition:transform .45s .42s var(--ressort)}.ligne>span:first-child{transition:opacity .4s,transform .4s var(--doux)}
+.maison{display:inline-block;margin-inline-start:6px;font:700 11.5px/1 Rubik;color:var(--jaune);background:var(--nuit);border-radius:5px;padding:3px 7px;vertical-align:2px}
+
+/* la mqila : 1, 2, 3 ou 4 œufs, vraies photos */
+.cuisine{height:auto;aspect-ratio:1000/872}
+.plat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.oeuf{position:absolute;left:33.5%;top:27.9%;width:44%;transition:transform .55s var(--ressort)}
+.oeuf .cuit{display:block;width:100%}
+.oeuf .ent{position:absolute;left:31%;top:24%;width:38%;opacity:0}
+.ca{clip-path:polygon(0 0,100% 0,100% 47%,84% 55%,68% 44%,50% 56%,33% 45%,16% 55%,0 46%)}.cb{clip-path:polygon(0 46%,16% 55%,33% 45%,50% 56%,68% 44%,84% 55%,100% 47%,100% 100%,0 100%)}
+.choix{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding:2px 0 12px;border-bottom:3px solid var(--nuit)}
+.choix p{margin:0;flex:1;font:500 15.5px/1.2 Rubik}
+.coq{position:relative;width:44px;height:60px;font:800 22px var(--mot);padding-top:6px;transition:transform .35s var(--ressort)}
+.coq:before{content:"";position:absolute;inset:0;background:url(photos/oeuf-entier.webp) center/100% 100% no-repeat;opacity:.38;transition:opacity .25s}.coq span{position:relative}
+.coq.plein:before{opacity:1}.coq[aria-pressed=true]{transform:translateY(-5px) rotate(-4deg)}.coq[aria-pressed=true] span{color:var(--rouge)}
+
+/* pizza : elle tourne avec le défilement et grandit avec la taille */
+.four{height:290px;background:radial-gradient(60% 65% at 50% 50%,#8a1f24 0,#3d1210 62%,#180a06)}
+.pz{position:absolute;left:50%;top:128px;width:270px;height:270px;margin:-135px;transition:transform .65s var(--ressort);border-radius:50%;box-shadow:0 14px 26px #000b}
+.pz img{width:100%;will-change:transform}
+.pz.p{transform:scale(.68) rotate(-90deg)}
+.tailles{display:flex;gap:8px;margin:0 0 6px;padding:2px 0 12px;border-bottom:3px solid var(--nuit)}
+.tailles button{flex:1;border:2.5px solid var(--nuit);border-radius:10px;padding:9px;font:700 16px Rubik;transition:background .25s,color .25s}
+.tailles button[aria-pressed=true]{background:var(--nuit);color:var(--jaune)}
+
+/* jus : la vraie photo du jus choisi monte comme un verre qui se remplit */
+.bar{display:grid;grid-template-columns:124px 1fr;gap:13px;align-items:start}
+.verre{position:sticky;top:118px;text-align:center}
+.cadrejus{position:relative;aspect-ratio:300/520;border-radius:14px;overflow:hidden;background:#0c0804;box-shadow:0 8px 18px #1A130A59}
+.cadrejus img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.verre p{margin:8px 0 0;font:700 15px/1.25 Rubik;min-height:38px}
+.jus .ligne b{font-size:16px}.jus .ligne u{display:none}.jus .ligne>span:first-child{flex:1}
+.jus .ligne{position:relative}.jus .ligne[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--rouge)}
+
+.fin{position:relative;margin-top:44px;background:var(--papier);color:var(--nuit);padding:52px 20px 34px;text-align:center;overflow:hidden}
+.fin:before{content:"";position:absolute;left:-10%;width:120%;top:-30px;height:52px;background:var(--jaune);transform:rotate(-3deg)}
+.fin .logo{width:190px;margin:0 auto 12px}
+.fin h2{margin:0;font:400 36px/1.15 var(--script);color:var(--rouge)}[dir=rtl] .fin h2{font-size:40px}
+.fin p{margin:8px auto 0;font-size:14px;max-width:32ch;color:#5b430c}
+button:focus-visible,a:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}.panneau button:focus-visible{outline-color:var(--nuit)}
+@media (max-width:350px){.ruban{font-size:28px}[dir=rtl] .ruban{font-size:32px}.txt h2{font-size:34px}.bar{grid-template-columns:96px 1fr;gap:10px}.coq{width:37px;height:51px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"></div>
+<div class="app">
+<div class="demo" data-fr="Exemple préparé par NewGen pour Lhajla. Photos d'illustration, prix lus sur votre menu, à confirmer." data-ar="مثال وجدو NewGen للحجلة. التصاور للتوضيح، والأثمنة خدّيناها من المنيو ديالكم وخاصها تأكيد."></div>
+
+<section class="story" id="story" aria-roledescription="carrousel">
+ <div class="haut">
+  <div class="bars" id="bars"></div>
+  <div class="entete"><span class="pastille" id="pastille"><img src="photos/hajla-mini.webp" alt=""></span><span><b data-fr="LHAJLA" data-ar="الحجلة"></b><small data-fr="Le menu" data-ar="المنيو"></small></span><button class="langue" id="langue" aria-label="Changer de langue">ع</button></div>
+ </div>
+ <div id="slides"></div>
+ <button class="zone g" id="prec" aria-label="Plat précédent"></button><button class="zone d" id="suiv" aria-label="Plat suivant"></button>
+</section>
+
+<div class="serveur">
+ <svg viewBox="0 0 32 32" fill="none" stroke="#FFDA1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23h24M6 23a10 10 0 0 1 20 0M16 13v-2M13 9h6M3 27h26"/></svg>
+ <span><b data-fr="Vous avez choisi ? Appelez le serveur." data-ar="ختاريتي؟ عيط للسيرفور."></b><small data-fr="Il prend votre commande à table." data-ar="هو كياخد الطلب ديالك فالطبلة."></small></span>
+</div>
+<nav id="nav"><div class="cats" id="cats"></div><div class="piste" aria-hidden="true"><i id="fil"></i><img id="marche" src="photos/hajla-mini.webp" alt=""></div></nav>
+<main id="menu"></main>
+<section class="fin" id="fin"><div id="logofin"></div><h2 data-fr="Bon appétit !" data-ar="بالصحة والراحة!"></h2><p data-fr="Exemple avec quelques plats. Le vrai menu contiendra toute votre carte, avec vos photos." data-ar="هادا مثال بشي أطباق. المنيو الحقيقي غادي يكون فيه كلشي، بالتصاور ديالكم."></p></section>
+</div>
+
+<script>
+const REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id),R=document.documentElement;
+if(!REDUIT)R.classList.add('js');
+const STARS=[
+ {img:'omelette',fr:'Omelette kefta',ar:'أومليط بالكفتة',pf:'Dans la mqila, avec 1, 2, 3 ou 4 œufs',pa:'فالمقلة، ببيضة ولا 2 ولا 3 ولا 4',prix:16,des:1,vapeur:1},
+ {roue:1,img:'pizza',fr:'Pizza Al Hajla',ar:'بيتزا الحجلة',pf:'Petite ou grande',pa:'صغيرة ولا كبيرة',prix:40,des:1},
+ {img:'tacos',fr:'Tacos mixte',ar:'طاكوس مكست',pf:'Taille L',pa:'الحجم L',prix:37},
+ {img:'jus',fr:'Nos jus',ar:'العصير ديالنا',pf:'Touchez un jus pour le voir',pa:'ورك على العصير باش تشوفو',prix:16,des:1}];
+/* prix lus sur le menu papier envoyé le 23/12/2026 */
+const OEUFS=[['Omelette nature','أومليط عادي',[3.5,7,10.5,14]],['Omelette beldi','أومليط بلدي',[4,8,12,16]],['Omelette khlii','أومليط بالخليع',[16,22,28,30]],['Omelette kefta','أومليط بالكفتة',[16,22,28,30]],['Omelette crevettes','أومليط بالكروفيت',[16,22,28,30]]];
+const PIZZAS=[['Al Hajla','بيتزا الحجلة',[40,62],1],['Margherita','بيتزا مارغريتا',[28,42]],['4 saisons','بيتزا 4 فصول',[45,65]],['Thon','بيتزا بالطون',[31,51]],['Viande hachée','بيتزا بالكفتة',[40,56]],['Royale','بيتزا رويال',[45,61]]];
+const TACOS=[['Mixte','طاكوس مكست',37],['Gratiné','طاكوس غراتيني',42],['Viande hachée','طاكوس كفتة',36],['Poulet','طاكوس دجاج',35],['Dinde','طاكوس داند',33]];
+const BURGERS=[['Hamburger','همبرغر',31],['Cheese burger','تشيز برغر',36],['Big burger','بيغ برغر',36],['Egg burger','إيغ برغر',38],['Chicken burger','تشيكن برغر',42]];
+/* nom, arabe, prix, photo */
+const JUS=[['Orange','عصير الليمون',16,'orange'],['Fraise','عصير الفريز',18,'fraise'],['Avocat','عصير لافوكا',23,'avocat'],['Mangue','عصير المانغ',22,'mangue'],['Banane','عصير البنان',16,'banane'],['Kiwi','عصير الكيوي',18,'kiwi'],['Avocat Oreo','لافوكا أوريو',26,'avocat-oreo']];
+const S={lang:'fr',slide:0,oeufs:2,taille:0,jus:0};
+const T=(fr,ar)=>S.lang==='ar'?ar:fr,photo=n=>`photos/${n}.webp`,nb=v=>S.lang==='ar'?String(v):String(v).replace('.',',');
+
+/* ---------- logo ---------- */
+function logo(){
+ let f='';const C=[552,478],r=357;
+ for(const c of[1,-1])for(let i=0;i<14;i++){const a=(113+i*10.3)*Math.PI/180,x=C[0]+Math.cos(a)*r,y=C[1]+Math.sin(a)*r;
+  for(const s of i===13?[0]:[1,-1]){const g=a*180/Math.PI+90+s*38,X=c>0?x:2*C[0]-x,G=c>0?g:180-g;
+   f+=`<g transform="translate(${X.toFixed(1)} ${y.toFixed(1)}) rotate(${G.toFixed(1)})"><path class="f" data-o="${i}" d="M2 0C16-17 42-17 60 0 42 17 16 17 2 0Z"/></g>`}}
+ const p=(a,m)=>{a=a*Math.PI/180;const x=C[0]+Math.cos(a)*r;return`${(m?2*C[0]-x:x).toFixed(1)} ${(C[1]+Math.sin(a)*r).toFixed(1)}`};
+ return`<div class="logo"><svg viewBox="0 0 1113 1040" aria-hidden="true">
+  <path class="trait anneau" pathLength="1" d="M405 873L340 856A434 434 0 1 1 768 856L700 873"/><path class="trait tige" pathLength="1" d="M552 842C536 806 484 792 ${p(113)}A${r} ${r} 0 0 1 ${p(250)}"/><path class="trait tige" pathLength="1" d="M552 842C568 806 620 792 ${p(113,1)}A${r} ${r} 0 0 0 ${p(250,1)}"/>
+  <g>${f}</g><path class="trait cadre" pathLength="1" d="M344 864H258V1022H856V864H764"/><g class="nom"><text x="554" y="999" text-anchor="middle" textLength="510" lengthAdjust="spacingAndGlyphs">LHAJLA</text></g></svg><img class="oiseau" src="photos/hajla.webp" alt=""></div>`}
+/* dessin de la couronne, feuilles une par une, perdrix en trois sauts, nom tamponné */
+function dessiner(el){
+ const D={fill:'both'};
+ el.querySelectorAll('.trait').forEach((t,i)=>{t.style.strokeDasharray='1 1';t.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:i?650:850,delay:i*70,easing:'cubic-bezier(.5,0,.2,1)',...D})});
+ el.querySelectorAll('.f').forEach(f=>f.animate([{transform:'scale(0)'},{transform:'scale(1.25)',offset:.7},{transform:'scale(1)'}],{duration:320,delay:180+f.dataset.o*48,easing:'ease-out',...D}));
+ const saut=(x,b)=>[{transform:`translate(${x}%,0) scale(1.1,.86)`},{transform:`translate(${x+b/2}%,-26%) rotate(7deg) scale(.95,1.06)`},{transform:`translate(${x+b}%,0) scale(1.12,.84)`}];
+ const k=[...saut(-360,120),...saut(-240,120).slice(1),...saut(-120,120).slice(1),{transform:'translate(0,0) scale(.97,1.05)'},{transform:'none'}];
+ el.querySelector('.oiseau').animate(k,{duration:1150,delay:420,easing:'linear',...D});
+ const n=el.querySelector('.nom');n.style.transformOrigin='554px 945px';
+ n.animate([{transform:'scale(2.1) rotate(-5deg)',opacity:0},{transform:'scale(.95)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:380,delay:1450,easing:'ease-out',...D})}
+
+function textes(){const ar=S.lang==='ar';R.lang=ar?'ar':'fr';R.dir=ar?'rtl':'ltr';$('langue').textContent=ar?'FR':'ع';
+ document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.fr)}
+
+/* ---------- story ---------- */
+let anim=null;
+function story(){
+ $('bars').innerHTML=STARS.map(()=>'<span><i></i></span>').join('');
+ $('slides').innerHTML=STARS.map((s,i)=>`<div class="slide">${s.roue?`<div class="plaque"></div><div class="roue"><img src="${photo(s.img)}" alt=""></div>`:`<img class="plein" src="${photo(s.img)}" alt="" ${i?'loading="lazy"':''}>`}${s.vapeur?'<div class="vapeur"><i></i><i></i><i></i></div>':''}
+  <div class="txt"><div><h2>${T(s.fr,s.ar)}</h2><p>${T(s.pf,s.pa)}</p></div><span class="tampon">${s.des?`<small>${T('à partir de','ابتداء من')}</small>`:''}<span class="chiffre">${s.prix}<em>DH</em></span></span></div></div>`).join('');
+ montrer(S.slide,true)}
+function montrer(i,direct){if(anim){anim.onfinish=null;anim.cancel();anim=null}
+ const sl=[...document.querySelectorAll('.slide')],av=S.slide;S.slide=(i+STARS.length)%STARS.length;
+ sl.forEach((s,k)=>{s.classList.remove('on','avant','volet');if(k===av&&!direct)s.classList.add('avant')});
+ const n=sl[S.slide];void n.offsetWidth;n.classList.add('on');if(!direct)n.classList.add('volet');
+ document.querySelectorAll('#bars i').forEach((b,k)=>b.style.width=k<S.slide?'100%':'0');
+ const b=document.querySelectorAll('#bars i')[S.slide];
+ if(REDUIT){b.style.width='100%';return}
+ anim=b.animate([{width:'0%'},{width:'100%'}],{duration:4800,easing:'linear',fill:'forwards'});
+ anim.onfinish=()=>montrer(S.slide+1);if(!pret)anim.pause()}
+let pret=false;
+$('suiv').onclick=()=>montrer(S.slide+1);$('prec').onclick=()=>montrer(S.slide-1);
+document.addEventListener('visibilitychange',()=>{if(!anim||!pret)return;document.hidden?anim.pause():anim.play()});
+new IntersectionObserver(e=>{if(!anim||!pret)return;e[0].isIntersecting?anim.play():anim.pause()},{threshold:.3}).observe($('story'));
+
+/* ---------- menu ---------- */
+const px=v=>`<span class="px chiffre"><span>${nb(v)}<em>DH</em></span></span>`;
+const ligne=(n,v,x='')=>`<div class="ligne"><span><b>${T(n[0],n[1])}${x}</b><small>${T(n[1],n[0])}</small></span><u></u>${px(v)}</div>`;
+const CATS=[
+ ['omelette','Omelettes mqila','أومليط فالمقلة',()=>`<div class="scene cuisine"><img class="plat" src="${photo('mqila')}" alt=""><div id="oeufs"></div><div class="vapeur"><i></i><i></i><i></i></div></div>`,
+  ()=>`<div class="choix"><p>${T('Combien<br>d’œufs\u00a0?','شحال من بيضة؟')}</p>${[1,2,3,4].map(n=>`<button class="coq" data-n="${n}" aria-label="${T(n+' œuf'+(n>1?'s':''),n+' بيضات')}"><span>${n}</span></button>`).join('')}</div><div id="loeufs">${OEUFS.map(o=>ligne(o,o[2][S.oeufs-1])).join('')}</div>`],
+ ['pizza','Pizzas','بيتزا',()=>`<div class="scene four"><div class="pz" id="pz"><img id="pzi" src="${photo('pizza')}" alt=""></div></div>`,
+  ()=>`<div class="tailles"><button data-t="0">${T('Petite','صغيرة')}</button><button data-t="1">${T('Grande','كبيرة')}</button></div><div id="lpizzas">${PIZZAS.map(o=>ligne(o,o[2][S.taille],o[3]?`<span class="maison">${T('La maison','ديال الدار')}</span>`:'')).join('')}</div>`],
+ ['tacos','Tacos','طاكوس',()=>banniere('tacos'),()=>TACOS.map(o=>ligne(o,o[2])).join('')],
+ ['burger','Burgers','برغر',()=>banniere('burger'),()=>BURGERS.map(o=>ligne(o,o[2])).join('')],
+ ['jus','Nos jus','العصير',()=>banniere('jus'),()=>`<div class="bar"><div class="verre">${verre()}<p id="njus"></p></div><div class="jus">${JUS.map((o,i)=>`<button class="ligne" data-j="${i}"><span><b>${T(o[0],o[1])}</b><small>${T(o[1],o[0])}</small></span><u></u>${px(o[2])}</button>`).join('')}</div></div>`]];
+const banniere=n=>`<div class="scene"><img class="fond" src="${photo(n)}" alt="" loading="lazy"></div>`;
+const vus=new Set();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vu');vus.add(e.target.dataset.k);obs.unobserve(e.target);
+ if(e.target.id==='omelette'&&!REDUIT)poser(S.oeufs,true);if(e.target.id==='jus')servir(S.jus,true)}),{rootMargin:'0px 0px -9% 0px'});
+function menu(){
+ $('cats').innerHTML=CATS.map(c=>`<a href="#${c[0]}" data-c="${c[0]}"><img src="photos/${c[0]}-mini.webp" alt="">${T(c[1],c[2])}</a>`).join('');
+ $('menu').innerHTML=CATS.map(c=>`<section class="cat" id="${c[0]}">${c[3]()}<h2 class="ruban">${T(c[1],c[2])}</h2><div class="panneau">${c[4]()}</div></section>`).join('');
+ document.querySelectorAll('.cat,.ligne').forEach((el,k)=>{el.dataset.k=k;if(vus.has(String(k))||REDUIT)el.classList.add('vu');else obs.observe(el)});
+ document.querySelectorAll('.coq').forEach(b=>b.onclick=()=>choisirOeufs(+b.dataset.n));
+ document.querySelectorAll('.tailles button').forEach(b=>b.onclick=()=>choisirTaille(+b.dataset.t));
+ document.querySelectorAll('.jus .ligne').forEach(b=>b.onclick=()=>servir(+b.dataset.j));
+ poser(vus.has('0')||REDUIT?S.oeufs:0);etatOeufs();etatTaille();servir(S.jus,true);
+ bouge(true)}
+/* les prix changent : le nouveau pousse l'ancien */
+function rouler(id,vals){document.querySelectorAll(`#${id} .px span`).forEach((s,i)=>{const h=`${nb(vals[i])}<em>DH</em>`;s.getAnimations().forEach(a=>{a.onfinish=null;a.cancel()});if(s.innerHTML===h)return; /* un clic rapide annule le prix d'avant */
+ if(REDUIT){s.innerHTML=h;return}
+ const o={duration:150,delay:i*40,easing:'ease-in',fill:'both'};s.animate([{transform:'none'},{transform:'translateY(-150%)'}],o).onfinish=()=>{s.innerHTML=h;s.getAnimations().forEach(a=>a.cancel());s.animate([{transform:'translateY(150%)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.5,.35,1)'})}})}
+
+/* ---------- œufs ---------- */
+/* place de chaque œuf : x, y (en % de sa largeur), rotation, taille */
+const PLACES={1:[[0,0,0,.94]],2:[[-33,-9,0,.76],[34,12,138,.74]],3:[[-32,-24,0,.68],[33,-20,138,.66],[2,32,250,.68]],4:[[-29,-30,0,.62],[31,-31,138,.6],[-31,28,250,.61],[29,29,74,.62]]};
+const pose=(g,n,i)=>{const[x,y,r,t]=PLACES[n][i];g.style.transform=`translate(${x}%,${y}%) rotate(${r}deg) scale(${t})`};
+const oeuf=()=>`<img class="cuit" src="${photo('oeuf')}" alt=""><img class="ent ca" src="${photo('oeuf-entier')}" alt=""><img class="ent cb" src="${photo('oeuf-entier')}" alt="">`;
+function poser(n,neuf){const G=$('oeufs');if(!G)return;if(neuf)G.innerHTML='';
+ while(G.children.length>n)G.lastElementChild.remove();
+ [...G.children].forEach((g,i)=>pose(g,n,i));
+ let d=0;while(G.children.length<n){const i=G.children.length,g=document.createElement('div');g.className='oeuf';pose(g,n,i);g.innerHTML=oeuf();G.append(g);if(!REDUIT)casser(g,PLACES[n][i][2],d++*190)}}
+/* l'œuf tombe, la coquille s'ouvre, le blanc s'étale (r : rotation de l'œuf, compensée pour tomber droit) */
+function casser(g,r,delai){const q=s=>g.querySelector(s),o={duration:720,delay:delai,fill:'both'},w=g.offsetWidth,a=r*Math.PI/180,
+  va=(x,y,t)=>`translate(${(x*Math.cos(a)+y*Math.sin(a))*w}px,${(y*Math.cos(a)-x*Math.sin(a))*w}px) rotate(${t-r}deg)`;
+ const chute=[{opacity:1,transform:va(0,-2.4,-28),easing:'cubic-bezier(.5,0,.9,.6)'},{opacity:1,transform:va(0,0,0),offset:.46},{opacity:1,transform:va(0,.02,3),offset:.52}];
+ q('.ca').animate([...chute,{opacity:1,transform:va(-.42,-.4,-70),offset:.84},{opacity:0,transform:va(-.6,-.46,-95)}],o);
+ q('.cb').animate([...chute,{opacity:1,transform:va(.42,-.3,64),offset:.84},{opacity:0,transform:va(.6,-.36,90)}],o);
+ q('.cuit').animate([{transform:'scale(0)',opacity:0},{transform:'scale(.35)',opacity:1,offset:.1},{transform:'scale(1.13,1.07)',opacity:1,offset:.55},{transform:'scale(.97,1.01)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:620,delay:delai+345,easing:'ease-out',fill:'both'})}
+function etatOeufs(){document.querySelectorAll('.coq').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('plein',n<=S.oeufs);b.setAttribute('aria-pressed',n===S.oeufs)})}
+function choisirOeufs(n){if(n===S.oeufs)return;S.oeufs=n;etatOeufs();poser(n);rouler('loeufs',OEUFS.map(o=>o[2][n-1]))}
+
+/* ---------- pizza ---------- */
+function etatTaille(){$('pz').classList.toggle('p',!S.taille);document.querySelectorAll('.tailles button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.taille))}
+function choisirTaille(t){if(t===S.taille)return;S.taille=t;etatTaille();rouler('lpizzas',PIZZAS.map(o=>o[2][t]))}
+
+/* ---------- jus ---------- */
+const verre=()=>`<div class="cadrejus"><img id="jbas" src="${photo('jus-'+JUS[S.jus][3])}" alt=""><img id="jhaut" src="${photo('jus-'+JUS[S.jus][3])}" alt="" hidden></div>`;
+const onde=(y,s)=>'polygon('+Array.from({length:9},(_,i)=>`${i*12.5}% ${y+(i%2?s:-s)}%`).join(',')+',100% 130%,0 130%)';
+let tourJus=0;
+function servir(i,direct){const o=JUS[i],H=$('jhaut'),B=$('jbas');if(!H)return;if(!direct&&i===S.jus)return;S.jus=i;
+ document.querySelectorAll('.jus .ligne').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('njus').textContent=T(o[0],o[1]);
+ const src=photo('jus-'+o[3]),moi=++tourJus;if(REDUIT){B.src=src;return}
+ if(direct){B.src=src;if($('jus').classList.contains('vu'))JUS.forEach(j=>{new Image().src=photo('jus-'+j[3])});return}
+ H.getAnimations().forEach(a=>a.cancel());H.hidden=true;H.src=src;
+ (H.decode?H.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(moi!==tourJus)return;H.hidden=false;
+  H.animate([{clipPath:onde(106,3),transform:'scale(1.14)'},{clipPath:onde(68,-3),offset:.33},{clipPath:onde(32,3),offset:.66},{clipPath:onde(-6,-3),transform:'none'}],{duration:780,easing:'cubic-bezier(.35,.1,.3,1)',fill:'both'}).onfinish=()=>{if(moi!==tourJus)return;B.src=src;(B.decode?B.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(moi===tourJus)H.hidden=true})}})}
+
+/* ---------- défilement : catégorie active, parallaxe, pizza, perdrix ---------- */
+let catOn='',yAv=0,sens=1;
+function bouge(force){
+ const secs=[...document.querySelectorAll('.cat')];let id=secs[0].id;for(const x of secs)if(x.getBoundingClientRect().top<=170)id=x.id;
+ if(id!==catOn||force){catOn=id;const a=document.querySelector(`.cats a[data-c="${id}"]`);document.querySelectorAll('.cats a').forEach(x=>x.classList.toggle('on',x===a));
+  const c=$('cats');c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:REDUIT||force===true?'auto':'smooth'})}
+ const M=$('menu').getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(170-M.top)/(M.height+130-h*.62))),ar=S.lang==='ar',L=$('nav').clientWidth-34;
+ if(Math.abs(scrollY-yAv)>1){sens=scrollY>yAv?1:-1;yAv=scrollY}
+ const x=p*L,pas=Math.abs(Math.sin(x/13)),v=(ar?-1:1)*sens;
+ $('fil').style.transform=`scaleX(${p<1?(x+8)/(L+34):1})`;$('fil').style.transformOrigin=ar?'100% 50%':'0 50%';
+ $('marche').style.transform=`translate(${ar?L+8-x:x+8}px,${REDUIT?0:-pas*9}px) scaleX(${v}) rotate(${REDUIT?0:pas*7}deg)`;
+ if(REDUIT)return;
+ $('pzi').style.transform=`rotate(${scrollY*.16}deg)`;
+ document.querySelectorAll('.scene .fond').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;im.style.transform=`translateY(${((r.top+r.height/2)-h/2)*-.09}px)`})}
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{bouge();tick=false})},{passive:true});
+addEventListener('resize',()=>bouge(true));
+
+$('langue').onclick=()=>{S.lang=S.lang==='fr'?'ar':'fr';textes();story();menu()};
+$('logofin').innerHTML=logo();
+if(!REDUIT)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){dessiner($('logofin'));o.disconnect()}},{threshold:.45}).observe($('logofin'));
+textes();story();menu();
+
+/* ---------- intro : une fois par visite, un toucher la passe ---------- */
+(async()=>{const el=$('intro');let vu=false;try{vu=sessionStorage.getItem('hajla-intro')}catch(e){}
+ const lance=()=>{pret=true;if(anim)anim.play()};
+ if(REDUIT||vu){el.remove();lance();return}
+ try{sessionStorage.setItem('hajla-intro','1')}catch(e){}
+ el.innerHTML=logo();const l=el.firstElementChild;l.style.visibility='hidden';
+ await Promise.race([Promise.all([document.fonts.load('800 40px "Barlow Semi Condensed"').catch(()=>{}),l.querySelector('img').decode().catch(()=>{})]),new Promise(r=>setTimeout(r,900))]);
+ l.style.visibility='';dessiner(l);
+ let fini=false;const sortir=()=>{if(fini)return;fini=true;lance();
+  const a=l.getBoundingClientRect(),b=$('pastille').getBoundingClientRect(),k=b.width/a.width*1.05;
+  l.animate([{transform:'none',opacity:1},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${k})`,opacity:1,offset:.85},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${k})`,opacity:0}],{duration:760,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+  const f=document.createElement('div');f.style.cssText='position:absolute;inset:0;background:var(--papier)';
+  el.style.background='none';el.classList.add('sort');el.prepend(f);
+  const st=document.createElement('style');st.textContent='.intro.sort:before,.intro.sort:after{display:none}';document.head.append(st);
+  f.style.background='linear-gradient(176deg,#FFDA1F 0 13vh,#0000 13.2vh),linear-gradient(-4deg,#FFDA1F 0 13vh,#0000 13.2vh),#FFF8E6';
+  f.animate([{clipPath:'polygon(0 0,100% 0,100% 130%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 0,0 -30%)'}],{duration:700,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}).onfinish=()=>setTimeout(()=>el.remove(),80)};
+ el.onclick=sortir;setTimeout(sortir,2150)})();
+
+/* garde le menu sur le téléphone : il s'ouvre ensuite même sans connexion */
+if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
