@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#03151B">
+<title>سناك إسطنبول، المنيو (نموذج)</title>
+<meta name="description" content="نموذج منيو لسناك إسطنبول. الأثمنة للتأكيد.">
+<meta property="og:title" content="سناك إسطنبول، المنيو (نموذج)"><meta property="og:description" content="دونر، شاورما، تاكوس وطباسل. الأثمنة للتأكيد."><meta property="og:url" content="https://saleo1.github.io/newgen/ex/istanbul/"><meta property="og:image" content="https://saleo1.github.io/newgen/ex/istanbul/photos/partage.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/alexandria-arabic.woff2" crossorigin>
+<link rel="preload" as="image" href="photos/tour.webp"><link rel="preload" as="image" href="photos/tour-devant.webp">
+<style>
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+/* le ciel d'Istanbul la nuit, la lumiere de la tour, l'acier du couteau. Tout est coupe dans le meme sens que la lame de la video. */
+:root{--nuit:#03151B;--mer:#0A2C36;--ligne:#17414C;--or:#F9B934;--ivoire:#F6F0E4;--brume:#9DBBC0;--acier:linear-gradient(180deg,#5d6c70,#eef4f5 38%,#a9b8bb 62%,#465458);
+ --doux:cubic-bezier(.2,.8,.2,1);--ressort:cubic-bezier(.2,1.5,.35,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:74px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--nuit);color:var(--ivoire);font:400 15px/1.5 Alexandria,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body.fige{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+img,video{display:block}
+.app{max-width:480px;margin:0 auto;position:relative;overflow:clip;padding-bottom:0}
+.n{direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+.essai{position:relative;z-index:5;background:var(--or);color:var(--nuit);text-align:center;font-weight:700;font-size:13.5px;line-height:1.3;padding:8px 12px}
+
+/* ouverture : la tour de Galata, puis le doner */
+.une{position:relative;height:calc(100svh - 34px);min-height:560px;max-height:920px;overflow:hidden;background:#000}
+.une video,.une .affiche{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.une .ombre{position:absolute;inset:0;background:linear-gradient(180deg,#03151B99 0,#03151B00 24%,#03151B00 40%,#03151Bd9 74%,var(--nuit) 96%)}
+.une .texte{position:absolute;inset-inline:18px;bottom:30px}
+.une h1{font-weight:900;font-size:min(17.8vw,86px);line-height:1.12}
+.une h1 small{display:block;font-weight:700;font-size:.34em;line-height:1.3;color:var(--or)}
+.une p{font-size:17px;line-height:1.5;margin-top:10px;max-width:19em;text-wrap:balance}
+.voir{display:inline-flex;align-items:center;height:54px;margin-top:20px;padding:0 26px;background:var(--or);color:var(--nuit);font-weight:800;font-size:18px;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 20px))}
+.tour{position:absolute;inset:0;overflow:hidden;background:#0b2b3d;will-change:transform}
+.tour .c{position:absolute;inset:0;transform-origin:53% 50%}
+.tour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.tour b{position:absolute;inset-inline:0;top:23%;text-align:center;font-weight:900;font-size:min(19.4vw,93px);line-height:1.2;color:var(--or)}
+.tour i{position:absolute;inset:0;background:#010a0e}
+.lame{position:absolute;height:7px;border-radius:7px;background:linear-gradient(90deg,#fff0,#fff 45%,#fff 70%,#fff0);box-shadow:0 0 18px 3px #ffffff8c;pointer-events:none;opacity:0;z-index:6}
+
+/* la broche : les rubriques sont enfilees dessus */
+nav{position:sticky;top:0;z-index:20;background:var(--nuit)}
+.broche{display:flex;gap:20px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;position:relative}
+.broche::-webkit-scrollbar{display:none}
+.tige{position:absolute;top:50%;right:0;height:6px;margin-top:-3px;background:var(--acier);border-radius:3px;pointer-events:none}
+.broche a{position:relative;flex:none;height:46px;display:flex;align-items:center;padding:0 17px;border-radius:12px;background:var(--mer);color:var(--ivoire);text-decoration:none;font-weight:700;font-size:16px;transition:background .25s,color .25s}
+.broche a.on{background:var(--or);color:var(--nuit)}
+
+/* rubriques */
+section{padding:34px 16px 22px}
+.titre{position:relative;font-weight:900;font-size:min(17.5vw,82px);line-height:1.25;white-space:nowrap}
+.titre span{display:block}
+.titre .b{position:absolute;inset:0}.titre.long{font-size:min(12.7vw,60px)}
+.titre .a{clip-path:polygon(-5% -20%,105% -20%,105% 78%,-5% 34%)}
+.titre .b{clip-path:polygon(-5% 34%,105% 78%,105% 130%,-5% 130%);transform:translate(-9px,3px)}
+.titre.avant .b{visibility:hidden}.titre.avant .a{clip-path:none}
+.mot{color:var(--brume);font-size:17px;margin:2px 0 16px}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px}
+.plat{position:relative;min-width:0;display:flex;flex-direction:column}
+.g,.l{grid-column:1/-1}
+.g{margin-inline:-16px}
+.photo{position:relative;aspect-ratio:4/5;--cx:86%;--cy:53%}
+.g .photo{aspect-ratio:1;--cx:60%;--cy:54%}
+.l .photo{aspect-ratio:2;--cx:50%;--cy:20%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo>img{clip-path:polygon(0 0,100% 0,100% 100%,var(--cx) 100%,0 var(--cy))}
+.entier .photo>img{clip-path:none}
+.prix{position:absolute;left:3px;bottom:0;color:var(--or);font-weight:900;font-size:46px;line-height:.8;letter-spacing:-.04em;display:flex;flex-direction:column;align-items:flex-end}
+.prix small{font-weight:700;font-size:14px;line-height:1;letter-spacing:0;color:var(--ivoire);margin-top:8px}
+.g .prix{font-size:84px;left:16px}.g .prix small{font-size:18px;margin-top:12px}
+.l .prix{font-size:66px}.l .prix small{font-size:16px;margin-top:10px}
+.entier .prix{visibility:hidden}
+.bas{display:flex;flex-direction:column;flex:1;margin-top:12px}
+.g .bas,.l .bas{flex-direction:row;align-items:center;gap:14px;margin-top:16px}.g .bas{padding-inline:16px}
+.bas div{flex:1}
+h3{font-weight:800;font-size:17.5px;line-height:1.35;text-wrap:balance}
+.g h3{font-size:29px;line-height:1.25}.l h3{font-size:22px}
+.bas p{color:var(--brume);font-size:14px;line-height:1.45;margin-top:3px}.g .bas p{font-size:16px}
+.zid{flex:none;height:44px;margin-top:11px;border-radius:10px;border:2px solid var(--or);color:var(--or);font-weight:800;font-size:16px;transition:background .15s,color .15s,transform .15s}
+.g .zid,.l .zid{margin-top:0;padding:0 24px}.g .zid{height:52px;font-size:18px;background:var(--or);color:var(--nuit)}
+.zid:active{transform:scale(.95)}
+.zid.pris{background:var(--or);color:var(--nuit)}
+
+/* fin : la ville s'allume */
+.fin{position:relative;margin-top:26px;height:560px;overflow:hidden}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.22) saturate(.5);transition:filter 1.7s ease}
+.fin.allume img{filter:none}
+.fin:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,var(--nuit),#03151B00 26%,#03151B00 52%,#03151Be6 78%,var(--nuit))}
+.fin div{position:absolute;z-index:2;inset-inline:18px;bottom:104px}
+.fin b{display:block;font-weight:900;font-size:min(15vw,72px);line-height:1.2}
+.fin p{margin-top:8px;font-size:16px}.fin small{display:block;margin-top:10px;font-size:13.5px;color:var(--brume)}
+
+/* commande */
+.barre{position:fixed;z-index:40;inset-inline:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.barre button{pointer-events:auto;width:100%;max-width:456px;margin:0 auto;height:60px;padding:0 18px;border-radius:14px;background:var(--ivoire);color:var(--nuit);display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;box-shadow:0 10px 30px #000c;transform:translateY(140%);visibility:hidden;transition:transform .45s var(--ressort),visibility 0s .45s}
+.barre.vis button{transform:none;visibility:visible;transition:transform .45s var(--ressort)}
+.barre .nb{min-width:32px;height:32px;border-radius:8px;background:var(--nuit);color:var(--or);display:grid;place-items:center}
+.barre .s{margin-inline-start:auto;font-size:21px;font-weight:900}
+.voile{position:fixed;inset:0;z-index:60;background:#010a0ecc;opacity:0;pointer-events:none;transition:opacity .25s}
+.voile.vis{opacity:1;pointer-events:auto}
+.feuille{position:fixed;z-index:61;inset-inline:0;bottom:0;max-width:480px;margin:0 auto;max-height:90svh;overflow:auto;overscroll-behavior:contain;background:var(--mer);padding:22px 18px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;transform:translateY(104%);visibility:hidden;transition:transform .35s var(--doux),visibility 0s .35s}
+.feuille.vis{transform:none;visibility:visible;transition:transform .35s var(--doux)}
+.feuille h2{font-weight:900;font-size:30px;line-height:1.3;display:flex;justify-content:space-between;align-items:center}
+.fermer{width:44px;height:44px;border-radius:10px;background:var(--nuit);font-size:22px;font-weight:700}
+.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.li b{flex:1;font-weight:700;font-size:16px;line-height:1.35}.li>.n{min-width:44px;text-align:left;font-weight:800;color:var(--or);font-size:18px}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border-radius:10px;background:var(--nuit);font-size:22px;font-weight:700;line-height:1}.q span{min-width:24px;text-align:center;font-weight:800}
+.modes{display:flex;gap:8px;margin:18px 0}.modes button{flex:1;height:48px;border-radius:10px;background:var(--nuit);font-weight:700}.modes [aria-pressed=true]{background:var(--or);color:var(--nuit)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px}.tot .n{font-weight:900;font-size:40px;color:var(--or);line-height:1.2}.tot small{font-size:16px}
+.envoi{width:100%;height:58px;margin-top:12px;border-radius:14px;background:var(--or);color:var(--nuit);font-weight:900;font-size:19px}
+.recu{margin-top:18px;background:var(--nuit);border-radius:14px;padding:16px}.recu strong{display:block;font-weight:800;font-size:17px}
+.recu pre{font:500 15px/1.75 Alexandria,sans-serif;white-space:pre-wrap;background:#0f3d33;border-radius:4px 14px 14px 14px;padding:12px 14px;margin:12px 0}
+.recu p{color:var(--brume);font-size:14.5px}
+.copeau{position:fixed;z-index:50;width:86px;height:86px;pointer-events:none;background-size:cover;background-position:center;clip-path:polygon(0 0,38% 0,100% 74%,100% 100%,78% 100%,0 14%)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<p class="essai">نموذج تجريبي، الأثمنة للتأكيد</p>
+<header class="une" id="une">
+ <img class="affiche" src="photos/donir.webp" alt="">
+ <video id="film" muted loop playsinline preload="auto" poster="photos/donir.webp" aria-hidden="true"><source src="photos/donir.mp4" type="video/mp4"></video>
+ <div class="ombre"></div>
+ <div class="texte" id="texte"><h1><small>سناك</small>إسطنبول</h1><p>دونر، شاورما، تاكوس وطباسل من المطبخ التركي.</p><a class="voir" href="#donir">شوف المنيو</a></div>
+ <div class="tour" id="tour" aria-hidden="true"><div class="c"><img src="photos/tour.webp" alt=""></div><div class="c"><b>إسطنبول</b></div><div class="c"><img src="photos/tour-devant.webp" alt=""></div><i></i></div>
+</header>
+<nav aria-label="الأقسام"><div class="broche" id="broche"></div></nav>
+<main id="menu"></main>
+<footer class="fin" id="fin"><img src="photos/ville.webp" alt="إسطنبول بالليل" loading="lazy"><div><b>إسطنبول</b><p>العنوان، الواتساب والساعات ديال السناك غادي يتزادو هنا.</p><small>نموذج وجدو <span dir="ltr">NewGen</span>. التصاور للتوضيح، والأثمنة للتأكيد.</small></div></footer>
+</div>
+<div class="barre" id="barre"><button id="ouvrir"><span class="nb n" id="nb">0</span>الطلب ديالي<span class="s"><span class="n" id="som">0</span> درهم</span></button></div>
+<div class="voile" id="voile"></div>
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="ft"><h2><span id="ft">الطلب ديالك</span><button class="fermer" id="fermer" aria-label="سد">✕</button></h2><div id="corps"></div></div>
+
+<script src="carte.js"></script>
+<script>
+const $=i=>document.getElementById(i),CALME=matchMedia('(prefers-reduced-motion: reduce)').matches,P={};
+CARTE.forEach(c=>c.plats.forEach(p=>P[p[0]]={img:`photos/${p[0]}.webp`,nom:p[1],prix:p[3]}));
+$('broche').innerHTML='<span class="tige" id="tige"></span>'+CARTE.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.nom}</a>`).join('');
+$('menu').innerHTML=CARTE.map(c=>`<section id="${c.id}"><h2 class="titre${c.nom.length>9?' long':''}${CALME?'':' avant'}"><span class="a">${c.nom}</span><span class="b" aria-hidden="true">${c.nom}</span></h2><p class="mot">${c.mot}</p><div class="plats">${c.plats.map(([k,n,d,px,t])=>
+ `<article class="plat ${t}${CALME?'':' entier'}"><div class="photo"><span class="prix"><span class="n">${px}</span><small>درهم</small></span><img src="photos/${k}.webp" alt="${n}" loading="lazy" decoding="async"></div><div class="bas"><div><h3>${n}</h3><p>${d}</p></div><button class="zid" data-p="${k}" aria-label="زيد ${n}">زيد</button></div></article>`).join('')}</div></section>`).join('');
+const tige=()=>{const b=$('broche');$('tige').style.width='0';$('tige').style.width=b.scrollWidth+'px'};tige();document.fonts.ready.then(tige);addEventListener('resize',tige);
+
+/* ---------- la lame : une bande d'image, parallele au couteau */
+const bande=(cx,cy,ang,o1,o2,L)=>{const d=[Math.cos(ang),Math.sin(ang)],n=[d[1],-d[0]],p=(o,s)=>`${(cx+n[0]*o+d[0]*s*L).toFixed(1)}px ${(cy+n[1]*o+d[1]*s*L).toFixed(1)}px`;return`polygon(${p(o1,-1)},${p(o1,1)},${p(o2,1)},${p(o2,-1)})`};
+function lame(dans,x0,y0,x1,y1,delai,duree){const e=document.createElement('span'),l=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0)*180/Math.PI,w=Math.max(70,l*.55);e.className='lame';
+ e.style.cssText=`left:${x0}px;top:${y0-2}px;width:${w}px;transform-origin:0 50%`;dans.appendChild(e);
+ e.animate([{transform:`rotate(${a}deg) translateX(${-w}px)`,opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.75},{transform:`rotate(${a}deg) translateX(${l}px)`,opacity:0}],{duration:duree,delay:delai,easing:'cubic-bezier(.4,0,.5,1)',fill:'backwards'}).onfinish=()=>e.remove()}
+
+/* un plat est coupe quand il arrive : trois copeaux tombent et le prix apparait dessous */
+function couper(plat){const ph=plat.querySelector('.photo'),im=ph.querySelector('img'),W=ph.clientWidth,H=ph.clientHeight,cs=getComputedStyle(ph),X=W*parseFloat(cs.getPropertyValue('--cx'))/100,Y=H*(1-parseFloat(cs.getPropertyValue('--cy'))/100);
+ plat.classList.remove('entier');
+ [[0,.42],[.42,.72],[.72,1]].forEach(([a,b],i)=>{const c=im.cloneNode();c.alt='';c.loading='eager';const pt=t=>[`0 ${(H-Y*t).toFixed(1)}px`,`${(X*t).toFixed(1)}px ${H}px`],[p,q]=pt(a),[r,s]=pt(b);c.style.clipPath=`polygon(${p},${r},${s},${q})`;c.style.transformOrigin=`${X*b/2}px ${H-Y*b/2}px`;c.style.zIndex=4-i;ph.appendChild(c);
+  const d=i*150;lame(ph,0,H-Y*b,X*b,H,d,260);
+  c.animate([{transform:'none',opacity:1},{transform:`translate(${-10-W*.03}px,${8+H*.03}px) rotate(-3deg)`,opacity:1,offset:.22,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${-34-i*8}px,${H*.55}px) rotate(${-26+i*9}deg)`,opacity:0}],{duration:760,delay:d+110,fill:'both'}).onfinish=()=>c.remove()});
+ plat.querySelector('.prix').animate([{transform:'translateY(14px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:480,delay:430,easing:'cubic-bezier(.2,1.5,.35,1)',fill:'backwards'})}
+if(!CALME){const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const im=e.target.querySelector('.photo>img');(im.complete?Promise.resolve():im.decode()).catch(()=>0).then(()=>couper(e.target))}),{rootMargin:'0px 0px -30% 0px'});document.querySelectorAll('.plat').forEach(p=>o.observe(p));
+ const t=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;t.unobserve(e.target);const h=e.target,b=h.querySelector('.b'),H=h.offsetHeight,W=h.offsetWidth;h.classList.remove('avant');lame(h,0,H*.34,W,H*.78,0,420);b.animate([{transform:'none'},{transform:'translate(-9px,3px)'}],{duration:480,delay:170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}),{rootMargin:'0px 0px -22% 0px'});document.querySelectorAll('.titre').forEach(x=>t.observe(x))}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('fin').classList.add('allume');o.disconnect()}},{threshold:.35}).observe($('fin'));
+
+/* ---------- broche : rubrique en cours */
+const secs=[...document.querySelectorAll('section')];let ici='';
+function actif(){let id=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<=innerHeight*.35)id=s.id;if(id===ici)return;ici=id;const b=$('broche');b.querySelectorAll('a').forEach(a=>{const on=a.dataset.c===id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on)b.scrollBy({left:a.getBoundingClientRect().left+a.offsetWidth/2-b.getBoundingClientRect().left-b.clientWidth/2,behavior:CALME?'auto':'smooth'})})}
+let att=false;addEventListener('scroll',()=>{if(att)return;att=true;requestAnimationFrame(()=>{actif();att=false})},{passive:true});actif();
+
+/* ---------- commande (demonstration : rien ne part) */
+const S={p:{},m:'فالمحل',env:false},nbre=()=>Object.values(S.p).reduce((a,b)=>a+b,0),somme=()=>Object.entries(S.p).reduce((s,[k,n])=>s+P[k].prix*n,0);
+function barre(){const n=nbre();$('barre').classList.toggle('vis',n>0);$('nb').textContent=n;$('som').textContent=somme();document.querySelectorAll('.zid').forEach(b=>{const q=S.p[b.dataset.p];b.classList.toggle('pris',!!q);b.innerHTML=q?`زيد <span class="n">${q}</span>`:'زيد'})}
+function zid(k,b){S.p[k]=(S.p[k]||0)+1;S.env=false;barre();if(CALME||!b)return;
+ const r=b.closest('.plat').querySelector('.photo').getBoundingClientRect(),x=r.left+r.width/2-43,y=Math.max(80,r.top+r.height*.45),e=document.createElement('span');e.className='copeau';e.style.cssText=`left:${x}px;top:${y}px;background-image:url(${P[k].img})`;document.body.appendChild(e);
+ const n=$('nb').getBoundingClientRect(),dx=innerWidth/2+Math.min(456,innerWidth-24)/2-34-43-x,dy=innerHeight-42-43-y;
+ e.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.25) rotate(-8deg)',opacity:1,offset:.22},{transform:`translate(${dx*.7}px,${dy*.45}px) rotate(80deg) scale(1)`,opacity:1,offset:.62},{transform:`translate(${dx}px,${dy}px) rotate(170deg) scale(.4)`,opacity:.6}],{duration:720,easing:'cubic-bezier(.4,0,.4,1)'}).onfinish=()=>{e.remove();$('nb').animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:260})}}
+const message=()=>`طلب جديد (${S.m})\n`+Object.entries(S.p).map(([k,n])=>`${n} × ${P[k].nom} : ${P[k].prix*n} درهم`).join('\n')+`\nالمجموع : ${somme()} درهم`;
+function feuille(){$('corps').innerHTML=Object.entries(S.p).map(([k,n])=>`<div class="li"><b>${P[k].nom}</b><span class="q"><button data-q="${k}" data-d="1" aria-label="زيد">+</button><span class="n">${n}</span><button data-q="${k}" data-d="-1" aria-label="نقص">−</button></span><span class="n">${P[k].prix*n}</span></div>`).join('')
+ +`<div class="modes">${['فالمحل','نديه معايا','توصيل'].map(m=>`<button data-m="${m}" aria-pressed="${S.m===m}">${m}</button>`).join('')}</div><div class="tot"><span>المجموع</span><span><span class="n">${somme()}</span> <small>درهم</small></span></div>`
+ +(S.env?`<div class="recu" role="status"><strong>هكا غادي يوصل الطلب للواتساب ديال السناك:</strong><pre>${message()}</pre><p>هادا غير نموذج، حتى ميساج ما تصيفط. ملي يعطينا السناك الرقم ديالو، الزر غادي يخدم بصح.</p></div>`:'<button class="envoi" data-e="1">صيفط الطلب فالواتساب</button>')}
+let avant=null;function ouvrir(o){if(o){avant=document.activeElement;feuille()}$('feuille').classList.toggle('vis',o);$('voile').classList.toggle('vis',o);document.body.classList.toggle('fige',o);o?$('fermer').focus({preventScroll:true}):avant&&avant.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='voile')return ouvrir(false);if(!b)return;const d=b.dataset;
+ if(d.p)zid(d.p,b);else if(b.id==='ouvrir')ouvrir(true);else if(b.id==='fermer')ouvrir(false);
+ else if(d.q){S.p[d.q]+=+d.d;if(S.p[d.q]<=0)delete S.p[d.q];S.env=false;barre();nbre()?feuille():ouvrir(false)}
+ else if(d.m){S.m=d.m;feuille()}else if(d.e){S.env=true;feuille();$('feuille').scrollTo({top:9999,behavior:CALME?'auto':'smooth'})}});
+addEventListener('keydown',e=>{if(e.key==='Escape')ouvrir(false)});
+
+/* ---------- ouverture : la tour s'allume, on s'approche, le couteau passe, le doner est derriere */
+const film=$('film'),jouer=()=>film.play().catch(()=>0);
+new IntersectionObserver(e=>e[0].isIntersecting?jouer():film.pause()).observe($('une'));
+(async()=>{const T=$('tour'),X=$('texte');let vu=0;try{vu=sessionStorage.getItem('istanbul')}catch{}
+ if(CALME||vu||scrollY>50||location.hash){T.remove();return}
+ const[c1,c2,c3]=T.querySelectorAll('.c'),nuit=T.querySelector('i'),mot=T.querySelector('b');X.style.visibility='hidden';mot.style.opacity=0;let fini=false;
+ const fin=()=>{if(fini)return;fini=true;X.style.visibility='';try{sessionStorage.setItem('istanbul','1')}catch{}
+  X.querySelectorAll('h1,p,a').forEach((e,i)=>e.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
+ T.onclick=()=>{T.remove();document.querySelectorAll('.bandes').forEach(e=>e.remove());fin()};
+ await Promise.race([Promise.all([document.fonts.load('900 90px Alexandria','إ'),...[...T.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))]),new Promise(r=>setTimeout(r,2500))]);if(fini)return;
+ const an=(e,k,o)=>e.animate(k,{fill:'both',...o}),doux='cubic-bezier(.2,.8,.2,1)';
+ an(nuit,[{opacity:1},{opacity:.55,offset:.35},{opacity:.72,offset:.45},{opacity:0}],{duration:900});
+ an(mot,[{transform:'translateY(85%)',opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:1000,delay:420,easing:doux});
+ const zoom=[c1,c2,c3].map((c,i)=>an(c,[{transform:'none'},{transform:i===1?'translateY(-11%) scale(1.03)':'scale(2.05)'}],{duration:1000,delay:1950,easing:'cubic-bezier(.6,0,.3,1)'}));
+ await zoom[0].finished.catch(()=>0);if(fini)return;
+ mot.style.opacity=1;[...zoom].forEach(a=>{a.commitStyles();a.cancel()});nuit.remove();
+ const U=$('une'),W=U.clientWidth,H=U.clientHeight,ang=Math.atan2(1.12,1),N=6,D=(W*Math.sin(ang)+H*Math.cos(ang))/2+4,L=W+H,B=document.createElement('div');B.className='bandes';B.style.cssText='position:absolute;inset:0;overflow:hidden';
+ for(let i=0;i<N;i++){const b=T.cloneNode(true);b.removeAttribute('id');b.style.clipPath=bande(W/2,H/2,ang,D-2*D*i/N+.6,D-2*D*(i+1)/N,L);b.style.zIndex=N-i;B.appendChild(b)}
+ U.appendChild(B);T.style.visibility='hidden';jouer();const d=[Math.cos(ang),Math.sin(ang)],n=[d[1],-d[0]];B.onclick=()=>{B.remove();T.remove();fin()};
+ let der;[...B.children].forEach((b,i)=>{const o=D-2*D*(i+1)/N,cx=W/2+n[0]*o,cy=H/2+n[1]*o,t=i*170,l=H*.62;lame(B,cx-d[0]*l,cy-d[1]*l,cx+d[0]*l,cy+d[1]*l,t,330);
+  der=b.animate([{transform:'none'},{transform:`translate(${n[0]*18+d[0]*14}px,${n[1]*18+d[1]*14}px)`,offset:.2,easing:'cubic-bezier(.55,0,.85,.5)'},{transform:`translate(${W*.18}px,${H*1.25}px) rotate(${i%2?9:14}deg)`}],{duration:950,delay:t+170,fill:'both'})});
+ setTimeout(fin,1050);der.onfinish=()=>{B.remove();T.remove();fin()}})();
+</script>
+</body>
+</html>
