@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="photos/tour.webp"><link rel="preload" as="image" href="photos/tour-devant.webp">
 <style>
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
 /* le ciel d'Istanbul la nuit, la lumiere de la tour, l'acier du couteau. Tout est coupe dans le meme sens que la lame de la video. */
 :root{--nuit:#03151B;--mer:#0A2C36;--ligne:#17414C;--or:#F9B934;--ivoire:#F6F0E4;--brume:#9DBBC0;--acier:linear-gradient(180deg,#5d6c70,#eef4f5 38%,#a9b8bb 62%,#465458);
  --doux:cubic-bezier(.2,.8,.2,1);--ressort:cubic-bezier(.2,1.5,.35,1)}
@@ -47,19 +47,26 @@ img,video{display:block}
 
 /* la broche : les rubriques sont enfilees dessus */
 nav{position:sticky;top:0;z-index:20;background:var(--nuit)}
-.broche{display:flex;gap:20px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;position:relative}
+nav{display:flex;align-items:center}
+.langue{flex:none;width:58px;height:46px;border-radius:12px;border:2px solid var(--ivoire);color:var(--ivoire);font-weight:800;font-size:17px;line-height:1}
+nav .langue{margin-inline:10px 12px;background:var(--nuit);position:relative;box-shadow:0 0 12px 12px var(--nuit)}
+.langue[lang=ar]{font-size:15px}
+.une>.langue{position:absolute;top:14px;inset-inline-end:16px;background:#03151Bb3}
+.broche{flex:1;min-width:0;display:flex;gap:20px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;position:relative}
 .broche::-webkit-scrollbar{display:none}
-.tige{position:absolute;top:50%;right:0;height:6px;margin-top:-3px;background:var(--acier);border-radius:3px;pointer-events:none}
+.tige{position:absolute;top:50%;inset-inline-start:0;height:6px;margin-top:-3px;background:var(--acier);border-radius:3px;pointer-events:none}
 .broche a{position:relative;flex:none;height:46px;display:flex;align-items:center;padding:0 17px;border-radius:12px;background:var(--mer);color:var(--ivoire);text-decoration:none;font-weight:700;font-size:16px;transition:background .25s,color .25s}
 .broche a.on{background:var(--or);color:var(--nuit)}
 
 /* rubriques */
 section{padding:34px 16px 22px}
-.titre{position:relative;font-weight:900;font-size:min(17.5vw,82px);line-height:1.25;white-space:nowrap}
+.titre{position:relative;font-weight:900;font-size:min(17.5vw,82px);line-height:1.25;white-space:pre}
+[dir=ltr] .titre{line-height:1.12;letter-spacing:-.03em}[dir=ltr] .mot{margin-top:10px}
 .titre span{display:block}
-.titre .b{position:absolute;inset:0}.titre.long{font-size:min(12.7vw,60px)}
-.titre .a{clip-path:polygon(-5% -20%,105% -20%,105% 78%,-5% 34%)}
-.titre .b{clip-path:polygon(-5% 34%,105% 78%,105% 130%,-5% 130%);transform:translate(-9px,3px)}
+.titre .b{position:absolute;inset:0}
+.titre{--g:34%;--d:78%;--x:-9px}[dir=ltr] .titre{--g:52%;--d:70%;--x:-6px}[dir=ltr] .titre.deux{--g:72%;--d:84%}
+.titre .a{clip-path:polygon(-5% -20%,105% -20%,105% var(--d),-5% var(--g))}
+.titre .b{clip-path:polygon(-5% var(--g),105% var(--d),105% 130%,-5% 130%);transform:translate(var(--x),3px)}
 .titre.avant .b{visibility:hidden}.titre.avant .a{clip-path:none}
 .mot{color:var(--brume);font-size:17px;margin:2px 0 16px}
 .plats{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px}
@@ -72,7 +79,7 @@ section{padding:34px 16px 22px}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo>img{clip-path:polygon(0 0,100% 0,100% 100%,var(--cx) 100%,0 var(--cy))}
 .entier .photo>img{clip-path:none}
-.prix{position:absolute;left:3px;bottom:0;color:var(--or);font-weight:900;font-size:46px;line-height:.8;letter-spacing:-.04em;display:flex;flex-direction:column;align-items:flex-end}
+.prix{position:absolute;left:3px;bottom:0;color:var(--or);font-weight:900;font-size:46px;line-height:.8;letter-spacing:-.04em;display:flex;direction:ltr;flex-direction:column;align-items:flex-start}
 .prix small{font-weight:700;font-size:14px;line-height:1;letter-spacing:0;color:var(--ivoire);margin-top:8px}
 .g .prix{font-size:84px;left:16px}.g .prix small{font-size:18px;margin-top:12px}
 .l .prix{font-size:66px}.l .prix small{font-size:16px;margin-top:10px}
@@ -110,8 +117,8 @@ h3{font-weight:800;font-size:17.5px;line-height:1.35;text-wrap:balance}
 .feuille h2{font-weight:900;font-size:30px;line-height:1.3;display:flex;justify-content:space-between;align-items:center}
 .fermer{width:44px;height:44px;border-radius:10px;background:var(--nuit);font-size:22px;font-weight:700}
 .li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ligne)}
-.li b{flex:1;font-weight:700;font-size:16px;line-height:1.35}.li>.n{min-width:44px;text-align:left;font-weight:800;color:var(--or);font-size:18px}
-.q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border-radius:10px;background:var(--nuit);font-size:22px;font-weight:700;line-height:1}.q span{min-width:24px;text-align:center;font-weight:800}
+.li b{flex:1;font-weight:700;font-size:16px;line-height:1.35}.li>.n{min-width:44px;text-align:end;font-weight:800;color:var(--or);font-size:18px}
+.q{display:flex;align-items:center;gap:4px}[dir=ltr] .q{flex-direction:row-reverse}.q button{width:44px;height:44px;border-radius:10px;background:var(--nuit);font-size:22px;font-weight:700;line-height:1}.q span{min-width:24px;text-align:center;font-weight:800}
 .modes{display:flex;gap:8px;margin:18px 0}.modes button{flex:1;height:48px;border-radius:10px;background:var(--nuit);font-weight:700}.modes [aria-pressed=true]{background:var(--or);color:var(--nuit)}
 .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px}.tot .n{font-weight:900;font-size:40px;color:var(--or);line-height:1.2}.tot small{font-size:16px}
 .envoi{width:100%;height:58px;margin-top:12px;border-radius:14px;background:var(--or);color:var(--nuit);font-weight:900;font-size:19px}
@@ -124,29 +131,38 @@ h3{font-weight:800;font-size:17.5px;line-height:1.35;text-wrap:balance}
 </head>
 <body>
 <div class="app" id="app">
-<p class="essai">نموذج تجريبي، الأثمنة للتأكيد</p>
+<p class="essai" data-ar="نموذج تجريبي، الأثمنة للتأكيد" data-fr="Exemple, prix à confirmer"></p>
 <header class="une" id="une">
  <img class="affiche" src="photos/donir.webp" alt="">
  <video id="film" muted loop playsinline preload="auto" poster="photos/donir.webp" aria-hidden="true"><source src="photos/donir.mp4" type="video/mp4"></video>
  <div class="ombre"></div>
- <div class="texte" id="texte"><h1><small>سناك</small>إسطنبول</h1><p>دونر، شاورما، تاكوس وطباسل من المطبخ التركي.</p><a class="voir" href="#donir">شوف المنيو</a></div>
- <div class="tour" id="tour" aria-hidden="true"><div class="c"><img src="photos/tour.webp" alt=""></div><div class="c"><b>إسطنبول</b></div><div class="c"><img src="photos/tour-devant.webp" alt=""></div><i></i></div>
+ <div class="texte" id="texte"><h1 data-fit><small data-ar="سناك" data-fr="Snack"></small><span data-ar="إسطنبول" data-fr="Istanbul"></span></h1><p data-ar="دونر، شاورما، تاكوس وطباسل من المطبخ التركي." data-fr="Doner, chawarma, tacos et plats de la cuisine turque."></p><a class="voir" href="#donir" data-ar="شوف المنيو" data-fr="Voir le menu"></a></div>
+ <button class="langue"></button>
+ <div class="tour" id="tour" aria-hidden="true"><div class="c"><img src="photos/tour.webp" alt=""></div><div class="c"><b data-fit data-ar="إسطنبول" data-fr="Istanbul"></b></div><div class="c"><img src="photos/tour-devant.webp" alt=""></div><i></i></div>
 </header>
-<nav aria-label="الأقسام"><div class="broche" id="broche"></div></nav>
+<nav><div class="broche" id="broche"></div><button class="langue"></button></nav>
 <main id="menu"></main>
-<footer class="fin" id="fin"><img src="photos/ville.webp" alt="إسطنبول بالليل" loading="lazy"><div><b>إسطنبول</b><p>العنوان، الواتساب والساعات ديال السناك غادي يتزادو هنا.</p><small>نموذج وجدو <span dir="ltr">NewGen</span>. التصاور للتوضيح، والأثمنة للتأكيد.</small></div></footer>
+<footer class="fin" id="fin"><img src="photos/ville.webp" alt="Istanbul, la nuit" loading="lazy"><div><b data-fit data-ar="إسطنبول" data-fr="Istanbul"></b><p data-ar="العنوان، الواتساب والساعات ديال السناك غادي يتزادو هنا." data-fr="L'adresse, le WhatsApp et les horaires du snack seront ajoutés ici."></p><small data-ar="نموذج وجدو NewGen. التصاور للتوضيح، والأثمنة للتأكيد." data-fr="Exemple préparé par NewGen. Photos d'illustration, prix à confirmer."></small></div></footer>
 </div>
-<div class="barre" id="barre"><button id="ouvrir"><span class="nb n" id="nb">0</span>الطلب ديالي<span class="s"><span class="n" id="som">0</span> درهم</span></button></div>
+<div class="barre" id="barre"><button id="ouvrir"><span class="nb n" id="nb">0</span><span data-ar="الطلب ديالي" data-fr="Ma commande"></span><span class="s"><span class="n" id="som">0</span> <span data-ar="درهم" data-fr="DH"></span></span></button></div>
 <div class="voile" id="voile"></div>
-<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="ft"><h2><span id="ft">الطلب ديالك</span><button class="fermer" id="fermer" aria-label="سد">✕</button></h2><div id="corps"></div></div>
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="ft"><h2><span id="ft" data-ar="الطلب ديالك" data-fr="Votre commande"></span><button class="fermer" id="fermer" data-lar="سد" data-lfr="Fermer">✕</button></h2><div id="corps"></div></div>
 
-<script src="carte.js"></script>
+<script src="carte.js?v=2"></script>
 <script>
-const $=i=>document.getElementById(i),CALME=matchMedia('(prefers-reduced-motion: reduce)').matches,P={};
-CARTE.forEach(c=>c.plats.forEach(p=>P[p[0]]={img:`photos/${p[0]}.webp`,nom:p[1],prix:p[3]}));
-$('broche').innerHTML='<span class="tige" id="tige"></span>'+CARTE.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.nom}</a>`).join('');
-$('menu').innerHTML=CARTE.map(c=>`<section id="${c.id}"><h2 class="titre${c.nom.length>9?' long':''}${CALME?'':' avant'}"><span class="a">${c.nom}</span><span class="b" aria-hidden="true">${c.nom}</span></h2><p class="mot">${c.mot}</p><div class="plats">${c.plats.map(([k,n,d,px,t])=>
- `<article class="plat ${t}${CALME?'':' entier'}"><div class="photo"><span class="prix"><span class="n">${px}</span><small>درهم</small></span><img src="photos/${k}.webp" alt="${n}" loading="lazy" decoding="async"></div><div class="bas"><div><h3>${n}</h3><p>${d}</p></div><button class="zid" data-p="${k}" aria-label="زيد ${n}">زيد</button></div></article>`).join('')}</div></section>`).join('');
+const $=i=>document.getElementById(i),CALME=matchMedia('(prefers-reduced-motion: reduce)').matches,P={},Q=new URLSearchParams(location.search);
+let L=Q.get('l')==='fr'?'fr':'ar';try{if(!Q.get('l')&&localStorage.getItem('istanbul-l')==='fr')L='fr'}catch{}
+const T=(ar,fr)=>L==='fr'?fr:ar,d2=(ar,fr)=>`data-ar="${ar}" data-fr="${fr}"`;
+CARTE.forEach(c=>c.plats.forEach(p=>P[p[0]]={img:`photos/${p[0]}.webp`,ar:p[1],fr:p[5],prix:p[3]}));
+$('broche').innerHTML='<span class="tige" id="tige"></span>'+CARTE.map(c=>`<a href="#${c.id}" data-c="${c.id}" ${d2(c.nom,c.fr.replace('\n',' '))}></a>`).join('');
+$('menu').innerHTML=CARTE.map(c=>`<section id="${c.id}"><h2 class="titre${c.fr.includes('\n')?' deux':''}${CALME?'':' avant'}" data-fit><span class="a" ${d2(c.nom,c.fr)}></span><span class="b" aria-hidden="true" ${d2(c.nom,c.fr)}></span></h2><p class="mot" ${d2(c.mot,c.motfr)}></p><div class="plats">${c.plats.map(([k,n,d,px,t,nf,df])=>
+ `<article class="plat ${t}${CALME?'':' entier'}"><div class="photo"><span class="prix"><span class="n">${px}</span><small ${d2('درهم','DH')}></small></span><img src="photos/${k}.webp" alt="${n}, ${nf}" loading="lazy" decoding="async"></div><div class="bas"><div><h3 ${d2(n,nf)}></h3><p ${d2(d,df)}></p></div><button class="zid" data-p="${k}"></button></div></article>`).join('')}</div></section>`).join('');
+/* textes dans la langue choisie ; les grands mots gardent la largeur de l'ecran */
+function ajuster(){document.querySelectorAll('[data-fit]').forEach(e=>{e.style.fontSize='';const t=e.matches('h1')?e.querySelector('span'):e.querySelector('.a')||e,s=document.createElement('span'),max=e.clientWidth*(e.closest('.tour')?.94:1);s.style.cssText='position:absolute;visibility:hidden;clip-path:none;white-space:pre;width:max-content';s.textContent=t.textContent;e.appendChild(s);const l=s.offsetWidth;s.remove();if(l>max)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*max/l+'px'})}
+function textes(){const h=document.documentElement;h.lang=L;h.dir=T('rtl','ltr');document.title=T('سناك إسطنبول، المنيو (نموذج)','Snack Istanbul, le menu (exemple)');
+ document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[L]);document.querySelectorAll('[data-lar]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.lar,e.dataset.lfr)));
+ document.querySelectorAll('.langue').forEach(b=>{b.textContent=T('FR','عربي');b.lang=T('fr','ar');b.setAttribute('aria-label',T('Passer en français','رجع للعربية'))});ajuster()}
+textes();document.fonts.ready.then(ajuster);addEventListener('resize',ajuster);
 const tige=()=>{const b=$('broche');$('tige').style.width='0';$('tige').style.width=b.scrollWidth+'px'};tige();document.fonts.ready.then(tige);addEventListener('resize',tige);
 
 /* ---------- la lame : une bande d'image, parallele au couteau */
@@ -163,7 +179,7 @@ function couper(plat){const ph=plat.querySelector('.photo'),im=ph.querySelector(
   c.animate([{transform:'none',opacity:1},{transform:`translate(${-10-W*.03}px,${8+H*.03}px) rotate(-3deg)`,opacity:1,offset:.22,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${-34-i*8}px,${H*.55}px) rotate(${-26+i*9}deg)`,opacity:0}],{duration:760,delay:d+110,fill:'both'}).onfinish=()=>c.remove()});
  plat.querySelector('.prix').animate([{transform:'translateY(14px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:480,delay:430,easing:'cubic-bezier(.2,1.5,.35,1)',fill:'backwards'})}
 if(!CALME){const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const im=e.target.querySelector('.photo>img');(im.complete?Promise.resolve():im.decode()).catch(()=>0).then(()=>couper(e.target))}),{rootMargin:'0px 0px -30% 0px'});document.querySelectorAll('.plat').forEach(p=>o.observe(p));
- const t=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;t.unobserve(e.target);const h=e.target,b=h.querySelector('.b'),H=h.offsetHeight,W=h.offsetWidth;h.classList.remove('avant');lame(h,0,H*.34,W,H*.78,0,420);b.animate([{transform:'none'},{transform:'translate(-9px,3px)'}],{duration:480,delay:170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}),{rootMargin:'0px 0px -22% 0px'});document.querySelectorAll('.titre').forEach(x=>t.observe(x))}
+ const t=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;t.unobserve(e.target);const h=e.target,b=h.querySelector('.b'),H=h.offsetHeight,W=h.offsetWidth;h.classList.remove('avant');lame(h,0,H*.34,W,H*.78,0,420);b.animate([{transform:'none'},{transform:getComputedStyle(b).transform}],{duration:480,delay:170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}),{rootMargin:'0px 0px -22% 0px'});document.querySelectorAll('.titre').forEach(x=>t.observe(x))}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('fin').classList.add('allume');o.disconnect()}},{threshold:.35}).observe($('fin'));
 
 /* ---------- broche : rubrique en cours */
@@ -172,21 +188,24 @@ function actif(){let id=secs[0].id;for(const s of secs)if(s.getBoundingClientRec
 let att=false;addEventListener('scroll',()=>{if(att)return;att=true;requestAnimationFrame(()=>{actif();att=false})},{passive:true});actif();
 
 /* ---------- commande (demonstration : rien ne part) */
-const S={p:{},m:'فالمحل',env:false},nbre=()=>Object.values(S.p).reduce((a,b)=>a+b,0),somme=()=>Object.entries(S.p).reduce((s,[k,n])=>s+P[k].prix*n,0);
-function barre(){const n=nbre();$('barre').classList.toggle('vis',n>0);$('nb').textContent=n;$('som').textContent=somme();document.querySelectorAll('.zid').forEach(b=>{const q=S.p[b.dataset.p];b.classList.toggle('pris',!!q);b.innerHTML=q?`زيد <span class="n">${q}</span>`:'زيد'})}
+const M=[['فالمحل','Sur place'],['نديه معايا','À emporter'],['توصيل','Livraison']],S={p:{},m:0,env:false},nbre=()=>Object.values(S.p).reduce((a,b)=>a+b,0),somme=()=>Object.entries(S.p).reduce((s,[k,n])=>s+P[k].prix*n,0);
+function barre(){const n=nbre();$('barre').classList.toggle('vis',n>0);$('nb').textContent=n;$('som').textContent=somme();document.querySelectorAll('.zid').forEach(b=>{const q=S.p[b.dataset.p];b.classList.toggle('pris',!!q);b.innerHTML=T('زيد','Ajouter')+(q?` <span class="n">${q}</span>`:'');b.setAttribute('aria-label',T('زيد '+P[b.dataset.p].ar,'Ajouter '+P[b.dataset.p].fr))})}barre();
 function zid(k,b){S.p[k]=(S.p[k]||0)+1;S.env=false;barre();if(CALME||!b)return;
  const r=b.closest('.plat').querySelector('.photo').getBoundingClientRect(),x=r.left+r.width/2-43,y=Math.max(80,r.top+r.height*.45),e=document.createElement('span');e.className='copeau';e.style.cssText=`left:${x}px;top:${y}px;background-image:url(${P[k].img})`;document.body.appendChild(e);
- const n=$('nb').getBoundingClientRect(),dx=innerWidth/2+Math.min(456,innerWidth-24)/2-34-43-x,dy=innerHeight-42-43-y;
+ const n=$('nb').getBoundingClientRect(),dx=n.left+n.width/2-43-x,dy=innerHeight-42-43-y;
  e.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.25) rotate(-8deg)',opacity:1,offset:.22},{transform:`translate(${dx*.7}px,${dy*.45}px) rotate(80deg) scale(1)`,opacity:1,offset:.62},{transform:`translate(${dx}px,${dy}px) rotate(170deg) scale(.4)`,opacity:.6}],{duration:720,easing:'cubic-bezier(.4,0,.4,1)'}).onfinish=()=>{e.remove();$('nb').animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:260})}}
-const message=()=>`طلب جديد (${S.m})\n`+Object.entries(S.p).map(([k,n])=>`${n} × ${P[k].nom} : ${P[k].prix*n} درهم`).join('\n')+`\nالمجموع : ${somme()} درهم`;
-function feuille(){$('corps').innerHTML=Object.entries(S.p).map(([k,n])=>`<div class="li"><b>${P[k].nom}</b><span class="q"><button data-q="${k}" data-d="1" aria-label="زيد">+</button><span class="n">${n}</span><button data-q="${k}" data-d="-1" aria-label="نقص">−</button></span><span class="n">${P[k].prix*n}</span></div>`).join('')
- +`<div class="modes">${['فالمحل','نديه معايا','توصيل'].map(m=>`<button data-m="${m}" aria-pressed="${S.m===m}">${m}</button>`).join('')}</div><div class="tot"><span>المجموع</span><span><span class="n">${somme()}</span> <small>درهم</small></span></div>`
- +(S.env?`<div class="recu" role="status"><strong>هكا غادي يوصل الطلب للواتساب ديال السناك:</strong><pre>${message()}</pre><p>هادا غير نموذج، حتى ميساج ما تصيفط. ملي يعطينا السناك الرقم ديالو، الزر غادي يخدم بصح.</p></div>`:'<button class="envoi" data-e="1">صيفط الطلب فالواتساب</button>')}
+const message=()=>T('طلب جديد','Nouvelle commande')+` (${M[S.m][+(L==='fr')]})\n`+Object.entries(S.p).map(([k,n])=>`${n} × ${P[k][L]} : ${P[k].prix*n} ${T('درهم','DH')}`).join('\n')+`\n${T('المجموع','Total')} : ${somme()} ${T('درهم','DH')}`;
+function feuille(){$('corps').innerHTML=Object.entries(S.p).map(([k,n])=>`<div class="li"><b>${P[k][L]}</b><span class="q"><button data-q="${k}" data-d="1" aria-label="${T('زيد','Ajouter')}">+</button><span class="n">${n}</span><button data-q="${k}" data-d="-1" aria-label="${T('نقص','Retirer')}">−</button></span><span class="n">${P[k].prix*n}</span></div>`).join('')
+ +`<div class="modes">${M.map((m,i)=>`<button data-m="${i}" aria-pressed="${S.m===i}">${m[+(L==='fr')]}</button>`).join('')}</div><div class="tot"><span>${T('المجموع','Total')}</span><span><span class="n">${somme()}</span> <small>${T('درهم','DH')}</small></span></div>`
+ +(S.env?`<div class="recu" role="status"><strong>${T('هكا غادي يوصل الطلب للواتساب ديال السناك:','Le snack recevra la commande comme ceci sur WhatsApp :')}</strong><pre>${message()}</pre><p>${T('هادا غير نموذج، حتى ميساج ما تصيفط. ملي يعطينا السناك الرقم ديالو، الزر غادي يخدم بصح.','Ceci est un exemple, aucun message n\'est parti. Le bouton marchera avec le vrai numéro du snack.')}</p></div>`:`<button class="envoi" data-e="1">${T('صيفط الطلب فالواتساب','Commander sur WhatsApp')}</button>`)}
+/* changer de langue sans perdre sa place */
+function changer(b){const y=110,rep=[...document.querySelectorAll('.plat,.titre')].find(e=>e.getBoundingClientRect().bottom>y),t0=rep.getBoundingClientRect().top;L=T('fr','ar');try{localStorage.setItem('istanbul-l',L)}catch{}textes();barre();tige();ici='';actif();
+ if(scrollY>innerHeight*.6)scrollBy({top:rep.getBoundingClientRect().top-t0,behavior:'instant'});if(!CALME)document.querySelectorAll('.titre,h1 span,.mot,h3,.bas p,.broche a').forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.animate([{transform:`translateX(${T(18,-18)}px)`,opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})})}
 let avant=null;function ouvrir(o){if(o){avant=document.activeElement;feuille()}$('feuille').classList.toggle('vis',o);$('voile').classList.toggle('vis',o);document.body.classList.toggle('fige',o);o?$('fermer').focus({preventScroll:true}):avant&&avant.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='voile')return ouvrir(false);if(!b)return;const d=b.dataset;
- if(d.p)zid(d.p,b);else if(b.id==='ouvrir')ouvrir(true);else if(b.id==='fermer')ouvrir(false);
+ if(b.classList.contains('langue'))changer(b);else if(d.p)zid(d.p,b);else if(b.id==='ouvrir')ouvrir(true);else if(b.id==='fermer')ouvrir(false);
  else if(d.q){S.p[d.q]+=+d.d;if(S.p[d.q]<=0)delete S.p[d.q];S.env=false;barre();nbre()?feuille():ouvrir(false)}
- else if(d.m){S.m=d.m;feuille()}else if(d.e){S.env=true;feuille();$('feuille').scrollTo({top:9999,behavior:CALME?'auto':'smooth'})}});
+ else if(d.m){S.m=+d.m;feuille()}else if(d.e){S.env=true;feuille();$('feuille').scrollTo({top:9999,behavior:CALME?'auto':'smooth'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape')ouvrir(false)});
 
 /* ---------- ouverture : la tour s'allume, on s'approche, le couteau passe, le doner est derriere */
