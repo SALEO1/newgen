@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#9FC3CC">
+<title>Wadih Optique (exemple de site)</title>
+<meta name="description" content="Exemple de site pour un opticien. Enseigne fictive, prix à confirmer.">
+<link rel="preload" as="image" href="photos/rue-flou.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="photos/rue-large-flou.webp" media="(min-width:900px)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/atkinson.woff2" crossorigin>
+<script>document.documentElement.classList.toggle('flou',!matchMedia('(prefers-reduced-motion:reduce)').matches)</script>
+<style>
+/* Les deux polices ont ete dessinees pour etre lues facilement : Atkinson Hyperlegible (Braille Institute) et Readex Pro (lecture de l'arabe). */
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Readex;src:url(fonts/readex.woff2) format('woff2');font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+FE70-FEFC}
+/* chiffres sans zero barre : les prix se lisent mieux */
+@font-face{font-family:Chiffres;src:url(fonts/chiffres-330.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:Chiffres;src:url(fonts/chiffres-520.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:Chiffres;src:url(fonts/chiffres-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+30-39}
+/* Couleurs prises dans la photo de Casablanca : le ciel du soir, les vitres du tram, sa carrosserie. */
+:root{--py:25%;--table:#E4EDEE;--encre:#0E2529;--vitre:#143F47;--ciel:#C4D0D5;--tram:#B23A1B;--marge:20px;--h:100vh}
+@supports (height:100svh){:root{--h:100svh}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--table);color:var(--encre);font:400 17px/1.5 Chiffres,Atkinson,Readex,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html[lang=ar]{line-height:1.7}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+html[lang=ar] :is(h1,h2){letter-spacing:0;line-height:1.25}
+h2{font-size:clamp(38px,10.4vw,44px)}
+button,a{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--tram);outline-offset:3px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:10px;background:var(--encre);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+.bouton.clair{background:#fff;color:var(--encre)}
+.avis{margin-top:12px;font-size:16px;line-height:1.45}
+.avis:empty{display:none}
+
+/* ACCUEIL : la page est floue, on met les lunettes, tout devient net (dessine dans le canvas #oeil) */
+.accueil{position:relative;display:flex;flex-direction:column;min-height:max(560px,calc(var(--h) - 64px));padding:0 var(--marge) 20px;overflow:hidden}
+.accueil .photo{position:absolute;inset:0;z-index:-1;background:#9FC3CC url(photos/rue-flou.webp) 50% var(--py)/cover}
+.accueil .photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% var(--py)}
+.tete{display:flex;align-items:flex-start;padding-top:12px;justify-content:space-between;min-height:60px;margin-top:env(safe-area-inset-top)}
+.marque{display:block;font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.3}
+.ex{display:block;font-size:15px;font-weight:600;line-height:1.35}
+html[lang=ar] .marque{letter-spacing:0}
+.langue{min-height:44px;margin-top:-8px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+h1{font-size:clamp(58px,18.4vw,84px);margin-top:10px}
+html[lang=ar] h1{font-size:clamp(44px,14vw,66px)}
+.sous{font-size:18px;line-height:1.4;font-weight:600;margin-top:12px;max-width:19em}
+.actions{display:flex;gap:10px;margin-top:auto}
+.actions .bouton{flex:1 1 auto;padding:0 8px;white-space:nowrap}
+#oeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .16s}
+.flou #oeil{opacity:1;transition:none}
+.flou .accueil :is([data-oeil],.photo img){visibility:hidden}
+.flou.retirees #lunettes{visibility:visible;position:relative;z-index:2}
+
+/* LES MONTURES : posees sur la page comme sur une table, avec leur ombre vraie */
+.montures{padding:64px 0 24px}
+.montures .haut{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--marge)}
+#compte{white-space:nowrap}
+.filtres{position:sticky;top:0;z-index:3;display:flex;gap:8px;padding:8px var(--marge);margin-top:12px;background:var(--table)}
+.filtres div{display:flex;flex:2 1 auto;padding:4px;border-radius:13px;background:#fff}
+.filtres div+div{flex-grow:3}
+.filtres button{flex:1 1 auto;min-height:44px;padding:0 6px;border-radius:9px;font-size:16px;font-weight:600}
+.filtres [aria-pressed=true]{background:var(--encre);color:#fff}
+.liste{list-style:none;padding:0 var(--marge);display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.liste li:nth-child(3n+1),.liste li:nth-child(3n+2):last-child{grid-column:span 2}
+.liste button{display:block;width:100%;text-align:start}
+.liste img{display:block;width:100%;height:auto;aspect-ratio:25/14;mix-blend-mode:multiply}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;line-height:1.25}
+.ligne b{font-size:18px;font-weight:700}
+.ligne .prix{font-weight:600;white-space:nowrap}
+.liste li:nth-child(3n+1) b,.liste li:nth-child(3n+2):last-child b{font-size:28px;letter-spacing:-.025em}
+html[lang=ar] .liste li b{letter-spacing:0}
+.liste small{display:none;font-size:16px}
+.liste li:not(:nth-child(3n+1)):not(:nth-child(3n+2):last-child) .ligne{flex-direction:column;align-items:flex-start;gap:0}
+.liste li:nth-child(3n+1) small,.liste li:nth-child(3n+2):last-child small{display:block}
+
+/* LA FICHE : elle s'ouvre par les deux verres de la monture choisie */
+dialog{border:0;padding:0;margin:0;color:inherit;background:var(--table);width:100vw;height:var(--h);max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0E252966}
+.fermer{position:absolute;inset-block-start:calc(8px + env(safe-area-inset-top));inset-inline-end:12px;z-index:1;min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fiche{padding:48px var(--marge) 32px}
+.fiche img{display:block;width:calc(100% + 24px);margin:0 -12px;height:auto;aspect-ratio:25/14;mix-blend-mode:multiply}
+.fiche .ligne{margin-top:4px}
+.fiche h2{font-size:40px}
+.fiche .prix{font-size:24px;font-weight:700}
+.fiche .details{margin-top:8px}
+.choix{display:flex;gap:4px;margin-top:20px;padding:4px;border-radius:13px;background:#fff}
+.choix label{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border-radius:9px;font-weight:700;font-size:16px;text-align:center;line-height:1.15;cursor:pointer}
+.choix input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.choix label:has(:checked){background:var(--encre);color:#fff}
+.choix label:has(:focus-visible){outline:3px solid var(--tram);outline-offset:3px}
+.bulle{margin:16px 0;margin-inline-start:32px;padding:12px 16px;border-radius:16px;border-end-end-radius:4px;background:#fff;color:var(--encre)}
+.envoi{width:100%;gap:10px}
+.envoi svg{width:24px;height:24px;flex:none}
+
+/* LENTILLES : la main sort du bas de la section */
+.lentilles{position:relative;background:var(--ciel);margin-top:32px;padding-top:64px;overflow:hidden}
+.lentilles .texte{padding:0 var(--marge)}
+.lentilles p{margin-top:12px;max-width:24em}
+.lentilles .bouton{margin-top:20px}
+.lentilles img{display:block;width:100%;height:auto;margin-top:0}
+
+/* WHATSAPP */
+.ecrire{background:var(--vitre);color:#fff;padding:64px var(--marge) 48px}
+.ecrire .choix{background:#0E2529;margin-top:24px}
+.ecrire .choix label:has(:checked){background:#fff;color:var(--encre)}
+.ecrire :focus-visible,.ecrire .choix label:has(:focus-visible){outline-color:#fff}
+.quand{margin-top:20px}
+.jours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.jours.demi{grid-template-columns:1fr 1fr}
+.jours label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;border-radius:10px;background:#235661;line-height:1.2;cursor:pointer;font-weight:600}
+.jours.demi label{min-height:48px}
+.jours b{font-size:22px;font-weight:700}
+.jours input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.jours label:has(:checked){background:#fff;color:var(--encre)}
+.jours label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.aide{margin-top:20px}
+.ecrire .bulle{margin-top:20px}
+.ecrire .envoi{background:#fff;color:var(--encre)}
+
+/* LE MAGASIN */
+.magasin{padding-top:64px}
+.magasin>div{padding:0 var(--marge) 40px}
+.magasin>div:first-child{padding-bottom:0}
+.magasin h2+p{margin-top:12px;font-size:19px}
+.plan{display:block;width:100%;height:300px;object-fit:cover;object-position:42% 40%;margin:24px 0 0}
+.magasin table{width:100%;border-collapse:collapse;margin-top:8px}
+.magasin th,.magasin td{padding:7px 0;text-align:start;font-weight:400;vertical-align:top}
+.magasin td{text-align:end;white-space:nowrap}
+html[lang=ar] .magasin td{direction:ltr;text-align:left}
+.magasin .auj :is(th,td){font-weight:700}
+.magasin .actions{margin-top:24px}
+.magasin .plan+div{padding-top:32px}
+.magasin h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+html[lang=ar] h3{letter-spacing:0}
+footer{padding:32px var(--marge) calc(32px + env(safe-area-inset-bottom));background:var(--ciel);font-size:15px;line-height:1.55}
+footer p+p{margin-top:8px}
+footer p{max-width:44em}
+
+@media (max-height:700px) and (max-width:899px){:root{--py:0%}}
+@media (max-width:374px){:root{--marge:16px}.ecrire .choix label{font-size:15px}.actions .bouton{font-size:16px}}
+@media (min-width:600px){
+ :root{--marge:40px}
+ dialog{width:min(980px,92vw);height:fit-content;max-height:92vh;margin:auto;border-radius:18px}
+ .plan{height:420px}
+}
+@media (min-width:900px){
+ :root{--marge:max(56px,calc((100vw - 1240px)/2));--py:60%}
+ h2{font-size:60px}
+ .accueil{min-height:max(620px,var(--h));padding-bottom:48px}
+ .accueil .photo{inset-inline-start:48%;background-image:url(photos/rue-large-flou.webp);background-position:50% var(--py)}
+ .tete{min-height:84px;max-width:calc(48vw - var(--marge) - 32px)}
+ h1{font-size:min(7.4vw,112px);margin-top:auto}
+ .accueil h1,.accueil .sous{max-width:calc(48vw - var(--marge) - 24px)}
+ html[lang=ar] h1{font-size:min(6.2vw,92px)}
+ .sous{font-size:22px;margin-top:20px}
+ .actions .bouton{flex:none;padding:0 26px}
+ .accueil .actions{margin:32px 0 auto}
+ .montures{padding-top:96px}
+ .filtres{justify-content:flex-start;gap:32px;margin-top:20px}
+ .filtres div,.filtres div+div{flex:none}
+ .filtres button{padding:0 18px}
+ .liste{grid-template-columns:repeat(6,1fr);gap:56px 32px;margin-top:24px}
+ .liste li,.liste li:nth-child(3n+1),.liste li:nth-child(3n+2):last-child{grid-column:span 2}
+ .liste li:nth-child(5n+1),.liste li:nth-child(5n+2){grid-column:span 3}
+ .liste li b,.liste li:nth-child(3n+1) b{font-size:26px}
+ .liste small{display:block}
+ .liste li .ligne.ligne.ligne.ligne{flex-direction:row;align-items:baseline}
+ .liste button:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+ .fiche{display:grid;grid-template-columns:1.15fr 1fr;gap:0 40px;padding:56px 40px 40px;align-items:center}
+ .lentilles{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:96px;padding-top:0}
+ .lentilles .texte{padding-inline-end:24px}
+ .lentilles img{margin:0}
+ .ecrire{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;padding-block:96px;align-items:start}
+ .magasin{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;padding:96px var(--marge);gap:0 64px}
+ .magasin>div,.magasin .plan+div{padding:0}
+ .plan{grid-row:1/3;grid-column:2;height:100%;min-height:520px;margin:0;border-radius:18px}
+ .magasin .plan+div{padding-top:32px}
+ .magasin .actions .bouton{flex:none}
+}
+</style>
+</head>
+<body>
+<!-- logo WhatsApp officiel, le meme que dans le catalogue -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+<main>
+<section class="accueil" id="accueil">
+ <div class="photo"><picture><source media="(min-width:900px)" srcset="photos/rue-large.webp"><img id="scene" src="photos/rue.webp" alt="" data-a="scene" fetchpriority="high"></picture></div>
+ <div class="tete"><div><span class="marque" data-t="marque" data-oeil>Wadih Optique</span><span class="ex" data-t="ex" data-oeil>Exemple, prix à confirmer</span></div><button class="langue" data-t="autre" data-oeil lang="ar">العربية</button></div>
+ <h1 data-t="titre" data-oeil>Voilà, c’est net.</h1>
+ <p class="sous" data-t="sous" data-oeil>Lunettes de vue, solaires et lentilles, à Casablanca.</p>
+ <div class="actions"><a class="bouton" href="#montures" data-t="voir" data-oeil>Voir les montures</a><button class="bouton clair" id="lunettes" data-t="retirer" data-oeil>Retirer les lunettes</button></div>
+ <canvas id="oeil" aria-hidden="true"></canvas>
+</section>
+
+<section class="montures" id="montures">
+ <div class="haut"><h2 data-t="montures">Montures</h2><span id="compte" role="status"></span></div>
+ <div class="filtres" id="filtres"><div role="group" data-al="type"><button data-f="vue" aria-pressed="false" data-t="vue">Vue</button><button data-f="soleil" aria-pressed="false" data-t="soleil">Soleil</button></div><div role="group" data-al="qui"><button data-f="femme" aria-pressed="false" data-t="femme">Femme</button><button data-f="homme" aria-pressed="false" data-t="homme">Homme</button><button data-f="enfant" aria-pressed="false" data-t="enfant">Enfant</button></div></div>
+ <ul class="liste" id="liste"></ul>
+</section>
+
+<section class="lentilles">
+ <div class="texte"><h2 data-t="lentTitre">Plus de lentilles ?</h2><p data-t="lentTexte"></p><a class="bouton" href="#ecrire" id="versLentilles" data-t="lentBouton"></a></div>
+ <img src="photos/lentille.webp" width="1000" height="1298" loading="lazy" data-a="lentille" alt="">
+</section>
+
+<section class="ecrire" id="ecrire">
+ <div><h2 data-t="ecrire">Écrivez-nous</h2>
+  <div class="choix" role="radiogroup" data-al="sujet"><label><input type="radio" name="sujet" value="rdv" checked><span data-t="rdv"></span></label><label><input type="radio" name="sujet" value="ordo"><span data-t="ordo"></span></label><label><input type="radio" name="sujet" value="lent"><span data-t="lent"></span></label></div>
+  <div class="quand" id="quand"><div class="jours" id="jours" role="radiogroup" data-al="jour"></div><div class="jours demi" role="radiogroup" data-al="moment"><label><input type="radio" name="moment" value="matin" checked><span data-t="matin"></span></label><label><input type="radio" name="moment" value="aprem"><span data-t="aprem"></span></label></div></div>
+  <p class="aide" id="aide" hidden></p></div>
+ <div><p class="bulle" id="message" aria-live="polite"></p><button class="bouton envoi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-t="envoyer"></span></button><p class="avis" role="status"></p></div>
+</section>
+
+<section class="magasin">
+ <div><h2 data-t="magasin">Le magasin</h2><p data-t="adresse"></p></div>
+ <img class="plan" src="photos/plan.webp" width="1100" height="700" loading="lazy" data-a="plan" alt="">
+ <div><h3 data-t="horaires">Horaires</h3><table><tbody id="heures"></tbody></table><div class="actions"><button class="bouton" data-n="route" data-t="itineraire"></button><button class="bouton clair" data-n="tel" data-t="appeler"></button></div><p class="avis" id="avisMag" role="status"></p></div>
+</section>
+</main>
+<footer><p data-t="pied1"></p><p id="autrePied"></p></footer>
+
+<dialog id="fiche" aria-labelledby="fNom"><button class="fermer" data-t="fermer">Fermer</button>
+ <div class="fiche"><img id="fImg" alt="" width="1000" height="560"><div><div class="ligne"><h2 id="fNom"></h2><span class="prix" id="fPrix"></span></div><p class="details" id="fDet"></p>
+ <div class="choix" role="radiogroup" data-al="envie"><label><input type="radio" name="envie" value="essai" checked><span data-t="essayer"></span></label><label><input type="radio" name="envie" value="reserve"><span data-t="reserver"></span></label></div>
+ <p class="bulle" id="fMsg" aria-live="polite"></p><button class="bouton envoi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span data-t="envoyer"></span></button><p class="avis" role="status"></p></div></div>
+</dialog>
+
+<script>
+const T={
+fr:{marque:'Wadih Optique',autre:'العربية',titre:'Voilà, c’est net.',sous:'Lunettes de vue, solaires et lentilles, à Casablanca.',ex:'Exemple, prix à confirmer',voir:'Voir les montures',retirer:'Retirer les lunettes',mettre:'Mettre les lunettes',
+ montures:'Montures',vue:'Vue',soleil:'Soleil',femme:'Femme',homme:'Homme',enfant:'Enfant',type:'Vue ou soleil',qui:'Pour qui',compte:n=>n>1?n+' modèles':n+' modèle',
+ lentTitre:'Plus de lentilles ?',lentTexte:'Envoyez la photo de votre boîte. On vous répond si elles sont au magasin.',lentBouton:'Demander mes lentilles',
+ ecrire:'Écrivez-nous',sujet:'Sujet du message',rdv:'Rendez-vous',ordo:'Ordonnance',lent:'Lentilles',jour:'Jour',moment:'Moment',matin:'Matin',aprem:'Après-midi',envoyer:'Envoyer sur WhatsApp',
+ aideOrdo:'Prenez votre ordonnance en photo. Vous l’ajoutez dans WhatsApp, elle arrive seulement chez l’opticien.',aideLent:'Prenez en photo le côté de la boîte où sont écrits les chiffres. Vous l’ajoutez dans WhatsApp.',
+ mRdv:(j,m)=>`Bonjour, je voudrais passer au magasin ${j}, ${m==='matin'?'le matin':'l’après-midi'}. Est-ce possible ?`,mOrdo:'Bonjour, voici mon ordonnance en photo. Quels verres me conseillez-vous, et à quel prix ?',mLent:'Bonjour, voici la photo de ma boîte de lentilles. Les avez-vous au magasin ?',
+ magasin:'Le magasin',adresse:'12, rue de l’Exemple, Casablanca',horaires:'Horaires',itineraire:'Itinéraire',appeler:'Appeler',
+ h:[['Lundi au jeudi','9 h 30 à 13 h, 15 h à 20 h'],['Vendredi','9 h 30 à 12 h 30, 15 h à 20 h'],['Samedi','9 h 30 à 20 h'],['Dimanche','Fermé']],
+ fermer:'Fermer',essayer:'L’essayer',reserver:'La réserver',prix:p=>p+' DH',seule:'Prix de la monture seule, verres en plus.',avec:'Verres solaires compris.',
+ mEssai:m=>`Bonjour, je voudrais essayer la monture ${m.n[0]} (${m.f[0].toLowerCase()}, ${m.p} DH). Quand puis-je passer ?`,mReserve:m=>`Bonjour, pouvez-vous me garder la monture ${m.n[0]} (${m.p} DH) ? Je passe au magasin.`,
+ avis:'Ceci est un exemple, rien n’est envoyé. Sur votre site, WhatsApp s’ouvre avec ce message déjà écrit.',avisRoute:'Sur votre site, ce bouton ouvre Google Maps à votre adresse.',avisTel:'Sur votre site, ce bouton appelle votre magasin.',envie:'Votre demande',
+ pied1:'Exemple de site réalisé par NewGen. L’enseigne, les modèles, les prix, l’adresse et les horaires sont inventés et seront remplacés par les vôtres. Photos d’illustration : Pexels. Plan © contributeurs OpenStreetMap.',
+ a:{scene:'Le tram de Casablanca devant un immeuble à coupole, au soleil du soir',lentille:'Une lentille de contact au bout d’un doigt',plan:'Plan du centre de Casablanca, net autour de l’adresse d’exemple'}},
+ar:{marque:'بصريات واضح',autre:'Français',titre:'الآن كل شيء واضح.',sous:'نظارات طبية وشمسية وعدسات لاصقة في الدار البيضاء.',ex:'نموذج تجريبي، الأثمنة للتأكيد',voir:'عرض النظارات',retirer:'نزع النظارة',mettre:'وضع النظارة',
+ montures:'النظارات',vue:'طبية',soleil:'شمسية',femme:'نساء',homme:'رجال',enfant:'أطفال',type:'طبية أو شمسية',qui:'لمن',compte:n=>n===1?'نموذج واحد':n===2?'نموذجان':n<11?n+' نماذج':n+' نموذجا',
+ lentTitre:'هل انتهت عدساتكم؟',lentTexte:'أرسلوا صورة العلبة، ونجيبكم إن كانت العدسات متوفرة في المتجر.',lentBouton:'طلب العدسات',
+ ecrire:'راسلونا',sujet:'موضوع الرسالة',rdv:'موعد',ordo:'وصفة طبية',lent:'عدسات',jour:'اليوم',moment:'الفترة',matin:'صباحا',aprem:'بعد الظهر',envoyer:'إرسال عبر واتساب',
+ aideOrdo:'التقطوا صورة للوصفة وأضيفوها في واتساب. تصل إلى النظاراتي وحده.',aideLent:'التقطوا صورة لجانب العلبة الذي يحمل الأرقام، وأضيفوها في واتساب.',
+ mRdv:(j,m)=>`السلام عليكم، أود زيارة المتجر ${j} ${m==='matin'?'صباحا':'بعد الظهر'}. هل هذا ممكن؟`,mOrdo:'السلام عليكم، هذه صورة وصفتي الطبية. ما الزجاج الذي تنصحونني به، وكم ثمنه؟',mLent:'السلام عليكم، هذه صورة علبة عدساتي. هل هي متوفرة لديكم؟',
+ magasin:'المتجر',adresse:'12، زنقة النموذج، الدار البيضاء',horaires:'أوقات العمل',itineraire:'الطريق إلى المتجر',appeler:'اتصال',
+ h:[['الاثنين إلى الخميس','9:30–13:00، 15:00–20:00'],['الجمعة','9:30–12:30، 15:00–20:00'],['السبت','9:30–20:00'],['الأحد','مغلق']],
+ fermer:'إغلاق',essayer:'أريد تجربتها',reserver:'أريد حجزها',prix:p=>p+' درهم',seule:'ثمن الإطار وحده، دون الزجاج.',avec:'الثمن يشمل الزجاج الشمسي.',
+ mEssai:m=>`السلام عليكم، أود تجربة نظارة «${m.n[1]}» (${m.f[1]}، ${m.p} درهم). متى يمكنني المرور؟`,mReserve:m=>`السلام عليكم، هل يمكنكم حجز نظارة «${m.n[1]}» (${m.p} درهم)؟ سأمر على المتجر.`,
+ avis:'هذا نموذج، ولا يتم إرسال أي شيء. في موقعكم، يفتح واتساب والرسالة مكتوبة مسبقا.',avisRoute:'في موقعكم، يفتح هذا الزر خرائط جوجل على عنوانكم.',avisTel:'في موقعكم، يتصل هذا الزر بمتجركم.',envie:'طلبكم',
+ pied1:'نموذج تجريبي، الأثمنة للتأكيد. موقع من إنجاز NewGen. الاسم والنماذج والأثمنة والعنوان والأوقات غير حقيقية، وستعوض بمعلوماتكم. الصور للتوضيح من Pexels. الخريطة © المساهمون في OpenStreetMap.',
+ a:{scene:'ترام الدار البيضاء أمام عمارة ذات قبة في ضوء المساء',lentille:'عدسة لاصقة على طرف الإصبع',plan:'خريطة وسط الدار البيضاء، واضحة حول عنوان النموذج'}}};
+// n : nom, f : forme, d : matiere, p : prix d'exemple, t : vue ou soleil, q : pour qui, s : dessin du verre, v : centre des deux verres et rayon sur la photo (520 x 291)
+const M=[
+{i:'habous',n:['Habous','الأحباس'],f:['Ronde','مستديرة'],d:['acétate écaille','أسيتات بنقشة السلحفاة'],p:690,t:'vue',q:'femme homme',s:'rond',v:[165,85,331,88,58]},
+{i:'corniche',n:['Corniche','الكورنيش'],f:['Aviateur','أفياتور'],d:['métal gris, verres gris','معدن رمادي وزجاج رمادي'],p:590,t:'soleil',q:'homme',s:'goutte',v:[152,146,370,140,78]},
+{i:'gauthier',n:['Gauthier','غوتييه'],f:['Papillon','فراشة'],d:['métal doré','معدن ذهبي'],p:780,t:'vue',q:'femme',s:'carre',v:[160,80,360,82,74]},
+{i:'aindiab',n:['Aïn Diab','عين الذئاب'],f:['Rectangulaire','مستطيلة'],d:['acétate écaille, verres bruns','أسيتات بنقشة السلحفاة وزجاج بني'],p:540,t:'soleil',q:'homme',s:'rect',v:[285,184,435,139,66]},
+{i:'racine',n:['Racine','راسين'],f:['Carrée','مربعة'],d:['acétate rouge et bleu nuit','أسيتات أحمر وكحلي'],p:420,t:'vue',q:'enfant',s:'carre',v:[70,137,172,146,45]},
+{i:'merssultan',n:['Mers Sultan','مرس السلطان'],f:['Œil de chat','عين القطة'],d:['acétate noir, verres gris','أسيتات أسود وزجاج رمادي'],p:620,t:'soleil',q:'femme',s:'chat',v:[155,147,367,147,70]},
+{i:'maarif',n:['Maârif','المعاريف'],f:['Rectangulaire','مستطيلة'],d:['acétate noir','أسيتات أسود'],p:560,t:'vue',q:'homme',s:'rect',v:[83,130,225,198,55]},
+{i:'oasis',n:['Oasis','الواحة'],f:['Carrée','مربعة'],d:['branches en bambou, verres bleus','ذراعان من الخيزران وزجاج أزرق'],p:320,t:'soleil',q:'enfant',s:'carre',v:[87,100,232,168,60]},
+{i:'anfa',n:['Anfa','أنفا'],f:['Carrée','مربعة'],d:['métal bronze','معدن برونزي'],p:850,t:'vue',q:'homme',s:'carre',v:[155,146,360,143,72]},
+{i:'bouskoura',n:['Bouskoura','بوسكورة'],f:['Ronde','مستديرة'],d:['acétate écaille épais, verres ambre','أسيتات سميك بنقشة السلحفاة وزجاج عنبري'],p:650,t:'soleil',q:'femme homme',s:'rond',v:[142,142,327,154,60]},
+{i:'belvedere',n:['Belvédère','بلفيدير'],f:['Octogonale','ثمانية الأضلاع'],d:['métal cuivré, verres bleutés','معدن نحاسي وزجاج مائل إلى الزرقة'],p:480,t:'soleil',q:'femme',s:'octo',v:[158,143,390,141,72]},
+{i:'bourgogne',n:['Bourgogne','بوركون'],f:['Ronde','مستديرة'],d:['acétate prune, verres rosés','أسيتات برقوقي وزجاج وردي'],p:640,t:'soleil',q:'femme',s:'rond',v:[142,147,375,147,78]}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calme=matchMedia('(prefers-reduced-motion:reduce)').matches,html=document.documentElement;
+const U=new URLSearchParams(location.search);let L=U.get('l')==='ar'?'ar':'fr',ix=()=>L==='ar'?1:0,ouverte=null;
+
+/* ---- montures et filtres ---- */
+const liste=$('#liste'),lu=(U.get('f')||'').split('-'),F={t:['vue','soleil'].find(v=>lu.includes(v))||null,q:['femme','homme','enfant'].find(v=>lu.includes(v))||null};
+function adresse(){const p=[L==='ar'&&'l=ar',(F.t||F.q)&&'f='+[F.t,F.q].filter(Boolean).join('-')].filter(Boolean).join('&');try{history.replaceState(history.state,'',location.pathname+(p?'?'+p:''))}catch{}}
+M.forEach((m,k)=>{const li=document.createElement('li');li.innerHTML=`<button><img src="photos/${m.i}.webp" width="1000" height="560" ${k>1?'loading="lazy"':''} alt=""><span class="ligne"><b></b><span class="prix"></span></span><small></small></button>`;m.li=li;li.firstChild.onclick=()=>ouvre(m)});
+function range(doux){const r=M.filter(m=>(!F.t||m.t===F.t)&&(!F.q||m.q.includes(F.q)));liste.replaceChildren(...r.map(m=>m.li));$('#compte').textContent=T[L].compte(r.length);
+ $$('#filtres button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===F.t||b.dataset.f===F.q));
+ if(doux){const h=$('#montures').getBoundingClientRect().top;if(h<-40)scrollTo({top:scrollY+$('.haut').getBoundingClientRect().top-24,behavior:'instant'});
+  // la mise au point : les montures choisies arrivent floues puis deviennent nettes
+  if(!calme)r.map(m=>$('img',m.li)).filter(i=>i.getBoundingClientRect().top<innerHeight).slice(0,5).forEach(i=>i.animate([{filter:'blur(12px)'},{filter:'blur(0)'}],{duration:560,easing:'cubic-bezier(.3,0,.1,1)'}))}}
+$('#filtres').onclick=e=>{const f=e.target.dataset.f;if(!f)return;const k=f==='vue'||f==='soleil'?'t':'q';F[k]=F[k]===f?null:f;range(1);adresse()};
+
+/* ---- la fiche s'ouvre par les verres de la monture ---- */
+const D=$('#fiche'),forme={rond:()=>1,carre:a=>se(a,4,1.08,.92),rect:a=>se(a,4.5,1.2,.78),octo:a=>{const b=((a%(Math.PI/4))+Math.PI/4)%(Math.PI/4)-Math.PI/8;return .98/Math.cos(b)},goutte:a=>se(a,2.3,1.08,.96)*(1+.13*Math.max(0,Math.cos(a-1))**2),chat:a=>se(a,2.8,1.05,.8)*(1+.34*Math.max(0,Math.cos(a+.62))**4)};
+function se(a,n,x,y){return(Math.abs(Math.cos(a)/x)**n+Math.abs(Math.sin(a)/y)**n)**(-1/n)}
+function verres(s,x1,y1,x2,y2,r){const f=forme[s],p=[],N=40;for(const[x,y,g]of[[x1,y1,-1],[x2,y2,1]])for(let i=0;i<=N;i++){const a=g*i/N*2*Math.PI,q=r*f(a);p.push(`${(x+g*q*Math.cos(a)).toFixed(1)}px ${(y+q*Math.sin(a)).toFixed(1)}px`)}return`polygon(${p.join()})`}
+function trajet(m){const d=D.getBoundingClientRect(),b=$('img',m.li).getBoundingClientRect(),k=b.width/520,v=m.v,X=b.left-d.left,Y=b.top-d.top,R=Math.hypot(d.width,d.height)/2/Math.min(...Array.from({length:40},(_,i)=>forme[m.s](i/40*2*Math.PI)))*1.03;
+ return[verres(m.s,X+v[0]*k,Y+v[1]*k,X+v[2]*k,Y+v[3]*k,v[4]*k),verres(m.s,d.width/2,d.height/2,d.width/2,d.height/2,R)]}
+function remplis(){const m=ouverte;if(!m)return;const t=T[L],k=ix();$('#fNom').textContent=m.n[k];$('#fPrix').textContent=t.prix(m.p);$('#fDet').textContent=`${m.f[k]}${k?'، ':', '}${m.d[k]}. ${m.t==='vue'?t.seule:t.avec}`;$('#fImg').src=`photos/${m.i}.webp`;$('#fImg').alt=m.n[k];ecrisFiche()}
+function ecrisFiche(){$('#fMsg').textContent=(D.querySelector('[name=envie]:checked').value==='essai'?T[L].mEssai:T[L].mReserve)(ouverte);$('.avis',D).textContent=''}
+function ouvre(m){ouverte=m;D.querySelector('[value=essai]').checked=true;remplis();D.showModal();D.scrollTop=0;history.pushState({fiche:1},'');
+ if(!calme){const[a,b]=trajet(m);D.animate([{clipPath:a},{clipPath:b}],{duration:620,easing:'cubic-bezier(.55,0,.25,1)'})}}
+function ferme(){if(!D.open||D.dataset.part)return;const fin=()=>{D.close();delete D.dataset.part};if(calme||!ouverte)return fin();D.dataset.part=1;const[a,b]=trajet(ouverte);const n=D.animate([{clipPath:b},{clipPath:a}],{duration:340,easing:'cubic-bezier(.5,0,.4,1)',fill:'forwards'});n.onfinish=()=>{fin();n.cancel()}}
+addEventListener('popstate',ferme);const retour=()=>history.state&&history.state.fiche?history.back():ferme();
+$('.fermer').onclick=retour;D.addEventListener('cancel',e=>{e.preventDefault();retour()});D.addEventListener('click',e=>{if(e.target===D)retour()});
+$$('[name=envie]').forEach(i=>i.onchange=ecrisFiche);
+
+/* ---- le message WhatsApp ---- */
+const jours=[];for(let d=new Date(),k=0;jours.length<4;k++){d=new Date(Date.now()+(k+1)*864e5);if(d.getDay())jours.push(d)}
+const dit=(d,o)=>new Intl.DateTimeFormat(L==='ar'?'ar-MA-u-nu-latn':'fr-FR',o).format(d);let jour=0;
+function message(){const t=T[L],s=$('[name=sujet]:checked').value;$('#quand').hidden=s!=='rdv';$('#aide').hidden=s==='rdv';$('#aide').textContent=s==='ordo'?t.aideOrdo:t.aideLent;
+ const d=jours[jour],quand=L==='ar'?`يوم ${dit(d,{weekday:'long'})} ${d.getDate()} ${dit(d,{month:'long'})}`:dit(d,{weekday:'long',day:'numeric',month:'long'});
+ $('#message').textContent=s==='rdv'?t.mRdv(quand,$('[name=moment]:checked').value):s==='ordo'?t.mOrdo:t.mLent;$('.ecrire .avis').textContent=''}
+function semaine(){$('#jours').innerHTML=jours.map((d,k)=>`<label><input type="radio" name="jour" value="${k}" ${k===jour?'checked':''}><span>${dit(d,{weekday:L==='ar'?'long':'short'}).replace('.','')}</span><b>${d.getDate()}</b></label>`).join('')}
+$('.ecrire').onchange=e=>{if(e.target.name==='jour')jour=+e.target.value;message()};
+$$('.envoi').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;a.textContent=T[L].avis;a.scrollIntoView({block:'nearest',behavior:calme?'auto':'smooth'})});
+$('#versLentilles').onclick=()=>{$('[value=lent]').checked=true;message()};
+$$('[data-n]').forEach(b=>b.onclick=()=>$('#avisMag').textContent=b.dataset.n==='tel'?T[L].avisTel:T[L].avisRoute);
+
+/* ---- les deux langues ---- */
+function langue(){const t=T[L],k=ix();html.lang=L;html.dir=k?'rtl':'ltr';$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-al]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.al]));$$('[data-a]').forEach(e=>e.alt=t.a[e.dataset.a]);$('.langue').lang=k?'fr':'ar';
+ M.forEach(m=>{$('b',m.li).textContent=m.n[k];$('.prix',m.li).textContent=t.prix(m.p);$('small',m.li).textContent=m.f[k]+(k?'، ':', ')+m.d[k]});
+ const j=new Date().getDay(),a=j===0?3:j===5?1:j===6?2:0;$('#heures').innerHTML=t.h.map((h,i)=>`<tr${i===a?' class="auj"':''}><th scope="row">${h[0]}</th><td>${h[1]}</td></tr>`).join('');
+ const o=$('#autrePied');o.lang=k?'fr':'ar';o.dir=k?'ltr':'rtl';o.textContent=k?'Exemple de site, prix à confirmer.':'نموذج تجريبي، الأثمنة للتأكيد.';$('#avisMag').textContent='';range();semaine();message();remplis()}
+langue();
+$('.langue').onclick=()=>{L=L==='fr'?'ar':'fr';langue();adresse()};
+
+/* ---- L'ENTREE : on voit flou, deux mains mettent les lunettes, tout devient net ---- */
+(()=>{
+ const A=$('#accueil'),C=$('#oeil'),x=C.getContext('2d'),bt=$('#lunettes');
+ // contour des deux verres et centre du pont, mesures sur photos/mains.webp (largeur 1600)
+ const CX=872,CY=236,V=[[702.7,235.2,[118,123,127,130,125,118,111,107,104,103,104,107,111,117,124,128,127,123,119,115,113,111,108,107,108,103,102,102,102,104,107,109,110,111,115,115]],[1041.3,237.9,[113,122,124,126,122,116,111,107,105,104,106,109,114,120,127,131,126,121,117,115,113,113,112,111,109,107,105,103,101,103,104,107,108,107,112,107]]];
+ let W=0,H=0,r=1,net,flou,s0,s1,I=null,etat='attente',t0=0,P=null,boucle=0;
+ const image=u=>new Promise((o,n)=>{const i=new Image;i.onload=()=>o(i);i.onerror=n;i.src=u}),toile=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c},
+ b01=v=>v<0?0:v>1?1:v,entre=(t,a,b)=>b01((t-a)/(b-a)),doux=t=>t*t*(3-2*t),sort=t=>1-(1-t)**3,mix=(a,b,t)=>a+(b-a)*t;
+ function ecrire(c){const R=A.getBoundingClientRect();$$('[data-oeil]',A).forEach(e=>{const s=getComputedStyle(e),q=e.getBoundingClientRect();
+   if(s.backgroundColor!=='rgba(0, 0, 0, 0)'){c.fillStyle=s.backgroundColor;c.beginPath();const a=[q.left-R.left,q.top-R.top,q.width,q.height];c.roundRect?c.roundRect(...a,parseFloat(s.borderTopLeftRadius)||0):c.rect(...a);c.fill()}
+   c.fillStyle=s.color;c.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;c.direction=s.direction;c.textAlign='left';if('letterSpacing'in c)c.letterSpacing=s.letterSpacing==='normal'?'0px':s.letterSpacing;
+   const n=e.firstChild,g=document.createRange(),l=[];for(const m of n.data.matchAll(/\S+/g)){g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);const z=g.getBoundingClientRect(),d=l[l.length-1];if(d&&Math.abs(d.y-z.top)<4){d.m+=' '+m[0];d.x=Math.min(d.x,z.left);d.x2=Math.max(d.x2,z.right)}else l.push({m:m[0],x:z.left,x2:z.right,y:z.top,h:z.height})}
+   for(const d of l){const f=c.measureText(d.m),a=f.fontBoundingBoxAscent||d.h*.78,b=f.fontBoundingBoxDescent||d.h*.22;c.fillText(d.m,d.x-R.left,d.y-R.top+(d.h-a-b)/2+a);
+    if(s.textDecorationLine==='underline')c.fillRect(d.x-R.left,d.y-R.top+(d.h-a-b)/2+a+5,d.x2-d.x,2)}})}
+ function prepare(){const R=A.getBoundingClientRect(),q=$('.photo',A).getBoundingClientRect(),py=parseFloat(getComputedStyle(html).getPropertyValue('--py'))/100;W=R.width;H=R.height;r=Math.min(2,devicePixelRatio||1);C.width=Math.round(W*r);C.height=Math.round(H*r);
+  const cadre=(c,i)=>{const w=i.naturalWidth,h=i.naturalHeight,k=Math.max(q.width/w,q.height/h),l=q.width/k,t=q.height/k;c.drawImage(i,(w-l)/2,(h-t)*py,l,t,q.left-R.left,q.top-R.top,q.width,q.height)},
+  fond=getComputedStyle(html).getPropertyValue('--table'),cree=()=>{const c=toile(W*r,H*r),k=c.getContext('2d');k.scale(r,r);k.fillStyle=fond;k.fillRect(0,0,W,H);k.imageSmoothingQuality='high';return[c,k]};
+  let c,k;[c,k]=cree();cadre(k,I.scene);ecrire(k);net=c;
+  [c,k]=cree();cadre(k,I.flou);
+  if(q.width<W-2){const g=q.left-R.left>2,e=g?q.left-R.left:q.right-R.left,m=k.createLinearGradient(e-16,0,e+16,0),pl=fond.trim();m.addColorStop(g?0:1,pl);m.addColorStop(g?1:0,pl+'00');k.fillStyle=m;k.fillRect(e-16,0,32,H)}
+  // le texte flou : 8 x 8 copies reparties dans un disque, comme le voit un oeil myope
+  const t=toile(W*r,H*r),u=t.getContext('2d');u.scale(r,r);ecrire(u);let v=t;const ray=Math.min(15,W*.034);
+  for(const[k2,part]of[[2,.64],[4,.36]]){const n=toile(W*r/k2,H*r/k2),z=n.getContext('2d');z.imageSmoothingQuality='high';z.globalCompositeOperation='lighter';z.globalAlpha=1/8;for(let i=0;i<8;i++){const d=ray*part*r/k2*(i?1:0),a=i*2*Math.PI/7+k2;z.drawImage(v,d*Math.cos(a),d*Math.sin(a),n.width,n.height)}v=n}
+  k.drawImage(v,0,0,W,H);flou=c;s0=Math.max(W/1456,W<700?W*.00112:0)*1.01;s1=Math.hypot(W,H)/2/100*1.03}
+ function dessine(o){x.setTransform(r,0,0,r,0,0);x.globalAlpha=1;x.drawImage(flou,0,0,W,H);const co=Math.cos(o.a),si=Math.sin(o.a);
+  if(o.y-300*o.s<H||o.k)for(const[lx,ly,R]of V){const dx=(lx-CX)*(1-o.k)*o.s,dy=(ly-CY)*o.s,px=o.x+dx*co-dy*si,py=o.y+dx*si+dy*co;x.save();x.beginPath();R.forEach((v,i)=>{const a=-Math.PI+i*Math.PI/18+o.a;x[i?'lineTo':'moveTo'](px+v*o.s*Math.cos(a),py+v*o.s*Math.sin(a))});x.closePath();x.clip();
+   x.translate(px,py);x.scale(o.m,o.m);x.translate(-px,-py);x.drawImage(net,0,0,W,H);x.restore();
+   if(o.v>.02&&o.k<.5){x.save();x.beginPath();x.arc(px,py,118*o.s,0,7);x.clip();const d=120*o.s,g=x.createLinearGradient(px-d,py-d,px+d*.6,py+d);g.addColorStop(.1,'#fff0');g.addColorStop(.3,`rgba(255,255,255,${.2*o.v})`);g.addColorStop(.42,'#fff0');g.addColorStop(.9,`rgba(160,215,225,${.12*o.v})`);x.fillStyle=g;x.fillRect(px-d,py-d,2*d,2*d);x.restore()}}
+  if(o.v>.01){x.save();x.translate(o.x,o.y);x.rotate(o.a);x.scale(o.s,o.s);
+   // tout pres de l'oeil, la monture devient floue et les deux moities se rejoignent, comme en vrai
+   const pose=(i,al,d)=>{if(al<.01)return;x.globalAlpha=al;x.drawImage(i,-CX+d,-CY,1600,1600*i.height/i.width)};
+   pose(I.mains,o.v*(1-o.b),0);if(o.k){pose(I.moit[0],o.v*o.b,(CX-V[0][0])*o.k);pose(I.moit[1],o.v*o.b,(CX-V[1][0])*o.k)}else pose(I.mflou,o.v*o.b,0);x.restore()}}
+ const tremble=t=>({x:Math.sin(t/610)*2.2+Math.sin(t/233)*.7,y:Math.cos(t/540)*2+Math.sin(t/190)*.6,a:Math.sin(t/720)*.006});
+ function pose(t,n){const z=tremble(n),o={k:0,b:0,v:1,m:.93,s:s0};
+  if(etat==='entree'){const a=sort(entre(t,250,1350)),b=doux(entre(t,1250,2350));o.y=mix(mix(H+240*s0,H*.70,a),H*.47,b);o.x=W/2+mix(W*.05,0,a)+Math.sin(b*Math.PI)*W*.03;o.a=mix(mix(.16,-.035,a),.012,b)}
+  else{o.x=W/2;o.y=H*(etat==='retirees'||P==='basse'?.62:.47);o.a=.012;const u=etat==='retirees'?0:etat==='enlever'?1-entre(t,0,820):entre(t,0,950);
+   if(u>0){o.s=s0*(s1/s0)**(u**1.7);o.k=doux(entre(u,.5,.95));o.b=doux(entre(u,.15,.5));o.v=1-doux(entre(u,.6,.92));o.m=mix(.93,1,doux(entre(u,.2,1)));o.y=mix(o.y,H/2,doux(u));z.x*=1-u;z.y*=1-u;z.a*=1-u;o.a*=1-u}}
+  o.x+=z.x;o.y+=z.y;o.a+=z.a;return o}
+ function pas(n){boucle=0;const t=n-t0;
+  if(etat==='entree'&&t>=2350){etat='mettre';P=null;t0=n}
+  else if(etat==='mettre'&&t>=950){etat='portees';html.classList.remove('flou','retirees');return}
+  else if(etat==='enlever'&&t>=820){etat='retirees';t0=n}
+  dessine(pose(n-t0,n));if(etat!=='retirees'||visible)relance()}
+ let visible=true;const relance=()=>{if(!boucle)boucle=requestAnimationFrame(pas)};
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&etat==='retirees')relance()}).observe(A);
+ bt.onclick=()=>{if(!I)return;
+  if(etat==='portees'){prepare();P='basse';etat='enlever';html.classList.add('flou','retirees');bt.textContent=T[L].mettre}else if(etat==='retirees'){etat='mettre';bt.textContent=T[L].retirer}else return;t0=performance.now();relance()};
+ const net0=()=>{etat='portees';html.classList.remove('flou','retirees');bt.textContent=T[L].retirer};
+ let larg=innerWidth;addEventListener('resize',()=>{if(innerWidth===larg)return;larg=innerWidth;if(I&&etat!=='portees')net0();const s=$('#scene').currentSrc;if(I&&s&&!I.scene.src.endsWith(s.split('/').pop()))charge().then(i=>I=i)});
+ A.addEventListener('pointerdown',e=>{if((etat==='entree'||etat==='mettre')&&e.target!==bt)net0()});
+ const moities=i=>[0,1].map(d=>{const w=i.naturalWidth,q=w/1600,c=toile(w,i.naturalHeight),k=c.getContext('2d');k.drawImage(i,0,0);const g=k.createLinearGradient((CX-60)*q,0,(CX+60)*q,0);g.addColorStop(d?0:1,'#0000');g.addColorStop(d?1:0,'#000');k.globalCompositeOperation='destination-in';k.fillStyle=g;k.fillRect(0,0,w,c.height);return c});
+ const charge=async()=>{const g=innerWidth>=900?'rue-large':'rue',[scene,fl,mains,mflou]=await Promise.all(['photos/'+g+'.webp','photos/'+g+'-flou.webp','photos/mains.webp','photos/mains-floues.webp'].map(image));return{scene,flou:fl,mains,mflou,moit:moities(mflou)}};
+ if(calme){bt.hidden=true;return}
+ // si le reseau est trop lent ou si une image manque, la page s'affiche nette sans attendre
+ const garde=setTimeout(()=>{if(etat==='attente'){etat='portees';html.classList.remove('flou')}},9000);
+ Promise.all([charge(),document.fonts.load('700 40px Atkinson'),document.fonts.load('600 18px Atkinson'),L==='ar'?document.fonts.load('700 40px Readex','ا'):0]).then(([i])=>{I=i;if(etat!=='attente')return;clearTimeout(garde);prepare();etat='entree';t0=performance.now();relance()}).catch(()=>{clearTimeout(garde);if(etat==='attente'){etat='portees';html.classList.remove('flou')}});
+ const av=$('.langue').onclick;$('.langue').onclick=()=>{av();if(etat==='retirees')net0();else if(etat==='portees')bt.textContent=T[L].retirer};
+})();
+</script>
+</body>
+</html>
