@@ -1,281 +1,192 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120A06">
-<title>Pausa، القائمة (نموذج)</title>
-<meta name="description" content="نموذج قائمة قهوة لـ Pausa، برشيد. الأثمنة للتأكيد.">
+<title>Pausa, le menu (exemple)</title>
+<meta name="description" content="Exemple de menu café pour Pausa, Berrechid. Prix à confirmer.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/anybody.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/changa.woff2" crossorigin>
 <link rel="preload" as="image" href="photos/tasse.webp">
 <style>
 @font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format('woff2');font-weight:400 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:Changa;src:url(fonts/changa.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+FE70-FEFC}
-/* Pausa = pause. Les deux filets de l'espresso dessinent le signe pause ; ils grossissent, couvrent l'ecran et deviennent la recette
-   (cafe a gauche, lait a droite, a la vraie proportion), puis se vident et laissent la tasse.
-   Couleurs : le cafe, la crema, le lait, l'inox, et le bleu « carta da zucchero » des paquets de sucre italiens. */
-:root{--cafe:#120A06;--crema:#C98237;--lait:#F3F3F1;--inox:#B9BEC0;--sucre:#2C5A74;--marge:4vw;--h:100vh}
+/* Pausa = pause. A l'ouverture, le signe pause devient les deux filets de l'espresso. Ensuite la page defile normalement : une boisson
+   par ecran, le nom s'etire, et les deux filets s'elargissent une fois pour donner la recette (cafe a gauche, lait a droite, a la vraie proportion).
+   Couleurs : le cafe, la crema, le lait, et le bleu « carta da zucchero » des paquets de sucre italiens. */
+:root{--cafe:#120A06;--crema:#C98237;--lait:#F3F3F1;--sucre:#2C5A74;--marge:4vw;--h:100vh;--barre:calc(48px + env(safe-area-inset-top))}
 @supports (height:100svh){:root{--h:100svh}}
 *{box-sizing:border-box;margin:0}
-html{background:var(--cafe);color:var(--lait);font:500 17px/1.5 Changa,Anybody,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html{background:var(--cafe);color:var(--lait);font:500 17px/1.5 Changa,Anybody,system-ui,sans-serif;-webkit-text-size-adjust:100%;scroll-padding-top:var(--barre)}
 body{-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--crema);outline-offset:-3px}
 b,h1,h2,.nom{font-family:Anybody,Changa,sans-serif}
 h1,h2,.nom{font-size:21.3vw;line-height:.86;font-weight:760;white-space:nowrap;direction:ltr;text-align:left;font-variation-settings:"wdth" var(--l)}
 
-header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) var(--marge) 0;font-size:14px}
-header nav{display:flex;align-items:center}
-header a,button{font:700 14px/20px Changa,Anybody,sans-serif;padding:12px 8px;color:inherit}
-button{background:none;border:0;min-width:36px;cursor:pointer}
-header a{padding-inline:12px 0;text-underline-offset:5px}
-button:focus-visible{outline:3px solid var(--crema);outline-offset:-3px}
+/* les trois langues, toujours en haut */
+.langues{position:sticky;top:0;z-index:5;direction:ltr;display:flex;height:var(--barre);padding-top:env(safe-area-inset-top);background:var(--cafe)}
+.langues button{flex:1;border:0;background:none;color:inherit;font:700 17px/1 Anybody,Changa,sans-serif;cursor:pointer}
+.langues [aria-pressed=true]{background:var(--lait);color:var(--cafe)}
 
-/* sans script ou avec moins d'animations : une page simple, une boisson par ecran */
-html:not(.anime) .vue[id]{min-height:calc(var(--h) + 150px)}
-html:not(.anime) .vue[id] .plat{top:150px;height:calc(100% - 150px)}
-.vue{position:relative;min-height:var(--h);overflow:hidden;display:flex;flex-direction:column}
+.vue{position:relative;display:flex;flex-direction:column;min-height:max(calc(var(--h) - var(--barre)),540px)}
+.photo{position:absolute;inset:0 0 104px;overflow:hidden}
 .plat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 50%}
-.fiche{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:calc(62px + env(safe-area-inset-top)) var(--marge) calc(24px + env(safe-area-inset-bottom));background:linear-gradient(#120A06B8,#120A0600 26%,#120A0600 58%,#120A06E0 88%)}
+.fiche{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px var(--marge);background:linear-gradient(#120A06B8,#120A0600 26%,#120A0600 54%,#120A06E0 86%)}
 .bas{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .bas p:first-child{font-size:19px;line-height:1.45;max-width:15.5em;text-wrap:pretty}
-.prix{flex:none;direction:ltr;text-align:left;font-size:16px;line-height:1.2}
-html[dir=ltr] .bas .prix{text-align:right}
+.prix{flex:none;font-size:16px;line-height:1.2;text-align:end}
 .prix b{display:block;font-size:60px;line-height:.86;font-weight:760;font-variation-settings:"wdth" 74}
-.accueil .fiche{z-index:0;justify-content:flex-end;gap:12px;background:none}
-.accueil .fiche::before{content:'';position:absolute;inset:0;z-index:-1;opacity:var(--o,1);background:linear-gradient(#120A0699,#120A0600 20%,#120A0600 66%,#120A06B8 80%,#120A06 94%)}
-.accueil p{font-size:19px;line-height:1.45}
-.recette{position:relative;direction:ltr;display:flex;height:150px;text-align:center;line-height:1.15}
-.part{flex:none;width:var(--p);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:#A05A22}
-.part+.part{background:var(--lait);color:var(--cafe)}
-.part+.cafe{background:#A05A22;color:inherit}
-.part b{display:block;font-weight:760;line-height:.9;font-size:min(var(--n),16vw,84px);font-variation-settings:"wdth" 62}
-.recette.phrase{align-items:center;justify-content:center;background:#A05A22}
-html[dir=rtl] .phrase{direction:rtl}
-.phrase p{font-size:15.5vw;font-weight:800;line-height:1.12}
-html[dir=ltr] .phrase p{font-weight:760;line-height:1}
-.phrase i{font-style:normal;font-variation-settings:"wdth" var(--w)}
-.plateau{position:relative}
-.plateau>canvas,.repere{display:none}
 
-/* version animee */
-.anime #scene{position:relative}
-.anime .plateau{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
-.anime #fond,.anime #barres{display:block;position:absolute;inset:0;width:100%;height:100%}
-.anime #fond{z-index:0}.anime #barres{z-index:3;pointer-events:none}
-.anime .vue{position:static;display:block;min-height:0;overflow:visible}
-.anime .plat{display:none}
-.anime .fiche,.anime .recette{position:absolute;inset:0 0 auto;height:var(--h);visibility:hidden}
-.anime .vue .fiche{z-index:1}
-.anime .recette{z-index:4;line-height:1.2}
-.anime .part,.anime .part+.part{background:none}
-.anime .part{justify-content:flex-end;padding-bottom:11vh;font-size:16px}
-.anime .part b{font-size:var(--n);margin-bottom:.06em}
-.anime .phrase{background:none}
-.anime .repere{display:block;visibility:hidden;position:absolute;z-index:2;left:0;top:0;direction:ltr;font-size:15px;font-weight:700;line-height:1;will-change:transform}
-.anime .on{visibility:visible}
-.anime #ristretto h2{font-variation-settings:"wdth" 50}
-.anime #ristretto .on h2{font-variation-settings:"wdth" var(--l);transition:font-variation-settings .55s cubic-bezier(.16,1,.3,1)}
-.repere b{font-size:44px;font-weight:760;line-height:.8;font-variation-settings:"wdth" 70;display:inline-block;min-width:.98em;text-align:right}
-.repere i{display:block;height:2px;background:var(--lait);margin-bottom:10px}
-.repere span{display:inline-block;width:11px;height:15px;margin-left:5px;border:solid var(--lait);border-width:0 4px;vertical-align:-1px;visibility:hidden}
-.repere.on.stop span{visibility:visible}
+/* l'accueil est un peu plus court que l'ecran : on voit que la suite est dessous */
+.accueil{min-height:calc(var(--h) - var(--barre) - 64px)}
+.accueil .photo{bottom:0}
+.accueil .fiche{z-index:0;background:none}
+.accueil .fiche::before{content:'';position:absolute;inset:0;z-index:-1;opacity:var(--o,1);background:linear-gradient(#120A0699,#120A0600 20%,#120A0600 62%,#120A06B8 78%,#120A06 94%)}
+.accueil .note{font-size:15px}
+.accueil h1+p{font-size:19px;margin-top:12px}
+#fond{display:none;position:absolute;inset:0;width:100%;height:100%}
 
-/* la fin : la carte, d'un coup d'oeil */
-.carte{position:relative;z-index:5;min-height:var(--h);display:flex;flex-direction:column;justify-content:space-between;background:var(--sucre);padding:6px var(--marge) calc(24px + env(safe-area-inset-bottom))}
-.carte nav{display:flex;justify-content:flex-end;margin-inline-end:-8px}
+.recette{position:relative;direction:ltr;display:flex;gap:2px;height:104px;text-align:center;line-height:1.15}
+.part{position:relative;z-index:0;flex:0 1 var(--p);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.part::before{content:'';position:absolute;inset:0;z-index:-1;background:#A05A22 url(photos/creme.webp) 50%/max(100%,390px)}
+.part+.part{color:var(--cafe)}
+.part+.part::before{background:var(--lait) url(photos/lait.webp) 50%/cover}
+.part+.cafe{color:inherit}
+.part+.cafe::before{background:#A05A22 url(photos/creme.webp) 50% 80%/max(100%,390px)}
+.part b{display:block;font-weight:760;line-height:.95;font-size:var(--t,48px);font-variation-settings:"wdth" 62}
+
+/* la fin : tous les prix d'un coup d'oeil */
+.carte{min-height:calc(var(--h) - var(--barre));display:flex;flex-direction:column;justify-content:space-between;background:var(--sucre);padding:32px var(--marge) calc(24px + env(safe-area-inset-bottom))}
 .carte h2{font-family:Changa,Anybody,sans-serif;font-size:15.5vw;font-weight:800;line-height:1.1;direction:inherit;text-align:start;margin-bottom:24px}
 html[lang=fr] .carte h2{font-weight:760;font-size:12.5vw;font-variation-settings:"wdth" 65.8}
 html[lang=en] .carte h2{font-weight:760;font-variation-settings:"wdth" 70.4}
 .carte ul{list-style:none;padding:0}
 .carte li a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding:8px 0}
 .carte .nom{font-size:13.9vw;line-height:1}
-.carte .prix{direction:inherit;display:flex;align-items:baseline;gap:6px}
+.carte .prix{display:flex;align-items:baseline;gap:6px}
 .carte .prix b{font-size:34px}
 .carte small{display:block;margin-top:24px;font-size:14.5px;line-height:1.65;font-weight:500}
+
+/* un peu de mouvement, une seule fois, sans rien demander au doigt */
+.anime #fond{display:block}
+.anime.lance #fond{display:none}
+.anime:not(.lance) .accueil h1,.anime:not(.lance) .accueil h1+p{visibility:hidden}
+.anime:not(.lance) .accueil~*{visibility:hidden}
+.anime h2[style]{font-variation-settings:"wdth" 50;transition:font-variation-settings .7s cubic-bezier(.16,1,.3,1)}
+.anime h2[style].vu{font-variation-settings:"wdth" var(--l)}
+.anime .part::before{clip-path:inset(0 calc(50% - 3px) 100%)}
+.anime .part>*{opacity:0;transition:opacity .25s .75s}
+.anime .vu .part>*{opacity:1}
+.anime .vu .part::before{animation:verse 1s cubic-bezier(.5,0,.2,1) both}
+@keyframes verse{0%{clip-path:inset(0 calc(50% - 3px) 100%)}42%{clip-path:inset(0 calc(50% - 3px) 0)}100%{clip-path:inset(0)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 @media (min-width:600px){
  body{max-width:480px;margin:0 auto}
  :root{--marge:19px}
- h1,h2,.nom{font-size:102px}.carte .nom{font-size:66px}.phrase p,.carte h2{font-size:74px}
+ h1,h2,.nom{font-size:102px}.carte .nom{font-size:66px}.carte h2{font-size:74px}html[lang=fr] .carte h2{font-size:60px}
 }
 </style>
 </head>
 <body>
+<nav class="langues" aria-label="Langue"><button data-l="fr" lang="fr" aria-pressed="true">Français</button><button data-l="ar" lang="ar" aria-pressed="false">العربية</button><button data-l="en" lang="en" aria-pressed="false">English</button></nav>
 <main>
-<div id="scene"><div class="plateau">
- <canvas id="fond" aria-hidden="true"></canvas><canvas id="barres" aria-hidden="true"></canvas>
- <header><span data-t="note">نموذج تجريبي، الأثمنة للتأكيد</span><nav><button data-l="ar" lang="ar">عربي</button><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button><a href="#carte" data-t="lien">الأثمنة</a></nav></header>
+ <section class="vue accueil" style="--x:39%">
+  <div class="photo"><img class="plat" src="photos/tasse.webp" data-a="a0" alt="Deux filets d’espresso coulent dans une tasse blanche"><canvas id="fond" aria-hidden="true"></canvas></div>
+  <div class="fiche"><p class="note" data-t="note">Exemple, prix à confirmer</p><div><h1 lang="it" style="--l:126.7">Pausa</h1><p data-t="accueil">La pause café, à Berrechid.</p></div></div></section>
 
- <section class="vue accueil" style="--x:39%"><img class="plat" src="photos/tasse.webp" data-a="a0" alt="خيطان من الإسبريسو ينزلان في فنجان أبيض">
-  <div class="fiche"><h1 lang="it" style="--l:126.7">Pausa</h1><p data-t="accueil">وقفة قهوة في برشيد.<br>انزل في الصفحة، فتنزل القهوة.</p></div></section>
+ <section class="vue" id="ristretto" style="--x:35%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/ristretto.webp" data-a="a1" alt="Le café arrive à 15 millilitres dans un verre gradué" data-film="photos/ristretto"></div>
+  <div class="fiche"><h2 lang="it" style="--l:82.4">Ristretto</h2><div class="bas"><p data-t="ristretto">On s’arrête tôt. Court et concentré.</p><p class="prix"><b>12</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:100%;"><b>15</b><span data-t="cafe">ml café</span></p></div></section>
 
- <section class="vue" id="ristretto" style="--x:35%"><img class="plat" loading="lazy" src="film/extraction-34.webp" data-a="a1" alt="القهوة تصل إلى 15 مليلترًا في كأس مدرّج">
-  <div class="recette phrase"><p data-t="phrase">السرّ هو<br>متى تتوقّف.</p></div>
-  <div class="fiche"><h2 lang="it" style="--l:82.4">Ristretto</h2><div class="bas"><p data-t="ristretto">نتوقّف باكرًا، عند 15 مل. قصيرة ومركّزة.</p><p class="prix"><b>12</b><span data-t="dh">درهم</span></p></div></div></section>
+ <section class="vue" id="espresso" style="--x:30%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/espresso.webp" data-a="a2" alt="Tasse d’espresso avec sa crema"></div>
+  <div class="fiche"><h2 lang="it" style="--l:82.2">Espresso</h2><div class="bas"><p data-t="espresso">La règle italienne. Une crema couleur noisette, qui tient.</p><p class="prix"><b>12</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:50%;"><b>25</b><span data-t="ml">millilitres</span></p><p class="part cafe" style="--p:50%;"><b>25</b><span data-t="sec">secondes</span></p></div></section>
 
- <section class="vue" id="espresso" style="--x:30%"><img class="plat" loading="lazy" src="photos/espresso.webp" data-a="a2" alt="فنجان إسبريسو بالكريما">
-  <div class="recette"><p class="part" style="--p:50%;--n:31vw"><b>25</b><span data-t="ml">مليلتر</span></p><p class="part cafe" style="--p:50%;--n:31vw"><b>25</b><span data-t="sec">ثانية</span></p></div>
-  <div class="fiche"><h2 lang="it" style="--l:82.2">Espresso</h2><div class="bas"><p data-t="espresso">القاعدة الإيطالية. كريما بلون البندق، لا تختفي بسرعة.</p><p class="prix"><b>12</b><span data-t="dh">درهم</span></p></div></div></section>
+ <section class="vue" id="macchiato" style="--x:45%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/macchiato.webp" data-a="a3" alt="Petit verre de café avec de la mousse de lait"></div>
+  <div class="fiche"><h2 lang="it" style="--l:74.5">Macchiato</h2><div class="bas"><p data-t="macchiato">« Macchiato » veut dire taché. Un espresso avec une pointe de mousse de lait.</p><p class="prix"><b>13</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:71.4%;"><b>25</b><span data-t="cafe">ml café</span></p><p class="part" style="--p:28.6%;"><b>10</b><span data-t="lait">ml lait</span></p></div></section>
 
- <section class="vue" id="macchiato" style="--x:45%"><img class="plat" loading="lazy" src="photos/macchiato.webp" data-a="a3" alt="كأس قهوة صغير برغوة الحليب">
-  <div class="recette"><p class="part" style="--p:71.4%;--n:40vw"><b>25</b><span data-t="cafe">مل قهوة</span></p><p class="part" style="--p:28.6%;--n:19vw"><b>10</b><span data-t="lait">مل حليب</span></p></div>
-  <div class="fiche"><h2 lang="it" style="--l:74.5">Macchiato</h2><div class="bas"><p data-t="macchiato">كلمة «ماكياتو» تعني «ملطّخ». إسبريسو تعلوه نقطة من رغوة الحليب.</p><p class="prix"><b>13</b><span data-t="dh">درهم</span></p></div></div></section>
+ <section class="vue" id="nos-nos" style="--x:50%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/nos-nos.webp" data-a="a4" alt="Verre moitié café, moitié lait"></div>
+  <div class="fiche"><h2 lang="it" style="--l:92.6">Nos-nos</h2><div class="bas"><p data-t="nosnos">Moitié café, moitié lait. Celui-ci n’est pas italien, il est marocain.</p><p class="prix"><b>13</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:50%;"><b>50</b><span data-t="cafe">ml café</span></p><p class="part" style="--p:50%;"><b>50</b><span data-t="lait">ml lait</span></p></div></section>
 
- <section class="vue" id="nos-nos" style="--x:50%"><img class="plat" loading="lazy" src="photos/nos-nos.webp" data-a="a4" alt="كأس نصف قهوة ونصف حليب">
-  <div class="recette"><p class="part" style="--p:50%;--n:31vw"><b>50</b><span data-t="cafe">مل قهوة</span></p><p class="part" style="--p:50%;--n:31vw"><b>50</b><span data-t="lait">مل حليب</span></p></div>
-  <div class="fiche"><h2 lang="it" style="--l:92.6">Nos-nos</h2><div class="bas"><p data-t="nosnos">نصف قهوة ونصف حليب. هذه ليست إيطالية، هذه مغربية.</p><p class="prix"><b>13</b><span data-t="dh">درهم</span></p></div></div></section>
+ <section class="vue" id="cappuccino" style="--x:88%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/cappuccino.webp" data-a="a5" alt="Cappuccino avec un dessin au lait" data-film="photos/cappuccino"></div>
+  <div class="fiche"><h2 lang="it" style="--l:68.8">Cappuccino</h2><div class="bas"><p data-t="cappuccino">Le lait chauffe sans bouillir. Le dessin vient en dernier.</p><p class="prix"><b>18</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:20%;font-size:13px;font-variation-settings:'wdth' 62"><b>25</b><span data-t="cafe">ml café</span></p><p class="part" style="--p:80%;"><b>100</b><span data-t="lait">ml lait</span></p></div></section>
 
- <section class="vue" id="cappuccino" style="--x:88%"><img class="plat" loading="lazy" src="film/lait-43.webp" data-a="a5" alt="كابوتشينو عليه رسم بالحليب">
-  <div class="recette"><p class="part" style="--p:20%;--n:12.5vw;font-size:13px;font-variation-settings:'wdth' 62"><b>25</b><span data-t="cafe">مل قهوة</span></p><p class="part" style="--p:80%;--n:40vw"><b>100</b><span data-t="lait">مل حليب</span></p></div>
-  <div class="fiche"><h2 lang="it" style="--l:68.8">Cappuccino</h2><div class="bas"><p data-t="cappuccino">الحليب يُسخّن ولا يُغلى، والرسم يأتي في النهاية.</p><p class="prix"><b>18</b><span data-t="dh">درهم</span></p></div></div></section>
-
- <section class="vue" id="latte-macchiato" style="--x:50%"><img class="plat" loading="lazy" src="photos/latte-macchiato.webp" data-a="a6" alt="لاتيه ماكياتو بثلاث طبقات">
-  <div class="recette"><p class="part" style="--p:12.5%;--n:9.5vw;font-size:13px;line-height:1.15;font-variation-settings:'wdth' 62"><b>25</b><span data-t="cafe">مل قهوة</span></p><p class="part" style="--p:87.5%;--n:40vw"><b>175</b><span data-t="lait">مل حليب</span></p></div>
-  <div class="fiche"><h2 lang="it" style="--l:56.3;font-weight:640">Latte macchiato</h2><div class="bas"><p data-t="latte">الحليب أولًا، ثم يُسكب الإسبريسو ببطء. ثلاث طبقات.</p><p class="prix"><b>20</b><span data-t="dh">درهم</span></p></div></div></section>
-
- <div class="repere" aria-hidden="true"><i></i><b>0</b> ml<span></span></div>
-</div></div>
+ <section class="vue" id="latte-macchiato" style="--x:50%">
+  <div class="photo"><img class="plat" loading="lazy" src="photos/latte-macchiato.webp" data-a="a6" alt="Latte macchiato en trois couches"></div>
+  <div class="fiche"><h2 lang="it" style="--l:56.3;font-weight:640">Latte macchiato</h2><div class="bas"><p data-t="latte">Le lait d’abord, puis l’espresso versé doucement. Trois couches.</p><p class="prix"><b>20</b><span data-t="dh">DH</span></p></div></div>
+  <div class="recette"><p class="part" style="--p:12.5%;--t:30px;font-size:13px;font-variation-settings:'wdth' 62"><b>25</b><span data-t="cafe">ml café</span></p><p class="part" style="--p:87.5%;"><b>175</b><span data-t="lait">ml lait</span></p></div></section>
 
 <section class="carte" id="carte">
- <nav><button data-l="ar" lang="ar">عربي</button><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></nav>
- <h2 data-t="fin">خذ وقتك.</h2>
+ <h2 data-t="fin">Prenez votre temps.</h2>
  <ul>
-  <li><a href="#ristretto"><span class="nom" lang="it" style="--l:82.4">Ristretto</span><span class="prix"><b>12</b><span data-t="dh">درهم</span></span></a></li>
-  <li><a href="#espresso"><span class="nom" lang="it" style="--l:82.2">Espresso</span><span class="prix"><b>12</b><span data-t="dh">درهم</span></span></a></li>
-  <li><a href="#macchiato"><span class="nom" lang="it" style="--l:74.5">Macchiato</span><span class="prix"><b>13</b><span data-t="dh">درهم</span></span></a></li>
-  <li><a href="#nos-nos"><span class="nom" lang="it" style="--l:92.6">Nos-nos</span><span class="prix"><b>13</b><span data-t="dh">درهم</span></span></a></li>
-  <li><a href="#cappuccino"><span class="nom" lang="it" style="--l:68.8">Cappuccino</span><span class="prix"><b>18</b><span data-t="dh">درهم</span></span></a></li>
-  <li><a href="#latte-macchiato"><span class="nom" lang="it" style="--l:56.3;font-weight:640">Latte macchiato</span><span class="prix"><b>20</b><span data-t="dh">درهم</span></span></a></li>
+  <li><a href="#ristretto"><span class="nom" lang="it" style="--l:82.4">Ristretto</span><span class="prix"><b>12</b><span data-t="dh">DH</span></span></a></li>
+  <li><a href="#espresso"><span class="nom" lang="it" style="--l:82.2">Espresso</span><span class="prix"><b>12</b><span data-t="dh">DH</span></span></a></li>
+  <li><a href="#macchiato"><span class="nom" lang="it" style="--l:74.5">Macchiato</span><span class="prix"><b>13</b><span data-t="dh">DH</span></span></a></li>
+  <li><a href="#nos-nos"><span class="nom" lang="it" style="--l:92.6">Nos-nos</span><span class="prix"><b>13</b><span data-t="dh">DH</span></span></a></li>
+  <li><a href="#cappuccino"><span class="nom" lang="it" style="--l:68.8">Cappuccino</span><span class="prix"><b>18</b><span data-t="dh">DH</span></span></a></li>
+  <li><a href="#latte-macchiato"><span class="nom" lang="it" style="--l:56.3;font-weight:640">Latte macchiato</span><span class="prix"><b>20</b><span data-t="dh">DH</span></span></a></li>
  </ul>
- <small data-t="petit">هذا مجرّد نموذج من إنجاز NewGen. المشروبات والمقادير والأثمنة أمثلة، وتُستبدل لاحقًا بقائمتكم. الصور والفيديوهات من Pexels، وليست من المقهى.</small>
+ <small data-t="petit">Ceci est un exemple réalisé par NewGen. Les boissons, les quantités et les prix sont des exemples et seront remplacés par votre carte. Photos et vidéos Pexels, pas prises au café.</small>
 </section>
 </main>
 <script>
-/* langues : ?l=fr ou ?l=en ouvre directement la langue, le choix est garde sur le telephone */
-(()=>{const T={ar:{titre:`Pausa، القائمة (نموذج)`,desc:`نموذج قائمة قهوة لـ Pausa، برشيد. الأثمنة للتأكيد.`,note:`نموذج تجريبي، الأثمنة للتأكيد`,lien:`الأثمنة`,dh:`درهم`,accueil:`وقفة قهوة في برشيد.<br>انزل في الصفحة، فتنزل القهوة.`,phrase:`السرّ هو<br>متى تتوقّف.`,ml:`مليلتر`,sec:`ثانية`,cafe:`مل قهوة`,lait:`مل حليب`,ristretto:`نتوقّف باكرًا، عند 15 مل. قصيرة ومركّزة.`,espresso:`القاعدة الإيطالية. كريما بلون البندق، لا تختفي بسرعة.`,macchiato:`كلمة «ماكياتو» تعني «ملطّخ». إسبريسو تعلوه نقطة من رغوة الحليب.`,nosnos:`نصف قهوة ونصف حليب. هذه ليست إيطالية، هذه مغربية.`,cappuccino:`الحليب يُسخّن ولا يُغلى، والرسم يأتي في النهاية.`,latte:`الحليب أولًا، ثم يُسكب الإسبريسو ببطء. ثلاث طبقات.`,fin:`خذ وقتك.`,petit:`هذا مجرّد نموذج من إنجاز NewGen. المشروبات والمقادير والأثمنة أمثلة، وتُستبدل لاحقًا بقائمتكم. الصور والفيديوهات من Pexels، وليست من المقهى.`,a0:`خيطان من الإسبريسو ينزلان في فنجان أبيض`,a1:`القهوة تصل إلى 15 مليلترًا في كأس مدرّج`,a2:`فنجان إسبريسو بالكريما`,a3:`كأس قهوة صغير برغوة الحليب`,a4:`كأس نصف قهوة ونصف حليب`,a5:`كابوتشينو عليه رسم بالحليب`,a6:`لاتيه ماكياتو بثلاث طبقات`},
-fr:{titre:`Pausa, le menu (exemple)`,desc:`Exemple de menu café pour Pausa, Berrechid. Prix à confirmer.`,note:`Exemple, prix à confirmer`,lien:`Prix`,dh:`DH`,accueil:`La pause café, à Berrechid.<br>Faites défiler, le café coule.`,phrase:`<i style=--w:95.2>Le secret,</i><br><i style=--w:77.7>c’est l’arrêt.</i>`,ml:`millilitres`,sec:`secondes`,cafe:`ml café`,lait:`ml lait`,ristretto:`On s’arrête tôt, à 15 ml. Court et concentré.`,espresso:`La règle italienne. Une crema couleur noisette, qui tient.`,macchiato:`« Macchiato » veut dire taché. Un espresso avec une pointe de mousse de lait.`,nosnos:`Moitié café, moitié lait. Celui-ci n’est pas italien, il est marocain.`,cappuccino:`Le lait chauffe sans bouillir. Le dessin vient en dernier.`,latte:`Le lait d’abord, puis l’espresso versé doucement. Trois couches.`,fin:`Prenez votre temps.`,petit:`Ceci est un exemple réalisé par NewGen. Les boissons, les quantités et les prix sont des exemples et seront remplacés par votre carte. Photos et vidéos Pexels, pas prises au café.`,a0:`Deux filets d’espresso coulent dans une tasse blanche`,a1:`Le café arrive à 15 millilitres dans un verre gradué`,a2:`Tasse d’espresso avec sa crema`,a3:`Petit verre de café avec de la mousse de lait`,a4:`Verre moitié café, moitié lait`,a5:`Cappuccino avec un dessin au lait`,a6:`Latte macchiato en trois couches`},
-en:{titre:`Pausa, the menu (sample)`,desc:`Sample coffee menu for Pausa, Berrechid. Prices to be confirmed.`,note:`Sample, prices to confirm`,lien:`Prices`,dh:`DH`,accueil:`A coffee break in Berrechid.<br>Scroll down and the coffee pours.`,phrase:`<i style=--w:74.5>The secret is</i><br><i style=--w:72.3>when to stop.</i>`,ml:`millilitres`,sec:`seconds`,cafe:`ml coffee`,lait:`ml milk`,ristretto:`We stop early, at 15 ml. Short and concentrated.`,espresso:`The Italian rule. A hazelnut crema that lasts.`,macchiato:`“Macchiato” means stained. An espresso with a spot of milk foam.`,nosnos:`Half coffee, half milk. This one isn’t Italian, it’s Moroccan.`,cappuccino:`The milk is heated, never boiled. The drawing comes last.`,latte:`Milk first, then the espresso, poured slowly. Three layers.`,fin:`Take your time.`,petit:`This is a sample made by NewGen. The drinks, quantities and prices are examples and will be replaced by your own menu. Photos and videos from Pexels, not taken at the café.`,a0:`Two streams of espresso pouring into a white cup`,a1:`Coffee reaching 15 millilitres in a measuring glass`,a2:`Cup of espresso with its crema`,a3:`Small glass of coffee with milk foam`,a4:`Glass of half coffee, half milk`,a5:`Cappuccino with milk art`,a6:`Latte macchiato in three layers`}};
+/* langues : le francais s'ouvre toujours en premier ; ?l=ar ou ?l=en ouvre directement une autre langue */
+(()=>{const T={fr:{titre:`Pausa, le menu (exemple)`,desc:`Exemple de menu café pour Pausa, Berrechid. Prix à confirmer.`,note:`Exemple, prix à confirmer`,dh:`DH`,accueil:`La pause café, à Berrechid.`,ml:`millilitres`,sec:`secondes`,cafe:`ml café`,lait:`ml lait`,ristretto:`On s’arrête tôt. Court et concentré.`,espresso:`La règle italienne. Une crema couleur noisette, qui tient.`,macchiato:`« Macchiato » veut dire taché. Un espresso avec une pointe de mousse de lait.`,nosnos:`Moitié café, moitié lait. Celui-ci n’est pas italien, il est marocain.`,cappuccino:`Le lait chauffe sans bouillir. Le dessin vient en dernier.`,latte:`Le lait d’abord, puis l’espresso versé doucement. Trois couches.`,fin:`Prenez votre temps.`,petit:`Ceci est un exemple réalisé par NewGen. Les boissons, les quantités et les prix sont des exemples et seront remplacés par votre carte. Photos et vidéos Pexels, pas prises au café.`,a0:`Deux filets d’espresso coulent dans une tasse blanche`,a1:`Le café arrive à 15 millilitres dans un verre gradué`,a2:`Tasse d’espresso avec sa crema`,a3:`Petit verre de café avec de la mousse de lait`,a4:`Verre moitié café, moitié lait`,a5:`Cappuccino avec un dessin au lait`,a6:`Latte macchiato en trois couches`},
+ar:{titre:`Pausa، القائمة (نموذج)`,desc:`نموذج قائمة قهوة لـ Pausa، برشيد. الأثمنة للتأكيد.`,note:`نموذج تجريبي، الأثمنة للتأكيد`,dh:`درهم`,accueil:`وقفة قهوة في برشيد.`,ml:`مليلتر`,sec:`ثانية`,cafe:`مل قهوة`,lait:`مل حليب`,ristretto:`نتوقّف باكرًا. قهوة قصيرة ومركّزة.`,espresso:`القاعدة الإيطالية. كريما بلون البندق، لا تختفي بسرعة.`,macchiato:`كلمة «ماكياتو» تعني «ملطّخ». إسبريسو تعلوه نقطة من رغوة الحليب.`,nosnos:`نصف قهوة ونصف حليب. هذه ليست إيطالية، هذه مغربية.`,cappuccino:`الحليب يُسخّن ولا يُغلى، والرسم يأتي في النهاية.`,latte:`الحليب أولًا، ثم يُسكب الإسبريسو ببطء. ثلاث طبقات.`,fin:`خذ وقتك.`,petit:`هذا مجرّد نموذج من إنجاز NewGen. المشروبات والمقادير والأثمنة أمثلة، وتُستبدل لاحقًا بقائمتكم. الصور والفيديوهات من Pexels، وليست من المقهى.`,a0:`خيطان من الإسبريسو ينزلان في فنجان أبيض`,a1:`القهوة تصل إلى 15 مليلترًا في كأس مدرّج`,a2:`فنجان إسبريسو بالكريما`,a3:`كأس قهوة صغير برغوة الحليب`,a4:`كأس نصف قهوة ونصف حليب`,a5:`كابوتشينو عليه رسم بالحليب`,a6:`لاتيه ماكياتو بثلاث طبقات`},
+en:{titre:`Pausa, the menu (sample)`,desc:`Sample coffee menu for Pausa, Berrechid. Prices to be confirmed.`,note:`Sample, prices to confirm`,dh:`DH`,accueil:`A coffee break in Berrechid.`,ml:`millilitres`,sec:`seconds`,cafe:`ml coffee`,lait:`ml milk`,ristretto:`We stop early. Short and concentrated.`,espresso:`The Italian rule. A hazelnut crema that lasts.`,macchiato:`“Macchiato” means stained. An espresso with a spot of milk foam.`,nosnos:`Half coffee, half milk. This one isn’t Italian, it’s Moroccan.`,cappuccino:`The milk is heated, never boiled. The drawing comes last.`,latte:`Milk first, then the espresso, poured slowly. Three layers.`,fin:`Take your time.`,petit:`This is a sample made by NewGen. The drinks, quantities and prices are examples and will be replaced by your own menu. Photos and videos from Pexels, not taken at the café.`,a0:`Two streams of espresso pouring into a white cup`,a1:`Coffee reaching 15 millilitres in a measuring glass`,a2:`Cup of espresso with its crema`,a3:`Small glass of coffee with milk foam`,a4:`Glass of half coffee, half milk`,a5:`Cappuccino with milk art`,a6:`Latte macchiato in three layers`}};
 const met=l=>{const t=T[l],R=document.documentElement;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=t.titre;document.querySelector('meta[name=description]').content=t.desc;
- for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=t[e.dataset.t];for(const e of document.querySelectorAll('[data-a]'))e.alt=t[e.dataset.a];
- for(const b of document.querySelectorAll('[data-l]'))b.hidden=b.dataset.l===l;dispatchEvent(new Event('langue'))};
-let l=new URLSearchParams(location.search).get('l');try{l=l||localStorage.getItem('pausa-langue')}catch{}if(T[l]&&l!=='ar')met(l);else met('ar');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;met(b.dataset.l);b.parentNode.querySelector('[data-l]:not([hidden])').focus({preventScroll:true});try{localStorage.setItem('pausa-langue',b.dataset.l)}catch{}})})();
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];for(const e of document.querySelectorAll('[data-a]'))e.alt=t[e.dataset.a];
+ for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l)};
+const l=new URLSearchParams(location.search).get('l');if(l!=='fr'&&Object.hasOwn(T,l))met(l);
+document.querySelector('.langues').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)met(b.dataset.l)})})();
 </script>
 <script>
 (()=>{
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('getContext' in document.createElement('canvas')))return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!self.IntersectionObserver)return;
 const R=document.documentElement;R.classList.add('anime');
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-const scene=$('#scene'),plateau=$('.plateau'),fond=$('#fond'),barres=$('#barres'),F=fond.getContext('2d',{alpha:false}),B=barres.getContext('2d'),
- vues=$$('.vue'),fiches=vues.map(v=>$('.fiche',v)),recettes=vues.map(v=>$('.recette',v)),h1=$('h1'),repere=$('.repere'),chiffre=$('b',repere);
-const lim=(x,a=0,b=1)=>x<a?a:x>b?b:x,part=(x,a,b)=>lim((x-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,doux=k=>k*k*(3-2*k),chute=k=>k*k,pose=k=>1-(1-k)**3;
+const lim=(x,a=0,b=1)=>x<a?a:x>b?b:x,part=(x,a,b)=>lim((x-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,doux=k=>k*k*(3-2*k),pose=k=>1-(1-k)**3;
 
-/* images : les films sont des suites d'images reelles, c'est le doigt qui fait avancer le temps */
-const charge=src=>{const i=new Image();i.decoding='async';i.src=src;return i},nn=n=>String(n).padStart(2,'0');
-const fixe=(src,met)=>{const im=charge(src);im.onload=()=>{met(im);const fin=x=>{met(x);sale=true};self.createImageBitmap?createImageBitmap(im).then(fin,()=>fin(im)):fin(im)}};
-const poster=charge('photos/tasse.webp'),film=document.createElement('video');
-Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',src:'photos/tasse.mp4'});film.setAttribute('muted','');film.setAttribute('playsinline','');
-let creme,lait,photos={},ext=[],pour=[];
-const suite=(tab,nom,n)=>{const ordre=[],vu=new Set();for(const pas of[16,8,4,2,1])for(let i=0;i<n;i+=pas)if(!vu.has(i)){vu.add(i);ordre.push(i)}
- let k=0;const suivant=()=>{if(k>=n)return;const i=ordre[k++],im=charge(`film/${nom}-${nn(i)}.webp`);im.onload=()=>{tab[i]=im;sale=true;suivant()};im.onerror=suivant};
- return new Promise(r=>{for(let j=0;j<4;j++)suivant();const t=setInterval(()=>{if(k>=n){clearInterval(t);r()}},200)})};
-const proche=(tab,f)=>{f=Math.round(f);for(let d=0;d<64;d++){if(tab[f-d])return tab[f-d];if(tab[f+d])return tab[f+d]}return null};
-const pret=i=>i&&(i.videoWidth?i.readyState>1:i.naturalWidth?i.complete:i.width),larg=i=>i.videoWidth||i.naturalWidth||i.width,haut=i=>i.videoHeight||i.naturalHeight||i.height;
+/* les noms s'etirent et les recettes se versent quand elles arrivent a l'ecran */
+const vu=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('vu');vu.unobserve(e.target)}},{rootMargin:'0px 0px -12%'});
+for(const e of $$('.vue h2,.recette'))vu.observe(e);
 
-/* le temps de la page, en « ecrans ». Chaque passage : les filets tombent et grossissent (a-b), la recette reste (b-c), le liquide se vide (c-d) */
-const PAS=.84,T=[
- {a:.22,b:.95,c:1.4,d:1.85,g:'cafe',r:.5,de:{im:'tasse',x1:.332,x2:.583,y0:.35,y1:.56}},
- {a:4.0,b:4.65,c:5.05,d:5.5,g:'cafe',r:.5,de:{im:'ext',x1:.448,x2:.655,y0:.33,y1:.69}},
- {a:6.2,b:6.85,c:7.2,d:7.65,g:'lait',r:.714},
- {a:8.35,b:9,c:9.35,d:9.8,g:'lait',r:.5},
- {a:10.5,b:11.15,c:11.5,d:11.95,g:'lait',r:.2},
- {a:13.4,b:14.05,c:14.4,d:14.85,g:'lait',r:.125}],FIN=15.6,
- ARRET=[2.55,3.3],                                             // le ristretto : le doigt avance, le cafe attend
- VERS={ristretto:2.9,espresso:5.8,macchiato:7.95,'nos-nos':10.1,cappuccino:13.1,'latte-macchiato':15.4};
-const FOCUS={tasse:.39,ext:.35,espresso:.3,macchiato:.45,'nos-nos':.5,pour:.88,'latte-macchiato':.5};
-
-let W=0,H=0,h=0,bas=0,dpr=1,u=0,uv=-1,sale=true,intro=null,t0=0,arret=0,dernierF=-1;
-const taille=()=>{const w=plateau.clientWidth,hh=plateau.clientHeight;if(w===W&&Math.abs(hh-H)<2)return;W=w;H=hh;h=fiches[0].clientHeight||innerHeight;dpr=Math.min(devicePixelRatio||1,W>420?1.5:2);
- for(const c of[fond,barres]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}for(const x of[F,B]){x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingQuality='high'}
- bas=Math.round(FIN*PAS*h+H);scene.style.height=bas+'px';sale=true};
-
-const cadre=(im,x,z=1)=>{const w=larg(im),hh=haut(im),s=Math.max(W/w,H/hh)*z;return{s,x:(W-w*s)*x,y:(H-hh*s)*.5,w:w*s,h:hh*s}};
-const pose1=(c,im,x,z)=>{if(!pret(im))return null;const k=cadre(im,x,z);c.drawImage(im,k.x,k.y,k.w,k.h);return k};
-
-/* cafe : quelle image du film, et combien de ml dans le verre gradue (lu sur les traits du verre) */
-const ML=[[5,0],[18,6],[27,10],[34,15],[39,20],[47,25]],NIV=[[0,.752],[6,.72],[10,.704],[15,.693],[20,.681],[25,.671]],
- lis=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(x<=t[i][0])return mix(t[i-1][1],t[i][1],(x-t[i-1][0])/(t[i][0]-t[i-1][0]));return t[t.length-1][1]};
-const imageCafe=u=>u<ARRET[0]?mix(0,34,part(u,1.5,ARRET[0])):mix(34,47,part(u,ARRET[1],3.95));
-
-const decor=(n,u)=>{                                              // n : numero de la scene
- if(n===0){const v=pret(film)&&film.currentTime>0?film:poster;return pose1(F,v,FOCUS.tasse)}
- if(n===1){const f=imageCafe(u);return pose1(F,proche(ext,f)||poster,FOCUS.ext)}
- if(n===5){const f=mix(0,43,part(u,11.6,12.9));return pose1(F,proche(pour,f),FOCUS.pour)}
- const nom=vues[n].id,z=mix(1.1,1,pose(part(u,T[n-1].c,T[n-1].d+.6)));return pose1(F,photos[nom],FOCUS[nom],z)};
-
-const bande=(c,im,x,y,w,hh,r,glisse,blanc)=>{                           // un filet ou un pan de liquide, taille dans la vraie matiere
- if(w<=0||hh<=0)return;c.save();c.beginPath();if(r&&c.roundRect)c.roundRect(x,y,w,hh,r);else c.rect(x,y,w,hh);c.clip();
- if(pret(im)){const s=Math.max(W/larg(im),H*1.12/haut(im)),iw=larg(im)*s,ih=haut(im)*s;c.drawImage(im,(W-iw)/2,(H-ih)*glisse,iw,ih)}else{c.fillStyle=blanc?'#F3F3F1':'#A05A22';c.fillRect(x,y,w,hh)}c.restore()};
-
-const barre=(k,u)=>{const t=T[k],im2=t.g==='lait'?lait:creme,g=1-part(u,t.a,t.d);B.clearRect(0,0,W,H);
- const cible=[[0,t.r*W],[t.r*W,W-t.r*W]],clip=[];
- if(u<t.c){const tombe=part(u,t.a,mix(t.a,t.b,.42)),gros=doux(part(u,mix(t.a,t.b,t.de?.12:.34),t.b));
-  cible.forEach(([x,w],i)=>{let cx=x+w/2,fin=5,y0=0,y1=chute(lim(tombe*1.12-i*.12))*H,l0=fin;
-   if(t.de){const im=t.de.im==='tasse'?poster:proche(ext,47),c=im&&pret(im)?cadre(im,t.de.im==='tasse'?FOCUS.tasse:FOCUS.ext):{x:0,y:0,w:W,h:H};const sx=c.x+c.w*t.de[i?'x2':'x1'];cx=mix(sx,cx,gros);const e=doux(tombe);y0=mix(c.y+c.h*t.de.y0,0,e);y1=mix(c.y+c.h*t.de.y1,H,e)}
-   const l=mix(l0,w,gros),xx=lim(cx-l/2,0,W);bande(B,i?im2:creme,gros>.999?x-.5:xx,y0-1,gros>.999?w+1:l,y1-y0+2,gros<.999?Math.min(l/2,12*(1-gros)):0,g,i&&t.g==='lait');clip.push([xx,l,y0,y1])})}
- else{const v=part(u,t.c,t.d);cible.forEach(([x,w],i)=>{const y=chute(lim(v*1.1-(i?0:.1)))*(H+4);bande(B,i?im2:creme,x-.5,y,w+1,H-y+2,0,g,i&&t.g==='lait');clip.push([x,w,y,H])})}
- return clip};
-
-const montre=(e,o)=>e&&e.classList.toggle('on',o);
-const dessine=()=>{
- let k=T.findIndex(t=>u<t.d);const t=T[k],passe=t&&u>t.a;let n=k<0?T.length:k;const ferme=passe&&u>=t.b&&u<=t.c;if(passe&&u>t.b)n=k+1;
- if(!ferme)decor(n,u);
- barres.style.display=passe?'block':'none';
- const clip=passe?barre(k,u):null;
- fiches.forEach((f,i)=>montre(f,i===n&&!ferme&&(i!==1||(u>ARRET[0]-.02&&u<ARRET[1]+.02||false))));
- recettes.forEach((r,i)=>{const o=passe&&i===k+1&&clip;montre(r,!!o);if(!o)return;
-  if(r.classList.contains('phrase')){r.style.opacity=u<t.b?part(u,mix(t.a,t.b,.8),t.b):1;r.style.clipPath=u>t.c?`inset(${clip[0][2]}px 0 0)`:'none';return}
-  [...r.children].forEach((p,j)=>{const[x,l,y0,y1]=clip[j],w0=j?t.r*W:0,w=j?W-t.r*W:t.r*W;p.style.clipPath=`inset(${Math.max(0,y0)}px ${Math.max(0,w0+w-x-l)}px ${Math.max(0,h-y1)}px ${Math.max(0,x-w0)}px)`})});
- const cafe=n===1&&!ferme&&u>1.5;montre(repere,cafe);
- if(cafe){const f=imageCafe(u),ml=lis(ML,f),im=proche(ext,f),c=im?cadre(im,FOCUS.ext):null;if(c){const y=c.y+c.h*lis(NIV,ml),x=c.x+c.w*.352;repere.style.width=Math.max(60,x-W*.04)+'px';repere.style.transform=`translate(${W*.04}px,${y-1}px)`}
-  chiffre.textContent=Math.round(ml);if(Math.abs(f-dernierF)>.02){repere.classList.remove('stop');clearTimeout(arret);arret=setTimeout(()=>repere.classList.add('stop'),180)}dernierF=f}
- return n===0};
+/* les films se jouent seuls quand ils sont a l'ecran, une fois, puis restent sur la derniere image. Si le telephone refuse, la photo reste */
+const pres=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.preload='auto';pres.unobserve(e.target)}},{rootMargin:'120%'});
+const joue=new IntersectionObserver(l=>{for(const e of l){const v=e.target;if(e.intersectionRatio>=.5){if(v.paused&&!v.ended)v.play().catch(()=>v.remove())}else{v.pause();if(!e.isIntersecting&&v.currentTime)v.currentTime=0}}},{threshold:[0,.5]});
+const video=(src,poster,apres)=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.className='plat';v.preload='none';v.poster=poster;v.src=src;apres.after(v);return v};
+for(const i of $$('[data-film]')){const v=video(i.dataset.film+'.mp4',i.dataset.film+'-0.webp',i);pres.observe(v);joue.observe(v)}
 
 /* ouverture : le signe pause devient les deux filets de cafe, puis la machine apparait, le temps s'arrete, et le nom s'etire */
-const ouverture=t=>{const c=pret(poster)?cadre(poster,FOCUS.tasse):null;if(!c)return;
- const v=pret(film)&&film.currentTime>0?film:poster,m=doux(part(t,450,1250)),j=part(t,1150,1500),ouv=doux(part(t,1500,2300)),lb=W*.115,hb=W*.42;
+const accueil=$('.accueil'),poster=$('.plat',accueil),fond=$('#fond'),F=fond.getContext('2d',{alpha:false}),h1=$('h1'),sous=h1.nextElementSibling,fiche=$('.fiche',accueil),film=video('photos/tasse.mp4','photos/tasse.webp',poster);
+film.loop=true;film.preload='auto';
+let W,H,t0=0,fini=false,debut=0,avant=0,calmes=0;
+const taille=()=>{const d=Math.min(devicePixelRatio||1,2);W=accueil.clientWidth;H=accueil.clientHeight;fond.width=W*d;fond.height=H*d;F.setTransform(d,0,0,d,0,0);F.imageSmoothingQuality='high'};
+const fin=()=>{if(fini)return;fini=true;R.classList.add('lance');h1.style.setProperty('--l',126.7);fiche.style.removeProperty('--o');h1.style.visibility=sous.style.visibility=sous.style.opacity='';joue.observe(film);removeEventListener('scroll',passe);removeEventListener('resize',taille)};
+const passe=()=>{if(scrollY>8)fin()};
+/* le signe pause attend que le telephone ait fini de charger (trois images regulieres, une seconde au plus) */
+const ouverture=now=>{if(fini)return;if(!debut)debut=now;calmes=now-avant<34?calmes+1:0;avant=now;if(!t0&&(calmes>2||now-debut>1000))t0=now;const t=t0?now-t0:0,w=poster.naturalWidth,hh=poster.naturalHeight,s=Math.max(W/w,H/hh),c={x:(W-w*s)*.39,y:(H-hh*s)/2,w:w*s,h:hh*s};
+ const v=film.readyState>1&&film.currentTime>0?film:poster,m=doux(part(t,450,1250)),j=part(t,1150,1500),ouv=doux(part(t,1500,2300)),lb=W*.115,hb=W*.42;
  F.fillStyle='#120A06';F.fillRect(0,0,W,H);
  if(ouv>0){F.globalAlpha=ouv;F.drawImage(v,c.x,c.y,c.w,c.h);F.globalAlpha=1}
  for(const i of[0,1]){const sx=c.x+c.w*(i?.583:.332),x=mix(W/2+(i?1:-1)*lb*.95,sx,m),l=mix(lb,c.w*.016,m),y0=mix(H/2-hb/2,c.y+c.h*.355,m),y1=mix(H/2+hb/2,c.y+c.h*.56,m);
   F.save();F.beginPath();F.rect(x-l/2,y0,l,y1-y0);F.clip();if(m>=1||j>0)F.drawImage(v,c.x,c.y,c.w,c.h);F.globalAlpha=(1-j)*(1-ouv);F.fillStyle='#F3F3F1';F.fillRect(x-l/2,y0,l,y1-y0);F.restore()}
- const e=pose(part(t,2150,3050));h1.style.setProperty('--l',mix(50,126.7,e));h1.style.visibility=t<2150?'hidden':'';
- fiches[0].style.setProperty('--o',part(t,2000,2900));h1.nextElementSibling.style.opacity=part(t,2900,3200);
- if(t>2150&&t<3350)film.pause();if(t>=3400)finIntro()};
-const finIntro=()=>{intro=null;h1.style.setProperty('--l',126.7);fiches[0].style.removeProperty('--o');h1.style.visibility=h1.nextElementSibling.style.opacity='';film.play().catch(()=>{});sale=true};
-
-const chauffe=()=>{if(intro!==null||u>T[0].a){if(u<=T[0].a)setTimeout(chauffe,300);return}const g=u;u=1.6;dessine();u=g;sale=true;dessine()};
-let avant=0;
-const boucle=t=>{const dt=Math.min(64,t-avant);avant=t;const c=lim(scrollY/(PAS*h),0,FIN);
- if(intro!==null&&scrollY>8)finIntro();
- u=Math.abs(c-u)>1.6?c:u+(c-u)*(1-Math.exp(-dt/70));if(Math.abs(c-u)<.0006)u=c;
- if(intro!==null){if(!t0)t0=t;montre(fiches[0],true);ouverture(t-t0)}
- else if(scrollY<bas&&(sale||u!==uv||u<T[0].b)){sale=false;uv=u;const h0=dessine();if(h0&&film.paused)film.play().catch(()=>{});if(!h0&&!film.paused)film.pause()}
- else if(!film.paused&&scrollY>=bas)film.pause();
- requestAnimationFrame(boucle)};
-
-const va=id=>{if(id==='carte')scrollTo(0,$('#carte').offsetTop);else if(VERS[id]!==undefined)scrollTo(0,VERS[id]*PAS*h)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();va(a.getAttribute('href').slice(1))}});
-addEventListener('resize',taille);addEventListener('langue',()=>sale=true);film.addEventListener('loadeddata',()=>sale=true);
-taille();film.play().catch(()=>{});
-const depart=()=>{intro=0;requestAnimationFrame(boucle)};
-Promise.race([Promise.all([poster.decode().catch(()=>{}),document.fonts.load('760 80px Anybody','Pausa'),document.fonts.load('500 19px Changa','قهوة')]),new Promise(r=>setTimeout(r,2500))]).then(()=>{taille();depart();
- fixe('photos/creme.webp',x=>creme=x);fixe('photos/lait.webp',x=>lait=x);
- suite(ext,'extraction',48).then(()=>{chauffe();for(const n of['espresso','macchiato','nos-nos','latte-macchiato'])fixe(`photos/${n}.webp`,x=>photos[n]=x);return suite(pour,'lait',44)});});
-if(location.hash)addEventListener('load',()=>setTimeout(()=>va(location.hash.slice(1)),60));
+ h1.style.setProperty('--l',mix(50,126.7,pose(part(t,2150,3050))));if(t>=2150)h1.style.visibility='visible';
+ fiche.style.setProperty('--o',part(t,2000,2900));if(t>=2900)sous.style.visibility='visible';sous.style.opacity=part(t,2900,3200);
+ if(t>2150)film.pause();if(t>=3400)fin();else requestAnimationFrame(ouverture)};
+fiche.style.setProperty('--o',0);taille();addEventListener('resize',taille);addEventListener('scroll',passe,{passive:true});film.play().catch(()=>{});
+Promise.race([Promise.all([poster.decode(),document.fonts.load('760 80px Anybody','Pausa')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{if(!poster.naturalWidth)return fin();taille();requestAnimationFrame(ouverture)});
 })();
 </script>
 </body>
