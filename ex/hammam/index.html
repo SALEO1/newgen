@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F1713">
+<title>دار البخار (نموذج)</title>
+<meta name="description" content="نموذج ديال موقع لحمام وصالة: الحجز والكارط ديال الوفا. السمية خيالية، والأثمنة للتأكيد.">
+<link rel="preload" as="image" href="photos/coupole-nuit.webp">
+<link rel="preload" as="image" href="photos/coupole-jour.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/reem-arabic.woff2" crossorigin>
+<style>
+@font-face{font-family:Reem;src:url(fonts/reem-arabic.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Reem;src:url(fonts/reem-latin.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:Vazir;src:url(fonts/vazir-arabic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazir;src:url(fonts/vazir-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+/* Couleurs prises dans les photos : la coupole, le marbre du bassin, le tadelakt vert, le cuivre du bol. */
+:root{--nuit:#1F1713;--marbre:#EDEFEB;--trait:#CDD2CA;--encre:#241B16;--gris:#5C5A52;--tadelakt:#2D4A3D;--cuivre:#8B5A26;--lumiere:#FFEFD0;--marge:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 Vazir,sans-serif;color:var(--encre);background:var(--marbre);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Reem,sans-serif;font-weight:600;line-height:1.3;text-wrap:balance}
+h2{font-size:34px}
+:lang(fr) :is(h1,h2,.marque,.carte header strong){word-spacing:.14em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px}
+img{display:block;max-width:100%}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font-weight:600;font-size:18px;text-decoration:none;background:var(--tadelakt);color:#fff;border-radius:4px}
+.bt svg{width:24px;height:24px}
+
+/* COUPOLE : une vraie photo, chaque etoile s'allume */
+.haut{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--nuit);color:#fff}
+.coupole{position:absolute;top:0;left:50%;transform:translateX(-50%);aspect-ratio:2000/2760;height:max(100%,138vw);background:url(photos/coupole-nuit.webp) center/100% 100%}
+.coupole i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);background-image:url(photos/coupole-jour.webp);background-repeat:no-repeat;-webkit-mask:radial-gradient(closest-side,#000 42%,transparent);mask:radial-gradient(closest-side,#000 42%,transparent);opacity:0;transition:opacity .9s ease-out}
+.coupole i.on{opacity:1}
+.haut::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(24,17,13,.72) 34%,rgba(24,17,13,.9) 60%,#1F1713)}
+.barre{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) var(--marge) 0}
+.marque{font:600 25px/1 Reem,sans-serif;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.langue{min-width:48px;min-height:44px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.accueil{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--marge) calc(26px + env(safe-area-inset-bottom));max-width:720px}
+.accueil h1{font-size:clamp(34px,9.6vw,60px);line-height:1.25}
+.accueil p{margin:12px 0 22px;color:#E9DFD3;max-width:34em}
+.accueil .bt{background:var(--lumiere);color:var(--nuit)}
+:lang(fr) .accueil h1{font-size:clamp(29px,7.8vw,56px)}
+.accueil .bt{margin-inline-end:18px}
+.accueil .lien{display:inline-flex;align-items:center;min-height:54px;text-underline-offset:6px;text-decoration-thickness:1px}
+.demo{font-size:14px;color:#D3C5B6;margin-top:16px}
+
+/* SERVICES */
+.bloc{display:grid}
+.bloc>img{width:100%;height:82vw;max-height:520px;object-fit:cover}
+.bloc .txt{padding:26px var(--marge) 44px}
+.bloc .txt>p{color:var(--gris);margin-top:4px}
+.liste{list-style:none;margin-top:14px}
+.liste li{border-bottom:1px solid var(--trait)}
+.liste label{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:0 12px;align-items:center;padding:14px 0;min-height:72px;cursor:pointer}
+.liste input{position:absolute;opacity:0;width:1px;height:1px}
+.liste svg{width:34px;height:34px;fill:transparent;stroke:#8C8A80;stroke-width:1.4;stroke-linejoin:round;transition:fill .25s,stroke .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.liste input:checked~svg{fill:#E6A443;stroke:var(--cuivre);transform:rotate(45deg)}
+.liste input:focus-visible~svg{outline:3px solid var(--cuivre);outline-offset:3px}
+.liste b{font-weight:600;display:block;line-height:1.45}
+.liste small{font-size:15px;color:var(--gris)}
+.prix{font-weight:700;font-size:20px;white-space:nowrap}
+.prix span{font-size:15px;font-weight:500;color:var(--gris)}
+
+/* RESERVATION */
+.resa{background:#fff}
+.resa>img{width:100%;height:58vw;max-height:420px;object-fit:cover;object-position:35% 60%}
+.resa form{padding:30px var(--marge) 52px;max-width:720px;margin:auto}
+fieldset{border:0;margin-top:28px;min-width:0}
+legend,.nom span{font-weight:600;font-size:18px;margin-bottom:10px;display:block}
+.deux{display:grid;grid-template-columns:1fr 1fr;border:1px solid #9AA39A;border-radius:4px;overflow:hidden}
+.deux label,.jours label,.heures label{position:relative;display:grid;place-items:center;cursor:pointer;text-align:center}
+.deux label{min-height:52px;font-weight:600}
+.deux input,.jours input,.heures input{position:absolute;opacity:0;width:1px;height:1px}
+.deux label:has(:checked),.jours label:has(:checked),.heures label:has(:checked){background:var(--tadelakt);color:#fff;border-color:var(--tadelakt)}
+.deux label:has(:focus-visible),.jours label:has(:focus-visible),.heures label:has(:focus-visible){outline:3px solid var(--cuivre);outline-offset:-3px}
+.note{font-size:15px;color:var(--gris);margin-top:8px}
+.gens{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:28px;font-weight:600;font-size:18px}
+.gens div{display:flex;align-items:center;gap:6px}
+.gens button{width:48px;height:48px;border:1px solid #9AA39A;border-radius:4px;font-size:24px;line-height:1}
+.gens button:disabled{opacity:.35;cursor:default}
+.gens output{min-width:44px;text-align:center;font-size:22px}
+.jours{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--marge)*-1);padding:2px var(--marge) 8px;scrollbar-width:none}
+.jours::-webkit-scrollbar{display:none}
+.jours label{flex:0 0 78px;height:78px;border:1px solid #9AA39A;border-radius:4px;line-height:1.3;align-content:center;font-size:15px}
+.jours b{font-size:23px;display:block;line-height:1.2}
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.heures label{min-height:48px;border:1px solid #9AA39A;border-radius:4px;font-weight:600}
+.nom{display:block;margin-top:28px}
+.nom input{width:100%;height:54px;border:1px solid #9AA39A;border-radius:4px;padding:0 14px;background:#fff;font-size:18px}
+.recu{margin-top:30px;padding-top:18px;border-top:2px solid var(--encre)}
+.recu li{display:flex;justify-content:space-between;gap:14px;list-style:none;padding:3px 0}
+.recu .tot{font-weight:700;font-size:21px;margin-top:8px}
+.resa .bt{width:100%;margin-top:20px}
+.erreur{color:#9C2A14;font-weight:600;margin-top:12px;min-height:1.65em}
+
+/* CARTE */
+.fid{background:var(--nuit);color:#fff;padding:56px var(--marge) 60px}
+.fid .dedans{max-width:980px;margin:auto}
+.fid p{color:#DDD0C2;margin-top:10px;max-width:34em}
+.carte{width:min(100%,350px);margin:30px auto 0;background:#3A2A21;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5);color:#FFF6E8}
+.carte header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 12px}
+.carte header strong{display:flex;align-items:center;gap:8px;font:600 21px/1 Reem,sans-serif}
+.carte header img{width:30px}
+.carte small{display:block;font-size:13px;color:#D9C5AC;line-height:1.5}
+.carte header div{text-align:end;font-size:19px;font-weight:700;line-height:1.2}
+.bande{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 0;padding:12px 10px;background:url(photos/mur.webp) center/cover;justify-items:center}
+.bande span{position:relative;width:52px;aspect-ratio:1;display:grid;place-items:center}
+.bande img{width:46px;filter:brightness(.16) sepia(.5);opacity:.72;transition:filter .7s,opacity .5s}
+.bande .on img{filter:drop-shadow(0 0 5px #FFE0A3) drop-shadow(0 0 16px rgba(255,205,125,.8));opacity:1}
+.bande .neuf img{animation:allume 1s cubic-bezier(.2,.9,.3,1)}
+@keyframes allume{0%{transform:scale(.5) rotate(-45deg)}35%{transform:scale(1.55);filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 46px #FFD98F)}100%{transform:none}}
+.carte .bas{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 4px;font-weight:600;line-height:1.35}
+.qr{width:132px;margin:14px auto 18px;background:#fff;border-radius:8px;padding:11px}
+.essai{text-align:center;margin-top:24px}
+.essai .bt{background:var(--lumiere);color:var(--nuit)}
+.essai p{margin:12px auto 0}
+
+footer{padding:36px var(--marge) 120px;max-width:980px;margin:auto}
+footer h2{font-size:25px}
+footer p{margin-top:8px}
+footer .mention{font-size:15px;color:var(--gris);border-top:1px solid var(--trait);margin-top:22px;padding-top:16px}
+
+/* barre du choix, seulement quand il y a un choix */
+.choix{position:fixed;z-index:5;inset:auto 0 0;background:#fff;border-top:1px solid var(--trait);padding:10px var(--marge) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:14px;transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility .3s}
+.choix.vu{transform:none;visibility:visible}
+.choix b{display:block;font-size:20px;line-height:1.3}
+.choix span{font-size:15px;color:var(--gris)}
+.choix .bt{min-height:50px;padding:0 22px}
+
+dialog{border:0;margin:auto;width:min(92vw,460px);max-height:88vh;padding:24px 20px 20px;border-radius:8px;color:var(--encre);background:#fff}
+dialog::backdrop{background:rgba(24,17,13,.72)}
+dialog h2{font-size:25px}
+dialog pre{font:inherit;white-space:pre-wrap;background:#E3F3DC;border-radius:8px;padding:14px 16px;margin:14px 0 10px;line-height:1.7}
+dialog .bt{width:100%;margin-top:14px;background:#137A43}
+dialog .ferme{width:100%;min-height:48px;margin-top:4px;font-weight:600}
+
+@media(min-width:860px){
+ :root{--marge:40px}
+ h2{font-size:42px}
+ .bloc{grid-template-columns:1fr 1fr;align-items:start}
+ .bloc>img{height:640px;max-height:none;position:sticky;top:0}
+ .bloc .txt{padding:56px 56px 72px;max-width:640px}
+ .resa{display:grid;grid-template-columns:1fr 1fr}
+ .resa>img{height:100vh;max-height:none;position:sticky;top:0;object-position:30% 50%}
+ .resa form{padding:56px;margin:0;width:100%}
+ .jours{margin:0;padding-inline:0;flex-wrap:wrap}
+ .fid .dedans{display:grid;grid-template-columns:1fr 360px;gap:0 70px;align-items:center}
+ .fid .carte{margin:0;grid-row:1/3;grid-column:2}
+ .essai{text-align:start;align-self:start}.essai p{margin-inline:0}
+ .accueil{padding-bottom:56px}
+ .haut::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to left,rgba(24,17,13,.9) 18%,transparent 62%)}
+ [dir=ltr] .haut::before{background:linear-gradient(to right,rgba(24,17,13,.9) 18%,transparent 62%)}
+ .barre .marque{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="et" viewBox="-12 -12 24 24"><path d="M0.00 -10.60L3.10 -7.50L7.50 -7.50L7.50 -3.10L10.60 -0.00L7.50 3.10L7.50 7.50L3.10 7.50L0.00 10.60L-3.10 7.50L-7.50 7.50L-7.50 3.10L-10.60 0.00L-7.50 -3.10L-7.50 -7.50L-3.10 -7.50Z"/></symbol></svg>
+
+<header class="haut">
+ <div class="coupole" id="coupole" role="img" data-alt="coupole"></div>
+ <div class="barre"><span class="marque" data-t="marque"></span><button class="langue" id="langue" type="button"></button></div>
+ <div class="accueil"><h1 data-t="titre"></h1><p data-t="sous"></p>
+  <a class="bt" href="#services" data-t="commencer"></a><a class="lien" href="#carte" data-t="voirCarte"></a>
+  <p class="demo" data-t="demo"></p></div>
+</header>
+
+<main>
+<div id="services"></div>
+
+<section class="resa" id="resa">
+ <img src="photos/tadelakt.webp" alt="" loading="lazy" width="1400" height="934">
+ <form id="form" novalidate>
+  <h2 data-t="quand"></h2>
+  <p class="note" id="horaires"></p>
+  <div class="gens"><span data-t="combien"></span><div><button type="button" id="moins">−</button><output id="gens">1</output><button type="button" id="plus">+</button></div></div>
+  <fieldset><legend data-t="jour"></legend><div class="jours" id="jours"></div></fieldset>
+  <fieldset><legend data-t="heure"></legend><div class="heures" id="heures"></div><p class="note" id="vide" hidden></p></fieldset>
+  <label class="nom"><span data-t="nom"></span><input id="nom" autocomplete="given-name" maxlength="40"></label>
+  <ul class="recu" id="recu"></ul>
+  <p class="erreur" id="erreur" role="alert"></p>
+  <button class="bt" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg><span data-t="envoyer"></span></button>
+  <p class="note" data-t="confirme"></p>
+ </form>
+</section>
+
+<section class="fid" id="carte"><div class="dedans">
+ <div><h2 data-t="cTitre"></h2><p data-t="cTexte"></p></div>
+ <div class="carte"><header><strong><img src="photos/etoile.webp" alt="" width="30" height="30"><span data-t="marque"></span></strong><div><small data-t="visites"></small><bdi id="compte"></bdi></div></header>
+  <div class="bande" id="bande"></div>
+  <div class="bas"><div><small data-t="cadeau"></small><span data-t="cadeauNom"></span></div><div><small data-t="nom"></small><span id="cNom"></span></div></div>
+  <img class="qr" src="photos/qr.svg" alt="QR" width="132" height="132"></div>
+ <div class="essai"><button class="bt" type="button" id="visite"></button><p id="etat" aria-live="polite"></p></div>
+</div></section>
+</main>
+
+<footer><h2 data-t="marque"></h2><p id="pied"></p><p data-t="adresse"></p><p class="mention" data-t="mention"></p></footer>
+
+<div class="choix" id="choix"><div><b id="cTotal"></b><span id="cNb"></span></div><a class="bt" href="#resa" data-t="choisirHeure"></a></div>
+
+<dialog id="dlg"><h2 data-t="dTitre"></h2><pre id="msg"></pre><p class="note" data-t="dNote"></p>
+ <a class="bt" id="ouvrir" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span data-t="ouvrir"></span></a>
+ <button class="ferme" type="button" id="ferme" data-t="retour"></button></dialog>
+
+<script>
+/* ---------- A CHANGER POUR CHAQUE CLIENT ---------- */
+const NUMERO='';                     // numero WhatsApp du magasin (212...). Vide : WhatsApp demande a qui envoyer.
+const HEURES=[10,20];               // ouverture, fermeture
+const PAS=30, JOURS=10, TAMPONS=10;
+const SERVICES=[
+ {id:'hammam',photo:'hammam',l:[
+  ['h1',45,80,'حمام بلدي بالصابون والكياسة','Hammam beldi, savon noir et gommage'],
+  ['h2',60,120,'حمام بالغاسول','Hammam au ghassoul'],
+  ['h3',90,300,'حمام خصوصي لجوج','Hammam privé pour deux',1]]},
+ {id:'soins',photo:'soins',l:[
+  ['s1',45,200,'مساج بالزيت','Massage à l’huile'],
+  ['s2',30,120,'ماسك ديال الغاسول للوجه','Masque visage au ghassoul'],
+  ['s3',60,150,'العناية باليدين والرجلين','Soin des mains et des pieds']]},
+ {id:'salle',photo:'salle',l:[
+  ['g1',60,40,'حصة وحدة فالصالة','Une séance en salle'],
+  ['g2',60,120,'حصة مع المدرب','Une séance avec coach'],
+  ['g3',0,250,'الاشتراك ديال الشهر','Abonnement d’un mois']]}];
+const T={
+ar:{marque:'دار البخار',autre:'FR',titre:'حجزي الحمام ديالك، وكل زيارة كتشعل ليك نجمة',sous:'حمام بلدي، مساج وعناية، وصالة ديال الرياضة، خاصين بالنساء. ختاري وصيفطي الحجز فواتساب.',commencer:'ختاري وحجزي',voirCarte:'الكارط ديال الوفا',demo:'نموذج تجريبي، الأثمنة والأوقات للتأكيد',coupole:'قبة ديال حمام قديم، والضو داخل من النجوم',
+ hammam:['الحمام','الصابون البلدي، الكياسة والغاسول، فبيت سخون.'],soins:['المساج والعناية','الزيوت للظهر والغاسول للوجه، من بعد الحمام ولا بوحدهم.'],salle:['الصالة','حصة وحدة ولا الشهر كامل. ومن بعد التمرين، الحمام حداك.'],
+ quand:'إمتى تجي؟',hor:'خاص بالنساء. كل نهار من %a حتى %b',combien:'شحال ديال الناس؟',jour:'النهار',heure:'الوقت',nom:'السمية',envoyer:'صيفطي الحجز فواتساب',confirme:'المحل كيجاوبك باش يأكد ليك الوقت.',
+ rien:'ختاري الخدمة من الفوق، والمجموع كيبان هنا.',total:'المجموع',duree:'المدة تقريبا',complet:'هاد النهار ما بقاش فيه وقت كافي. ختاري نهار آخر.',errS:'ختاري خدمة وحدة على الأقل.',errH:'ختاري الوقت.',errN:'كتبي السمية باش يعرفو شكون جاية.',
+ auj:'اليوم',dem:'غدا',J:['الحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],M:['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'],
+ dh:'درهم',choisirHeure:'ختاري الوقت',n1:'خدمة وحدة',n2:'جوج خدمات',nn:'%n خدمات',mois:'شهر كامل',
+ dTitre:'هكا كيوصل الحجز للمحل',dNote:'هادا نموذج: واتساب كيسولك لمن تصيفطي. فالموقع ديال المحل كيمشي نيشان للرقم ديالو.',ouvrir:'فتح واتساب',retour:'رجع نبدل شي حاجة',
+ cTitre:'الكارط كتبقى فالتيليفون',cTexte:'كتزيدها لـ Apple Wallet ولا Google Wallet، بلا تطبيق وبلا ورقة. كل مرة جيتي للحمام ولا للمساج، كيسكانيوها ليك وكتشعل نجمة. فالعاشرة، الحمام البلدي الجاي علينا.',
+ visites:'الزيارات',cadeau:'الهدية',cadeauNom:'حمام بلدي',visite:'جربي: زيدي زيارة',encore:'عاودي من الأول',etat:'باقي %n باش تربحي حمام',etat1:'باقي غير زيارة وحدة باش تربحي حمام',etat2:'باقي جوج زيارات باش تربحي حمام',plein:'القبة كلها شعلات. الحمام الجاي علينا.',exNom:'سلمى',
+ adresse:'العنوان والرقم ديال المحل كيتحطو هنا.',mention:'نموذج تجريبي من NewGen. السمية خيالية، الأثمنة والأوقات للتأكيد، والصور توضيحية من Pexels.',
+ msg:(l,j,h,n,t,nom)=>`السلام عليكم، بغيت نحجز فدار البخار:\n${l.map(x=>'• '+x).join('\n')}\nالنهار: ${j}\nالوقت: ${h}\nعدد الناس: ${n}\nالمجموع: ${t} درهم\nالسمية: ${nom}`},
+fr:{marque:'Dar Lbkhar',autre:'عربي',titre:'Réservez votre hammam, chaque visite allume une étoile',sous:'Hammam beldi, massages et soins, salle de sport, réservés aux femmes. Choisissez, puis envoyez la réservation sur WhatsApp.',commencer:'Choisir et réserver',voirCarte:'La carte de fidélité',demo:'Exemple, prix et horaires à confirmer',coupole:'Coupole d’un ancien hammam, la lumière entre par les étoiles',
+ hammam:['Le hammam','Savon noir, gommage au gant et ghassoul, en salle chaude.'],soins:['Massages et soins','Huiles pour le dos, ghassoul pour le visage, après le hammam ou seuls.'],salle:['La salle de sport','Une séance ou le mois entier. Après l’effort, le hammam est à côté.'],
+ quand:'Quand venez-vous ?',hor:'Réservé aux femmes. Tous les jours de %a à %b',combien:'Combien de personnes ?',jour:'Jour',heure:'Heure',nom:'Prénom',envoyer:'Envoyer sur WhatsApp',confirme:'L’établissement vous répond pour confirmer l’heure.',
+ rien:'Choisissez un service plus haut, le total s’affiche ici.',total:'Total',duree:'Durée environ',complet:'Il ne reste pas assez de temps ce jour-là. Choisissez un autre jour.',errS:'Choisissez au moins un service.',errH:'Choisissez une heure.',errN:'Écrivez votre prénom pour la réservation.',
+ auj:'Auj.',dem:'Demain',J:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],M:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+ dh:'DH',choisirHeure:'Choisir l’heure',n1:'1 service',n2:'2 services',nn:'%n services',mois:'un mois entier',
+ dTitre:'Voici ce que reçoit l’établissement',dNote:'Ceci est un exemple : WhatsApp vous demande à qui l’envoyer. Sur le vrai site, le message part directement au numéro de l’établissement.',ouvrir:'Ouvrir WhatsApp',retour:'Modifier',
+ cTitre:'La carte reste dans le téléphone',cTexte:'Vous l’ajoutez à Apple Wallet ou Google Wallet, sans application ni papier. À chaque hammam ou massage, on la scanne et une étoile s’allume. À la dixième, le prochain hammam beldi est offert.',
+ visites:'Visites',cadeau:'Cadeau',cadeauNom:'Hammam beldi',visite:'Essayer : ajouter une visite',encore:'Recommencer',etat:'Encore %n visites avant le hammam offert',etat1:'Encore une visite avant le hammam offert',etat2:'Encore 2 visites avant le hammam offert',plein:'Toute la coupole est allumée. Le prochain hammam est offert.',exNom:'Salma',
+ adresse:'L’adresse et le numéro de l’établissement s’affichent ici.',mention:'Exemple réalisé par NewGen. Nom fictif, prix et horaires à confirmer, photos d’illustration Pexels.',
+ msg:(l,j,h,n,t,nom)=>`Bonjour, je voudrais réserver à Dar Lbkhar :\n${l.map(x=>'• '+x).join('\n')}\nJour : ${j}\nHeure : ${h}\nPersonnes : ${n}\nTotal : ${t} DH\nPrénom : ${nom}`}};
+/* -------------------------------------------------- */
+const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
+let L=P.get('l')==='fr'?'fr':'ar',pris=new Set(),gens=1,jour=null,heure=null,tampons=3;
+const tous=SERVICES.flatMap(s=>s.l),choisis=()=>tous.filter(s=>pris.has(s[0]));
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const nomS=s=>s[L==='ar'?3:4];
+function duree(m){const h=Math.floor(m/60),r=m%60;if(L==='fr')return h?h+' h'+(r?' '+r:''):r+' min';
+ if(!h)return r+' دقيقة';const a=h===1?'ساعة':h===2?'ساعتين':h+(h<11?' سوايع':' ساعة');return a+(r===30?' ونص':r?' و '+r+' دقيقة':'')}
+const fois=s=>s[5]?1:gens,total=()=>choisis().reduce((a,s)=>a+s[2]*fois(s),0),   // s[5] : prix fixe, pas par personne
+ temps=()=>Math.max(choisis().reduce((a,s)=>a+(s[1]||60),0),30);
+
+/* coupole */
+const ET=[[0.556,0.0442],[0.3665,0.1094],[0.7365,0.1196],[0.101,0.2101],[0.279,0.2366],[0.8005,0.2572],[0.114,0.3272],[0.364,0.3504],[0.6965,0.3696],[0.525,0.4109],[0.1905,0.4228],[0.853,0.4475],[0.303,0.4982],[0.734,0.5127],[0.445,0.5362],[0.595,0.538],[0.1625,0.5471],[0.849,0.5761],[0.51,0.6431],[0.127,0.0221],[0.835,0.0145],[0.168,0.0949],[0.945,0.1312],[0.95,0.3696]];
+for(const[x,y]of ET){const i=document.createElement('i'),b=.30,bh=b*2000/2760;i.style.cssText=`left:${x*100}%;top:${y*100}%;width:${b*100}%;background-size:${100/b}% ${100/bh}%;background-position:${(x-b/2)/(1-b)*100}% ${(y-bh/2)/(1-bh)*100}%`;$('coupole').append(i)}
+[...$('coupole').children].map((e,k)=>[e,ET[k][1]]).sort((a,b)=>b[1]-a[1]).forEach(([e],k)=>e.style.transitionDelay=k*75+'ms');
+const allumer=()=>[...$('coupole').children].forEach(e=>e.classList.add('on'));
+document.readyState==='complete'?allumer():addEventListener('load',()=>requestAnimationFrame(allumer));
+
+/* jours et heures : le temps deja passe n'est pas propose */
+function libres(d){const[a,b]=HEURES,n=new Date(),r=[],auj=d.toDateString()===n.toDateString(),mini=auj?n.getHours()*60+n.getMinutes()+30:0;
+ for(let m=a*60;m+temps()<=b*60;m+=PAS)if(m>=mini)r.push(m);return r}
+const dates=[...Array(JOURS)].map((_,k)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+k);return d});
+const jourLong=d=>{const t=T[L];return L==='ar'?`${t.J[d.getDay()]} ${d.getDate()} ${t.M[d.getMonth()]}`:`${t.J[d.getDay()]} ${d.getDate()} ${t.M[d.getMonth()]}`};
+function radio(nom,val,html,on,f){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name=nom;i.value=val;i.checked=on;i.onchange=f;l.append(i);const s=document.createElement('span');s.innerHTML=html;l.append(s);return l}
+function heures(){const t=T[L];if(jour===null)jour=Math.max(0,dates.findIndex(d=>libres(d).length));
+ const r=libres(dates[jour]);if(!r.includes(heure))heure=null;
+ $('heures').replaceChildren(...r.map(m=>radio('heure',m,hm(m),m===heure,()=>{heure=m;recu()})));
+ $('vide').hidden=!!r.length;$('vide').textContent=t.complet;
+ $('jours').replaceChildren(...dates.map((d,k)=>radio('jour',k,`${k===0?t.auj:k===1?t.dem:t.J[d.getDay()]}<b>${d.getDate()}</b>`,k===jour,()=>{jour=k;heure=null;majHeures()})))}
+function majHeures(){const t=T[L],r=libres(dates[jour]);if(!r.includes(heure))heure=null;$('heures').replaceChildren(...r.map(m=>radio('heure',m,hm(m),m===heure,()=>{heure=m;recu()})));$('vide').hidden=!!r.length;$('vide').textContent=t.complet;recu()}
+function recu(){const t=T[L],c=choisis(),R=$('recu');R.replaceChildren();$('erreur').textContent='';
+ const li=(a,b,k='')=>{const e=document.createElement('li');e.className=k;e.append(Object.assign(document.createElement('span'),{textContent:a}));if(b!=null)e.append(Object.assign(document.createElement('span'),{textContent:b,style:'white-space:nowrap'}));R.append(e)};
+ if(!c.length)li(t.rien);else{c.forEach(s=>li(nomS(s)+(fois(s)>1?` × ${gens}`:''),`${s[2]*fois(s)} ${t.dh}`));li(t.duree,duree(temps()));li(t.total,`${total()} ${t.dh}`,'tot')}
+ $('cTotal').textContent=`${total()} ${t.dh}`;$('cNb').textContent=c.length===1?t.n1:c.length===2?t.n2:t.nn.replace('%n',c.length);barre()}
+let dansResa=false;const barre=()=>$('choix').classList.toggle('vu',pris.size>0&&!dansResa);
+new IntersectionObserver(e=>{dansResa=e[0].isIntersecting||e[0].boundingClientRect.top<0;barre()},{rootMargin:'0px 0px -35% 0px'}).observe($('resa'));
+
+/* carte */
+function carte(neuf=-1){const t=T[L];$('compte').textContent=`${tampons}/${TAMPONS}`;
+ $('bande').replaceChildren(...[...Array(TAMPONS)].map((_,k)=>{const s=document.createElement('span');s.className=(k<tampons?'on':'')+(k===neuf?' neuf':'');s.innerHTML='<img src="photos/etoile.webp" alt="" width="46" height="46">';return s}));
+ const r=TAMPONS-tampons;$('etat').textContent=r===0?t.plein:r===1?t.etat1:r===2?t.etat2:t.etat.replace('%n',L==='ar'?r+' زيارات':r);$('visite').textContent=r?t.visite:t.encore;$('cNom').textContent=$('nom').value.trim()||t.exNom}
+$('visite').onclick=()=>{if(tampons>=TAMPONS){tampons=0;carte()}else{tampons++;carte(tampons-1)}};
+
+function ecrire(){const t=T[L],R=document.documentElement;R.lang=L;R.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('coupole').setAttribute('aria-label',t.coupole);$('langue').textContent=t.autre;$('langue').lang=L==='ar'?'fr':'ar';
+ $('services').innerHTML=SERVICES.map(s=>`<section class="bloc" id="${s.id}"><img src="photos/${s.photo}.webp" alt="" loading="lazy" width="900" height="1120"><div class="txt"><h2>${t[s.id][0]}</h2><p>${t[s.id][1]}</p><ul class="liste">${s.l.map(x=>`<li><label><input type="checkbox" value="${x[0]}" ${pris.has(x[0])?'checked':''}><svg aria-hidden="true"><use href="#et"/></svg><span><b>${nomS(x)}</b><small>${x[1]?duree(x[1]):t.mois}</small></span><span class="prix">${x[2]} <span>${t.dh}</span></span></label></li>`).join('')}</ul></div></section>`).join('');
+ const hor=t.hor.replace('%a',hm(HEURES[0]*60)).replace('%b',hm(HEURES[1]*60));$('horaires').textContent=$('pied').textContent=hor;
+ heures();recu();carte()}
+$('services').addEventListener('change',e=>{e.target.checked?pris.add(e.target.value):pris.delete(e.target.value);majHeures()});
+const foule=d=>{gens=Math.min(8,Math.max(1,gens+d));$('gens').textContent=gens;$('moins').disabled=gens===1;$('plus').disabled=gens===8;recu()};
+$('moins').onclick=()=>foule(-1);$('plus').onclick=()=>foule(1);$('moins').disabled=true;
+$('nom').oninput=()=>{$('erreur').textContent='';$('cNom').textContent=$('nom').value.trim()||T[L].exNom};
+$('langue').onclick=()=>{L=L==='ar'?'fr':'ar';const u=new URL(location);L==='fr'?u.searchParams.set('l','fr'):u.searchParams.delete('l');history.replaceState(0,'',u);ecrire()};
+$('form').onsubmit=e=>{e.preventDefault();const t=T[L],c=choisis(),nom=$('nom').value.trim();
+ const faute=(m,el)=>{$('erreur').textContent=m;el.scrollIntoView({block:'center'});el.focus?.({preventScroll:true})};
+ if(!c.length)return faute(t.errS,$('erreur'));if(heure===null)return faute(t.errH,$('heures'));if(!nom)return faute(t.errN,$('nom'));
+ const m=t.msg(c.map(nomS),jourLong(dates[jour]),hm(heure),gens,total(),nom);$('msg').textContent=m;$('ouvrir').href=`https://wa.me/${NUMERO}?text=`+encodeURIComponent(m);$('dlg').showModal()};
+$('ferme').onclick=()=>$('dlg').close();
+ecrire();
+</script>
+</body>
+</html>
